@@ -14,7 +14,7 @@
   const setMenu = (open) => {
     nav.classList.toggle('open', open);
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    toggle.setAttribute('aria-label', open ? toggle.dataset.labelClose : toggle.dataset.labelOpen);
   };
   toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
   $$('#nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));

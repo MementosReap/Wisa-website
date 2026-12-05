@@ -1,17 +1,35 @@
 # PT. Wisa Multi Solusi: company landing page
 
-Static one-page website (HTML, CSS and a little JavaScript, no build step), published with GitHub Pages.
+A bilingual static one-page site (HTML, CSS and a little JavaScript), published with GitHub Pages.
 
-## Structure
-- `index.html`: the page content (all sections)
-- `assets/css/style.css`: styles (brand colours are CSS variables at the top)
-- `assets/js/main.js`: mobile menu, project tabs, photo lightbox, scroll animations
-- `assets/img/`: logo, photos, partner and client logos
+- **English (main):** `index.html` at the site root
+- **Bahasa Indonesia:** `id/index.html`
 
-## Editing
-- **Add project photos:** put the image in `assets/img/projects/` and copy one of the `<a href=...><img ...></a>` lines inside the matching project panel in `index.html`.
-- **Add a partner or client:** put the logo in `assets/img/partners/` or `assets/img/clients/` and add an `<li><img ...></li>` to the matching list.
-- **Preview locally:** open `index.html` in a browser.
+## How it's built
+Both pages are **generated**. Don't edit `index.html` or `id/index.html` by hand.
+
+| File | What it holds |
+|---|---|
+| `src/template.html` | Page layout, shared by both languages |
+| `src/strings.json` | All text, in `en` and `id`, including the WhatsApp message template |
+| `build.py` | Generates both pages, `sitemap.xml` and `robots.txt` |
+| `assets/css/style.css` | Styles (brand colours are CSS variables at the top) |
+| `assets/js/main.js` | Mobile menu, project tabs, photo lightbox, scroll animations |
+
+After any change, run (Python 3, no extra packages needed):
+
+```bash
+python3 build.py
+```
+
+## Common edits
+- **Change text:** edit both the `en` and `id` entries in `src/strings.json`, then rebuild.
+- **Add project photos:** drop `assets/img/projects/<project>-<number>.jpg` (for example `cold-4.jpg`), then rebuild. Galleries pick up new files automatically.
+- **Add a partner or client logo:** put the image in `assets/img/partners/` or `assets/img/clients/` and add an `<li>` in `src/template.html`.
+- **Move to a custom domain:** change `SITE_URL` in `build.py`, add a `CNAME` file, then rebuild.
+
+## SEO included
+Per-language title and description, canonical URLs, `hreflang` links between EN and ID, Open Graph and Twitter share cards (`assets/img/og-en.jpg`, `og-id.jpg`), schema.org Organization data (address, phone, email, founding date), `sitemap.xml` and `robots.txt`.
 
 ## Credits
 - Citicon Tower photo: "Citicon" by musnahterinjak, CC BY-SA 3.0, via Wikimedia Commons (cropped).

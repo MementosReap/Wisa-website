@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="{{html_lang}}" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.classList.remove("no-js")</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{meta_title}}</title>
+  <meta name="description" content="{{meta_desc}}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0E1B3D">
+  <link rel="canonical" href="{{@url}}">
+  {{@hreflang}}
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PT. Wisa Multi Solusi">
+  <meta property="og:title" content="{{og_title}}">
+  <meta property="og:description" content="{{og_desc}}">
+  <meta property="og:url" content="{{@url}}">
+  <meta property="og:image" content="{{@og_image}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="{{og_locale}}">
+  <meta property="og:locale:alternate" content="{{@og_locale_alt}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{og_title}}">
+  <meta name="twitter:description" content="{{og_desc}}">
+  <meta name="twitter:image" content="{{@og_image}}">
+  <link rel="icon" type="image/svg+xml" href="{{@root}}assets/img/brand/mark.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{@root}}assets/img/brand/favicon-32.png">
+  <link rel="apple-touch-icon" href="{{@root}}assets/img/brand/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="{{@root}}assets/img/hero-building.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="{{@root}}assets/css/style.css">
+  <script type="application/ld+json">{{@jsonld}}</script>
+</head>
+<body>
+  <a class="skip" href="#main">{{skip}}</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="{{home_label}}">
+        <img src="{{@root}}assets/img/brand/logo.svg" alt="WISA Multi Solusi" width="168" height="61">
+      </a>
+      <nav class="nav" id="nav" aria-label="{{nav_label}}">
+        <a href="#about">{{nav_about}}</a>
+        <a href="#services">{{nav_services}}</a>
+        <a href="#projects">{{nav_projects}}</a>
+        <a href="#partners">{{nav_partners}}</a>
+        <a href="#contact" class="btn btn-primary btn-sm">{{nav_contact}}</a>
+      </nav>
+      <div class="header-end">
+        <div class="lang-switch" role="group" aria-label="{{lang_label}}">{{@lang_switch}}</div>
+        <button class="nav-toggle" aria-controls="nav" aria-expanded="false" aria-label="{{menu_open}}" data-label-open="{{menu_open}}" data-label-close="{{menu_close}}">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-shape hero-shape-1" aria-hidden="true"></div>
+      <div class="hero-shape hero-shape-2" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">{{eyebrow}}</span>
+          <h1>{{h1_a}} <span class="grad-text">{{h1_b}}</span></h1>
+          <p class="lead">{{lead}}</p>
+          <div class="hero-actions">
+            <a href="#services" class="btn btn-primary">{{btn_services}}</a>
+            <a href="{{@wa}}" class="btn btn-ghost" target="_blank" rel="noopener">{{@wa_icon}} {{btn_wa}}</a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt>2024</dt><dd>{{stat1}}</dd></div>
+            <div><dt>4</dt><dd>{{stat2}}</dd></div>
+            <div><dt>4</dt><dd>{{stat3}}</dd></div>
+          </dl>
+        </div>
+        <div class="hero-visual reveal">
+          <div class="hero-frame">
+            <img src="{{@root}}assets/img/hero-building.jpg" alt="{{hero_alt}}" width="1800" height="1200" fetchpriority="high">
+          </div>
+          <div class="float-card float-card-a">
+            <span class="dot"></span>
+            <div><strong>{{float_a_t}}</strong><small>{{float_a_s}}</small></div>
+          </div>
+          <div class="float-card float-card-b">
+            <span class="badge">KSO</span>
+            <div><strong>{{float_b_t}}</strong><small>{{float_b_s}}</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="reveal">
+          <span class="kicker">{{about_kicker}}</span>
+          <h2>{{about_h2}}</h2>
+          <p>{{about_p1}}</p>
+          <p>{{about_p2}}</p>
+        </div>
+        <aside class="vision-card reveal">
+          <svg class="quote" viewBox="0 0 48 48" aria-hidden="true"><path d="M20 12H9a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h7c0 4-2 6-6 7v4c8-1 13-6 13-15V15a3 3 0 0 0-3-3Zm22 0H31a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h7c0 4-2 6-6 7v4c8-1 13-6 13-15V15a3 3 0 0 0-3-3Z"/></svg>
+          <span class="kicker kicker-light">{{vision_kicker}}</span>
+          <p>{{vision}}</p>
+          <ul class="facts">
+            <li><span>{{fact_founded}}</span>{{fact_founded_v}}</li>
+            <li><span>{{fact_office}}</span>Citicon Tower, Jakarta</li>
+            <li><span>{{fact_focus}}</span>{{fact_focus_v}}</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section section-tint" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">{{services_kicker}}</span>
+          <h2>{{services_h2}}</h2>
+        </div>
+        <div class="services">
+          <article class="service reveal">
+            <div class="service-top"><span class="num">01</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg></div>
+            <h3>{{s1_t}}</h3>
+            <p>{{s1_d}}</p>
+          </article>
+          <article class="service reveal">
+            <div class="service-top"><span class="num">02</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13l-3.5-3.5a2 2 0 0 1 0-2.8l2.3-2.3a2 2 0 0 1 2.8 0L12 6.8l2.4-2.4a2 2 0 0 1 2.8 0l2.3 2.3a2 2 0 0 1 0 2.8L16 13"/><path d="M8 13l3 3a1.5 1.5 0 0 0 2.1 0l2.9-3M9.5 11.5l2.5 2.5"/><path d="M4 20h16"/></svg></div>
+            <h3>{{s2_t}}</h3>
+            <p>{{s2_d}}</p>
+          </article>
+          <article class="service reveal">
+            <div class="service-top"><span class="num">03</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M5 16l5-5 3 3 6-7"/><path d="M15 7h4v4"/></svg></div>
+            <h3>{{s3_t}}</h3>
+            <p>{{s3_d}}</p>
+          </article>
+          <article class="service reveal">
+            <div class="service-top"><span class="num">04</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v2a2.7 2.7 0 0 1-5.3 0 2.7 2.7 0 0 1-5.4 0A2.7 2.7 0 0 1 4 11V9Z"/><path d="M5 13v7h14v-7M10 20v-4h4v4"/></svg></div>
+            <h3>{{s4_t}}</h3>
+            <p>{{s4_d}}</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">{{projects_kicker}}</span>
+          <h2>{{projects_h2}}</h2>
+        </div>
+
+        <div class="tabs reveal" role="tablist" aria-label="{{tabs_label}}">
+          <button role="tab" id="tab-textile" aria-controls="panel-textile" aria-selected="true">{{tab_textile}}</button>
+          <button role="tab" id="tab-seafood" aria-controls="panel-seafood" aria-selected="false" tabindex="-1">{{tab_seafood}}</button>
+          <button role="tab" id="tab-vci" aria-controls="panel-vci" aria-selected="false" tabindex="-1">{{tab_vci}}</button>
+          <button role="tab" id="tab-cold" aria-controls="panel-cold" aria-selected="false" tabindex="-1">{{tab_cold}}</button>
+        </div>
+
+        <div class="panel" id="panel-textile" role="tabpanel" aria-labelledby="tab-textile">
+          <p class="panel-intro">{{intro_textile}}</p>
+          <div class="gallery gallery-3">{{@gallery_textile}}</div>
+        </div>
+        <div class="panel" id="panel-seafood" role="tabpanel" aria-labelledby="tab-seafood" hidden>
+          <p class="panel-intro">{{intro_seafood}}</p>
+          <div class="gallery gallery-feature">{{@gallery_seafood}}</div>
+        </div>
+        <div class="panel" id="panel-vci" role="tabpanel" aria-labelledby="tab-vci" hidden>
+          <p class="panel-intro">{{intro_vci}}</p>
+          <div class="gallery gallery-feature">{{@gallery_vci}}</div>
+        </div>
+        <div class="panel" id="panel-cold" role="tabpanel" aria-labelledby="tab-cold" hidden>
+          <p class="panel-intro">{{intro_cold}}</p>
+          <div class="gallery gallery-3 gallery-cold">{{@gallery_cold}}</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PARTNERS & CLIENTS ============ -->
+    <section class="section section-tint" id="partners">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">{{partners_kicker}}</span>
+          <h2>{{partners_h2}}</h2>
+        </div>
+        <div class="logo-groups">
+          <div class="logo-group reveal">
+            <h3>{{partners_h3}}</h3>
+            <ul class="logos">
+              <li><img src="{{@root}}assets/img/partners/bhl.png" alt="UD Berkah Hasil Laut (BHL)" loading="lazy" width="400" height="252"></li>
+              <li><img src="{{@root}}assets/img/partners/arrows.png" alt="{{alt_arrows}}" loading="lazy" width="345" height="364"></li>
+              <li><img src="{{@root}}assets/img/partners/sc.png" alt="SC" loading="lazy" width="400" height="329"></li>
+            </ul>
+          </div>
+          <div class="logo-group reveal">
+            <h3>{{clients_h3}}</h3>
+            <ul class="logos logos-wide">
+              <li><img src="{{@root}}assets/img/clients/lotte-grosir.png" alt="Lotte Grosir" loading="lazy" width="537" height="71"></li>
+              <li><img src="{{@root}}assets/img/clients/lotte-mart.png" alt="Lotte Mart" loading="lazy" width="533" height="67"></li>
+              <li><img src="{{@root}}assets/img/clients/indogrosir.png" alt="Indogrosir" loading="lazy" width="600" height="211"></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta" id="contact">
+      <div class="cta-shape" aria-hidden="true"></div>
+      <div class="container cta-inner reveal">
+        <div>
+          <span class="kicker kicker-light">{{cta_kicker}}</span>
+          <h2>{{cta_h2}}</h2>
+          <p>{{cta_p}}</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-white" href="{{@wa}}" target="_blank" rel="noopener">WhatsApp +62 878-8628-7572</a>
+          <a class="btn btn-outline-light" href="mailto:wisamultisolusi@gmail.com">wisamultisolusi@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <figure class="tower">
+        <img src="{{@root}}assets/img/citicon-tower.jpg" alt="{{tower_alt}}" loading="lazy" width="900" height="1125">
+        <figcaption><span>{{tower_k}}</span>{{floor}}</figcaption>
+      </figure>
+
+      <div class="footer-info">
+        <img class="footer-logo" src="{{@root}}assets/img/brand/logo-white.svg" alt="WISA Multi Solusi" width="190" height="69" loading="lazy">
+        <p class="footer-tag">{{footer_tag}}</p>
+
+        <address class="contact-list">
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            <div><strong>PT. Wisa Multi Solusi</strong>
+              {{floor}}<br>Jl. Letjen S. Parman Kav. 72, RT.4/RW.3<br>Slipi, Kec. Palmerah, Kota Jakarta Barat<br>DKI Jakarta 11410
+              <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Menara+Citicon+Jl.+Letjen+S.+Parman+Kav.+72+Slipi+Jakarta" target="_blank" rel="noopener">{{maps}}</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <a href="mailto:wisamultisolusi@gmail.com">wisamultisolusi@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+            <a href="{{@wa}}" target="_blank" rel="noopener">+62 878-8628-7572 {{phone_note}}</a>
+          </div>
+        </address>
+
+        <nav class="footer-nav" aria-label="{{footer_nav_label}}">
+          <a href="#about">{{nav_about}}</a><a href="#services">{{nav_services}}</a><a href="#projects">{{nav_projects}}</a><a href="#partners">{{nav_partners}}</a><a href="#contact">{{nav_contact}}</a>
+        </nav>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year">2026</span> PT. Wisa Multi Solusi. {{rights}}</p>
+      <p class="credit">{{credit_a}} &ldquo;Citicon&rdquo; by musnahterinjak, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Citicon_-_panoramio.jpg" target="_blank" rel="noopener">Wikimedia Commons</a> {{credit_b}}.</p>
+    </div>
+  </footer>
+
+  <!-- floating WhatsApp button -->
+  <a class="wa-float" href="{{@wa}}" target="_blank" rel="noopener" aria-label="{{wa_float_label}}">
+    <span class="wa-tip" aria-hidden="true">{{wa_float_tip}}</span>
+    {{@wa_icon}}
+  </a>
+
+  <!-- lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" aria-label="{{lb_close}}">&times;</button>
+    <button class="lb-prev" aria-label="{{lb_prev}}">&#8249;</button>
+    <img alt="">
+    <button class="lb-next" aria-label="{{lb_next}}">&#8250;</button>
+  </div>
+
+  <script src="{{@root}}assets/js/main.js" defer></script>
+</body>
+</html>
