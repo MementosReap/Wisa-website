@@ -186,6 +186,7 @@
           <p class="panel-intro">{{intro_cold}}</p>
           <div class="gallery gallery-3 gallery-cold">{{@gallery_cold}}</div>
         </div>
+        <p class="archive-link reveal"><a href="{{@root}}archive/">{{archive_link}} <span aria-hidden="true">→</span></a></p>
       </div>
     </section>
 
@@ -200,7 +201,10 @@
         <ol class="catalog">{{@catalog}}</ol>
         <div class="catalog-foot reveal">
           <p>{{catalog_note}}</p>
-          <a class="btn btn-wa" href="{{@wa_catalog}}" target="_blank" rel="noopener">{{@wa_icon}}{{catalog_cta}}</a>
+          <div class="catalog-actions">
+            <a class="btn btn-ghost" href="{{@root}}archive/">{{archive_btn}}</a>
+            <a class="btn btn-wa" href="{{@wa_catalog}}" target="_blank" rel="noopener">{{@wa_icon}}{{catalog_cta}}</a>
+          </div>
         </div>
       </div>
     </section>

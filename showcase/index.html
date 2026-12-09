@@ -42,6 +42,7 @@
   .pill:hover { transform: translateY(-2px); }
   .pill span { display: block; line-height: 1; }
   .pill.alt { background: var(--navy); color: var(--cyan); }
+  .pill-ghost { background: transparent; color: var(--cyan); box-shadow: inset 0 0 0 1.5px var(--cyan); }
   .solid { color: var(--cyan); }
   .wordbtn { position: absolute; background: transparent; border: 0; padding: 0; cursor: pointer; }
   .wordbtn:focus-visible, .pill:focus-visible, .navlink:focus-visible, .logo:focus-visible, .foot a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
@@ -73,7 +74,7 @@
       <a class="abs anton navlink tint" data-go="1" href="#s1">About</a>
       <a class="abs anton navlink tint" data-go="2" href="#s2">Catalogue</a>
       <a class="abs anton navlink tint" data-go="3" href="#s3">Services</a>
-      <a class="abs anton navlink tint" data-go="3" href="#s3">Contact</a>
+      <a class="abs anton navlink tint" href="../archive/">Archive</a>
     </nav>
     <a class="abs anton pill tint" id="pill-wa" data-wa="general" href="#" target="_blank" rel="noopener"><span>WhatsApp</span></a>
     <a class="abs anton pill tint" id="pill-cat" data-go="2" href="#s2"><span>View catalogue</span></a>
@@ -84,7 +85,7 @@
 
   <!-- 1 · company profile -->
   <section class="sec" id="s1" aria-labelledby="h-about">
-    <h2 class="sr" id="h-about">Sourced, packed, shipped. Multi solusi.</h2>
+    <h2 class="sr" id="h-about">About PT. Wisa Multi Solusi</h2>
     <p class="sr" id="sr-s1"></p>
     <p class="abs anton solid" id="s1a" aria-hidden="true">Multi</p>
     <p class="abs anton solid" id="s1b" aria-hidden="true">Solusi</p>
@@ -97,6 +98,7 @@
     <p class="sr" id="sr-s2"></p>
     <ul class="sr" id="sr-cat"></ul>
     <a class="abs anton pill" id="pill-s2" data-wa="catalog" href="#" target="_blank" rel="noopener"><span>Ask for prices</span></a>
+    <a class="abs anton pill pill-ghost" id="pill-s2b" href="../archive/"><span>All photos</span></a>
   </section>
 
   <!-- 3 · services & contact -->
@@ -141,14 +143,18 @@ const FL = [
            'work with trusted partners, from the cutting room to shipment.'],
     glass: { color: '#d9e3ff', att: '#1550C4', dist: 1.0, em: '#0b2a9e' }, wC: '#0A1530' },
 ];
-const S1_COPY = ['PT. Wisa Multi Solusi is a Jakarta supplier of seafood, textile work',
-                 'and industrial packing, trusted by retailers since 2024.'];
+const S1_COPY = ['PT. Wisa Multi Solusi, founded on 15 May 2024 in Jakarta, focuses on strategic partnerships and integrated business solutions. We help businesses scale through Joint Operations (KSO), retail distribution and import services from China to Indonesia.'];
+const S1_COPY_M = ['Founded on 15 May 2024 in Jakarta, we help businesses scale through Joint Operations (KSO), retail distribution and import services from China to Indonesia.'];
+const S1_STATS = [['2024', 'Founded in', 'Jakarta'], ['4', 'Core service', 'lines'], ['4', 'Project', 'sectors'], ['3', 'Retail', 'clients']];
+const S1_CLIENTS = ['CLIENTS', 'Indogrosir  ·  Lotte Grosir  ·  Lotte Mart'];
+const S1_VISION = ['OUR VISION', 'To become a key enabler in the regional business ecosystem, creating scalable ventures, strong partnerships and long-term value across industries.'];
 const S2_COPY = ['Tuna, tongkol, squid and reef fish, frozen and packed',
                  'to order. Message us for sizes, stock and prices.'];
 const BLURBS = [
-  ['SEAFOOD SUPPLY', 'Tuna, squid and reef fish,', 'frozen and packed to order.'],
-  ['TEXTILE & VCI WRAP', 'Garment finishing and', 'anti-corrosion wrapping.'],
-  ['COLD STORAGE', 'Portable freezer units', 'for fishing communities.'],
+  ['TRADE & IMPORT', 'Sourcing and import', 'from China to Indonesia.'],
+  ['ALLIANCES & KSO', 'Joint Operations and', 'structured partnerships.'],
+  ['GROWTH & MARKETING', 'Brand positioning that', 'delivers measurable growth.'],
+  ['RETAIL & DISTRIBUTION', 'New retail channels and', 'distribution networks.'],
 ];
 
 /* ------------------------------------------------------------------ layouts */
@@ -161,24 +167,27 @@ const DESK = {
   word: { w: 1209, cx: 725, cy: 453 },
   badge: { x: 137, y: 252, r: 70 },
   copy0: { x: 55, size: 21, base: [770, 803] },
-  s1: { outline: { cap: 150, x: 55, cys: [222, 412, 603], lines: ['SOURCED.', 'PACKED.', 'SHIPPED.'] },
+  s1: { outline: { cap: 118, x: 55, cys: [160, 302, 444], lines: ['PARTNER.', 'SOURCE.', 'SCALE.'] },
         solid: [{ id: 's1a', xr: 1338, cy: 222, cap: 163 }, { id: 's1b', xr: 1388, cy: 417, cap: 160 }],
-        copy: { x: 55, size: 20, base: [754, 789] }, pill: { x: 752, cy: 676, w: 176, h: 52, cap: 15 } },
+        stats: { xs: [55, 200, 300, 400], cy: 560, cap: 46, lab: [604, 621], size: 13 },
+        copy: { x: 55, size: 18, base: [704], lead: 29, wrap: 660 },
+        clients: { x: 55, y: 848, size: 15 },
+        vision: { x: 925, y: 566, size: 18, base: 602, lead: 29, wrap: 455 },
+        pill: { x: 925, cy: 772, w: 176, h: 52, cap: 15 } },
   s2: { outline: { cap: 124, x: 55, cys: [203, 354, 506], lines: ['FRESH,', 'FROZEN,', 'READY.'] },
         copy: { x: 55, size: 20, base: [686, 721] }, card: { x: 763, cy: 453, w: 622, h: 555, r: 40, label: 17 },
-        pill: { x: 55, cy: 800, w: 176, h: 52, cap: 15 } },
-  s3: { outline: { cap: 124, x: 55, cys: [177, 321, 456], lines: ['ONE PARTNER', 'FOR EVERY', 'SHIPMENT.'] },
+        pill: { x: 55, cy: 800, w: 176, h: 52, cap: 15 }, pill2: { x: 245, cy: 800, w: 176, h: 52, cap: 15 } },
+  s3: { outline: { cap: 124, x: 55, cys: [177, 321, 456], lines: ['ONE PARTNER', 'FROM SOURCE', 'TO SHELF.'] },
         solid: [{ id: 's3a', xr: 1384, cy: 244, cap: 132 }, { id: 's3b', xl: 1036, cy: 401, cap: 139 }],
-        blurbs: { xs: [55, 305, 912], title: 587, body: [618, 647], size: 16, div: [280, 888], dy: [572, 664] },
-        pill: { x: 1226, cy: 616, w: 158, h: 50, cap: 14 }, foot: { x: 55, y: 860 } },
+        blurbs: { xs: [55, 305, 912, 1162], title: 587, body: [618, 647], size: 16, tsize: 13, div: [280, 888, 1140], dy: [572, 664] },
+        pill: { x: 1226, cy: 760, w: 158, h: 50, cap: 14 }, foot: { x: 55, y: 860 } },
   tile: { side: 330, cx: 720, cy: 450 },
   objs: [
     [0, 'chip', 'tuna-steak', 880, 220, 205, -0.2, 1],
     [1, 'chip', 'cumi-ring', 790, 148, 200, 0.12, 1.5],
-    [1, 'bead', 0, 668, 92, 40, 0, 1.5], [1, 'bead', 0, 884, 268, 44, 1.2, 1.5], [1, 'bead', 0, 1248, 588, 50, 2, 1.5],
-    [1, 'bead', 0, 1025, 669, 50, 0.6, 1.5], [1, 'bead', 0, 1265, 726, 52, 2.6, 1.5],
-    [1, 'chip', 'tongkol-batik', 1084, 738, 150, 0.1, 1.5],
-    [2, 'chip', 'kue', 470, 800, 150, 0.1, 1.5], [2, 'chip', 'cumi-tube', 1290, 92, 130, -0.15, 1.5],
+    [1, 'bead', 0, 668, 92, 40, 0, 1.5], [1, 'bead', 0, 884, 268, 44, 1.2, 1.5], [1, 'bead', 0, 1162, 776, 40, 2, 1.5],
+    [1, 'chip', 'tongkol-batik', 1295, 792, 140, 0.1, 1.5],
+    [2, 'chip', 'kue', 568, 800, 150, 0.1, 1.5], [2, 'chip', 'cumi-tube', 1290, 92, 130, -0.15, 1.5],
     [2, 'bead', 0, 1208, 772, 44, 0.3, 1.5],
     [3, 'chip', 'baby-tuna', 905, 128, 170, -0.22, 1.5], [3, 'chip', 'ikan-ayam-ayam', 404, 770, 200, 0.18, 1.5],
     [3, 'bead', 0, 187, 786, 32, 0, 1.5],
@@ -193,15 +202,16 @@ const MOB = {
   word: { w: 350, cx: 195, cy: 470 },
   badge: { x: 322, y: 282, r: 38 },
   copy0: { x: 20, size: 16, base: [650], lead: 25, wrap: 350 },
-  s1: { outline: { cap: 60, x: 20, cys: [150, 225, 300], lines: ['SOURCED.', 'PACKED.', 'SHIPPED.'] },
-        solid: [{ id: 's1a', xr: 370, cy: 590, cap: 62 }, { id: 's1b', xr: 370, cy: 662, cap: 62 }],
-        copy: { x: 20, size: 15, base: [726], lead: 22, wrap: 350 }, pill: { x: 20, cy: 818, w: 150, h: 38, cap: 13 } },
+  s1: { outline: { cap: 44, x: 20, cys: [96, 150, 204], lines: ['PARTNER.', 'SOURCE.', 'SCALE.'] },
+        solid: [{ id: 's1a', xr: 370, cy: 592, cap: 50 }, { id: 's1b', xr: 370, cy: 650, cap: 50 }],
+        stats: { xs: [20, 112, 204, 296], cy: 262, cap: 28, lab: [292, 306], size: 10.5 },
+        copy: { x: 20, size: 14, base: [706], lead: 20, wrap: 350, mob: true }, pill: { x: 20, cy: 818, w: 150, h: 38, cap: 13 } },
   s2: { outline: { cap: 50, x: 20, cys: [110, 175, 240], lines: ['FRESH,', 'FROZEN,', 'READY.'] },
         copy: { x: 20, size: 15, base: [300], lead: 22, wrap: 350 }, card: { x: 20, cy: 540, w: 350, h: 300, r: 26, label: 11 },
-        pill: { x: 20, cy: 740, w: 150, h: 40, cap: 13 } },
-  s3: { outline: { cap: 46, x: 20, cys: [110, 170, 230], lines: ['ONE PARTNER', 'FOR EVERY', 'SHIPMENT.'] },
+        pill: { x: 20, cy: 740, w: 150, h: 40, cap: 13 }, pill2: { x: 185, cy: 740, w: 150, h: 40, cap: 13 } },
+  s3: { outline: { cap: 46, x: 20, cys: [110, 170, 230], lines: ['ONE PARTNER', 'FROM SOURCE', 'TO SHELF.'] },
         solid: [{ id: 's3a', xr: 370, cy: 322, cap: 54 }, { id: 's3b', xr: 370, cy: 386, cap: 54 }],
-        blurbs: { x: 20, titles: [590, 660, 730], size: 15, lead: 19 },
+        blurbs: { xs: [20, 205], titles: [592, 676], size: 13, tsize: 10.5, lead: 17 },
         pill: { x: 20, cy: 806, w: 150, h: 38, cap: 13 } },
   tile: { side: 180, cx: 195, cy: 470 },
   objs: [
@@ -228,7 +238,7 @@ document.querySelectorAll('[data-wa]').forEach(a => a.href = waHref(a.dataset.wa
 
 // screen-reader copies
 $('#sr-copy').textContent = FL[0].copy.join(' ');
-$('#sr-s1').textContent = S1_COPY.join(' ');
+$('#sr-s1').textContent = [S1_COPY.join(' '), S1_STATS.map(st => `${st[0]}: ${st[1]} ${st[2]}`).join('. ') + '.', `Clients: Indogrosir, Lotte Grosir and Lotte Mart.`, `Our vision: ${S1_VISION[1]}`].join(' ');
 $('#sr-s2').textContent = S2_COPY.join(' ');
 $('#sr-cat').innerHTML = CATALOG.map(c => `<li>${c[1]} (${c[2]})</li>`).join('');
 $('#sr-svc').innerHTML = BLURBS.map(b => `<li>${b[0]}: ${b[1]} ${b[2]}</li>`).join('');
@@ -355,8 +365,35 @@ function heroLayers(f) {
 function section1() {
   const [c, ctx] = makeCanvas();
   ctx.fillStyle = COL.stage; ctx.fillRect(0, 0, vw, vh);
-  drawOutline(ctx, L.s1.outline);
-  drawCopy(ctx, S1_COPY, L.s1.copy, COL.ink);
+  const k = L.s1;
+  drawOutline(ctx, k.outline);
+  // stats: big cyan numbers with two-line labels
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  S1_STATS.forEach(([n, a, b], i) => {
+    ctx.font = anton(k.stats.cap); ctx.fillStyle = COL.cyan;
+    ctx.fillText(n, X(k.stats.xs[i]), Y(k.stats.cy + k.stats.cap / 2));
+    ctx.font = jakarta(600, k.stats.size); ctx.fillStyle = COL.label;
+    ctx.fillText(a, X(k.stats.xs[i]), Y(k.stats.lab[0])); ctx.fillText(b, X(k.stats.xs[i]), Y(k.stats.lab[1]));
+  });
+  drawCopy(ctx, k.copy.mob ? S1_COPY_M : S1_COPY, k.copy, COL.ink);
+  const label = (t, x, y, size) => {
+    ctx.font = jakarta(600, size); ctx.fillStyle = COL.label;
+    if (ctx.letterSpacing !== undefined) ctx.letterSpacing = `${1.4 * S}px`;
+    ctx.fillText(t, x, y);
+    const w = ctx.measureText(t).width;
+    if (ctx.letterSpacing !== undefined) ctx.letterSpacing = '0px';
+    return w;
+  };
+  if (k.clients) {
+    const w = label(S1_CLIENTS[0], X(k.clients.x), Y(k.clients.y), 13);
+    ctx.font = jakarta(600, k.clients.size); ctx.fillStyle = COL.ink;
+    ctx.fillText(S1_CLIENTS[1], X(k.clients.x) + w + 16 * S, Y(k.clients.y));
+  }
+  if (k.vision) {
+    label(S1_VISION[0], X(k.vision.x), Y(k.vision.y), 13);
+    ctx.font = jakarta(500, k.vision.size); ctx.fillStyle = COL.ink;
+    wrapLines(ctx, S1_VISION[1], k.vision.wrap * S).forEach((l, i) => ctx.fillText(l, X(k.vision.x), Y(k.vision.base + i * k.vision.lead)));
+  }
   return tex(c);
 }
 function section2() {
@@ -390,7 +427,7 @@ function section3() {
   const b = L.s3.blurbs;
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   const title = (t, x, y) => {
-    ctx.font = jakarta(600, 13); ctx.fillStyle = COL.label;
+    ctx.font = jakarta(600, b.tsize); ctx.fillStyle = COL.label;
     if (ctx.letterSpacing !== undefined) ctx.letterSpacing = `${1.4 * S}px`;
     ctx.fillText(t, x, y);
     if (ctx.letterSpacing !== undefined) ctx.letterSpacing = '0px';
@@ -404,10 +441,11 @@ function section3() {
     ctx.fillStyle = COL.divider;
     b.div.forEach(dx => ctx.fillRect(Math.round(X(dx)), Y(b.dy[0]), 1, (b.dy[1] - b.dy[0]) * S));
   } else {
-    BLURBS.forEach((bl, i) => {
-      title(bl[0], X(b.x), Y(b.titles[i]));
+    BLURBS.forEach((bl, i) => {   // 2 × 2 grid
+      const x = X(b.xs[i % 2]), ty = b.titles[Math.floor(i / 2)];
+      title(bl[0], x, Y(ty));
       ctx.font = jakarta(500, b.size); ctx.fillStyle = COL.ink;
-      ctx.fillText(bl[1], X(b.x), Y(b.titles[i] + 21)); ctx.fillText(bl[2], X(b.x), Y(b.titles[i] + 21 + b.lead));
+      ctx.fillText(bl[1], x, Y(ty + 19)); ctx.fillText(bl[2], x, Y(ty + 19 + b.lead));
     });
   }
   return tex(c);
@@ -589,7 +627,7 @@ function layoutDOM() {
   const wb = $('#wordbtn'), ww = L.word.w * S;
   Object.assign(wb.style, { left: X(L.word.cx) - ww / 2 + 'px', top: Y(L.word.cy) - ww * 0.2 + 'px', width: ww + 'px', height: ww * 0.4 + 'px' });
   for (const k of ['s1', 's3']) for (const s of L[k].solid) placeAnton($('#' + s.id), s.cap, s.cy, s.xr !== undefined ? { xr: s.xr } : { x: s.xl });
-  placePill($('#pill-s1'), L.s1.pill); placePill($('#pill-s2'), L.s2.pill); placePill($('#pill-s3'), L.s3.pill);
+  placePill($('#pill-s1'), L.s1.pill); placePill($('#pill-s2'), L.s2.pill); placePill($('#pill-s2b'), L.s2.pill2); placePill($('#pill-s3'), L.s3.pill);
   if (L.s3.foot) Object.assign($('#foot').style, { left: X(L.s3.foot.x) + 'px', top: Y(L.s3.foot.y) + 'px', fontSize: Math.max(12, 13 * S) + 'px' });
   // which DOM elements recolour during the hero wipe, and where their centre sits (0–1 across the screen)
   tints = [...document.querySelectorAll('#s0 .tint')].map(el => { const r = el.getBoundingClientRect(); return { el, u: (r.left + r.width / 2) / vw }; });

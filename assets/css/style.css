@@ -206,6 +206,10 @@ p { margin: 0 0 1em; }
   padding: 26px 30px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm);
 }
 .catalog-foot p { margin: 0; font-weight: 600; color: var(--navy); max-width: 560px; }
+.catalog-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.archive-link { margin: 32px 0 0; text-align: center; }
+.archive-link a { font-weight: 700; color: var(--blue); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.archive-link a:hover { color: var(--navy); }
 
 /* partners */
 .logo-groups { display: grid; gap: 24px; }
@@ -334,6 +338,7 @@ p { margin: 0 0 1em; }
   .product-body h3 { font-size: 1rem; margin-bottom: 4px; }
   .product-body p { font-size: .8rem; line-height: 1.45; }
   .catalog-foot { padding: 22px 20px; margin-top: 24px; }
+  .catalog-actions { width: 100%; }
   .catalog-foot .btn { width: 100%; }
   .logo-group { padding: 20px; }
   .logos { grid-template-columns: 1fr 1fr 1fr; gap: 10px; }

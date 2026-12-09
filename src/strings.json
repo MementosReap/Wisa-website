@@ -137,7 +137,9 @@
     "lb_next": "Foto berikutnya",
     "wa_float_label": "Chat dengan kami via WhatsApp",
     "wa_float_tip": "Chat dengan kami",
-    "wa_text": "Halo PT. Wisa Multi Solusi, saya ingin bertanya mengenai layanan Anda.\n\nNama:\nPerusahaan:\nKebutuhan:"
+    "wa_text": "Halo PT. Wisa Multi Solusi, saya ingin bertanya mengenai layanan Anda.\n\nNama:\nPerusahaan:\nKebutuhan:",
+    "archive_link": "Lihat semua foto produk dan proyek di arsip",
+    "archive_btn": "Lihat semua foto"
   },
   "en": {
     "html_lang": "en",
@@ -277,6 +279,8 @@
     "lb_next": "Next photo",
     "wa_float_label": "Chat with us on WhatsApp",
     "wa_float_tip": "Chat with us",
-    "wa_text": "Hello PT. Wisa Multi Solusi, I would like to ask about your services.\n\nName:\nCompany:\nInquiry:"
+    "wa_text": "Hello PT. Wisa Multi Solusi, I would like to ask about your services.\n\nName:\nCompany:\nInquiry:",
+    "archive_link": "Browse every product and project photo in the archive",
+    "archive_btn": "Browse all photos"
   }
 }
