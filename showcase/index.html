@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wisa Multi Solusi | Seafood & Supply</title>
+<meta name="description" content="PT. Wisa Multi Solusi supplies frozen seafood, textile work, VCI wrapping and cold storage from Jakarta, Indonesia.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A1530">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/brand/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@500;600;700&display=block" rel="stylesheet">
+<style>
+  :root {
+    --stage: #0A1530; --cyan: #33D0F2; --blue: #1E8FE6; --deep: #1550C4;
+    --slate: #8FA3C8; --ink: #EEF3FB; --navy: #0A1530;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--stage); color: var(--ink); }
+  body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; overflow-x: hidden; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  #gl { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; display: block; }
+  #front { position: relative; z-index: 1; }
+  .sec { position: relative; width: 100%; overflow: hidden; pointer-events: none; }
+  .abs { position: absolute; white-space: nowrap; margin: 0; }
+  .anton { font-family: Anton, Impact, sans-serif; font-weight: 400; line-height: 1; text-transform: uppercase; }
+  a, button { pointer-events: auto; }
+  .logo { display: flex; align-items: center; gap: .28em; color: #fff; text-decoration: none; transition: color .35s; }
+  .logo img { height: 1.05em; width: auto; display: block; }
+  .navlink { color: var(--slate); text-decoration: none; transition: color .35s; }
+  .navlink:hover { color: var(--ink); }
+  .navlink.alt { color: #0E3A66; }
+  .navlink.alt:hover { color: var(--navy); }
+  .logo.alt { color: var(--navy); }
+  .pill {
+    display: flex; align-items: center; justify-content: center; border-radius: 999px; text-decoration: none;
+    background: var(--cyan); color: var(--navy); letter-spacing: .02em; border: 0; cursor: pointer;
+    transition: color .35s, background .35s, transform .2s;
+  }
+  .pill:hover { transform: translateY(-2px); }
+  .pill span { display: block; line-height: 1; }
+  .pill.alt { background: var(--navy); color: var(--cyan); }
+  .solid { color: var(--cyan); }
+  .wordbtn { position: absolute; background: transparent; border: 0; padding: 0; cursor: pointer; }
+  .wordbtn:focus-visible, .pill:focus-visible, .navlink:focus-visible, .logo:focus-visible, .foot a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+  .foot { font-size: 13px; color: var(--slate); }
+  .foot a { color: var(--ink); text-decoration: none; border-bottom: 1px solid rgba(238,243,251,.3); }
+  .foot a:hover { border-color: var(--cyan); }
+  .sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  #veil { position: fixed; inset: 0; z-index: 10; background: var(--stage); transition: opacity .6s ease; pointer-events: none; }
+  .mobile-only { display: none; }
+  .is-mobile .desk-only { display: none !important; }
+  .is-mobile .mobile-only { display: block; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<main id="front">
+  <!-- 0 · hero -->
+  <section class="sec" id="s0" aria-labelledby="h-hero">
+    <a class="abs anton logo tint" id="logo" href="../" aria-label="Wisa Multi Solusi, main website"><img src="../assets/img/brand/mark.svg" alt=""><span>WISA</span></a>
+    <nav aria-label="Main" class="desk-only">
+      <a class="abs anton navlink tint" data-go="1" href="#s1">About</a>
+      <a class="abs anton navlink tint" data-go="2" href="#s2">Catalogue</a>
+      <a class="abs anton navlink tint" data-go="3" href="#s3">Services</a>
+      <a class="abs anton navlink tint" data-go="3" href="#s3">Contact</a>
+    </nav>
+    <a class="abs anton pill tint" id="pill-wa" data-wa="general" href="#" target="_blank" rel="noopener"><span>WhatsApp</span></a>
+    <a class="abs anton pill tint" id="pill-cat" data-go="2" href="#s2"><span>View catalogue</span></a>
+    <button class="wordbtn" id="wordbtn" type="button" aria-label="Switch between seafood and textile"></button>
+    <h1 class="sr" id="h-hero">PT. Wisa Multi Solusi: <span id="sr-word">Seafood</span></h1>
+    <p class="sr" id="sr-copy"></p>
+  </section>
+
+  <!-- 1 · company profile -->
+  <section class="sec" id="s1" aria-labelledby="h-about">
+    <h2 class="sr" id="h-about">Sourced, packed, shipped. Multi solusi.</h2>
+    <p class="sr" id="sr-s1"></p>
+    <p class="abs anton solid" id="s1a" aria-hidden="true">Multi</p>
+    <p class="abs anton solid" id="s1b" aria-hidden="true">Solusi</p>
+    <a class="abs anton pill" id="pill-s1" data-go="3" href="#s3"><span>Our services</span></a>
+  </section>
+
+  <!-- 2 · catalogue -->
+  <section class="sec" id="s2" aria-labelledby="h-cat">
+    <h2 class="sr" id="h-cat">Fresh, frozen, ready. Seafood catalogue.</h2>
+    <p class="sr" id="sr-s2"></p>
+    <ul class="sr" id="sr-cat"></ul>
+    <a class="abs anton pill" id="pill-s2" data-wa="catalog" href="#" target="_blank" rel="noopener"><span>Ask for prices</span></a>
+  </section>
+
+  <!-- 3 · services & contact -->
+  <section class="sec" id="s3" aria-labelledby="h-svc">
+    <h2 class="sr" id="h-svc">One partner for every shipment. Let's talk.</h2>
+    <ul class="sr" id="sr-svc"></ul>
+    <p class="abs anton solid" id="s3a" aria-hidden="true">Let's</p>
+    <p class="abs anton solid" id="s3b" aria-hidden="true">Talk</p>
+    <a class="abs anton pill" id="pill-s3" data-wa="general" href="#" target="_blank" rel="noopener"><span>Contact us</span></a>
+    <p class="abs foot desk-only" id="foot">Citicon Tower Lt. 10, Jl. Letjen S. Parman Kav. 72, Slipi, Jakarta Barat 11410 &nbsp;·&nbsp; <a href="mailto:wisamultisolusi@gmail.com">wisamultisolusi@gmail.com</a> &nbsp;·&nbsp; <a href="tel:+6287886287572">+62 878-8628-7572</a> &nbsp;·&nbsp; <a href="../">Full website</a></p>
+  </section>
+</main>
+<div id="veil"></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+/* ------------------------------------------------------------------ content */
+const WA_NUMBER = '6287886287572';
+const WA = {
+  general: 'Hello PT. Wisa Multi Solusi, I would like to ask about your services.\n\nName:\nCompany:\nInquiry:',
+  catalog: 'Hello PT. Wisa Multi Solusi, I would like to ask about your seafood catalogue.\n\nProduct:\nQuantity:\nDelivery location:',
+};
+const CATALOG = [
+  ['cucut-air', 'Cucut Air', 'Shark'], ['baby-tuna', 'Baby Tuna', 'Small tuna'], ['tuna-steak', 'Tuna Steak', 'Vacuum-packed'],
+  ['tongkol-batik', 'Tongkol Batik', 'Kawakawa'], ['tongkol-lisong', 'Tongkol Lisong', 'Bullet tuna'], ['kue', 'Kue', 'Trevally'],
+  ['cumi-ring', 'Cumi Ring', 'Squid rings'], ['cumi-tube', 'Cumi Tube', 'Squid tubes'], ['ikan-ayam-ayam', 'Ikan Ayam Ayam', 'Fillets'],
+];
+const IMG = s => `../assets/img/catalog/${s}.jpg`;
+
+const COL = { stage: '#0A1530', cyan: '#33D0F2', ink: '#EEF3FB', label: '#8FA3C8', divider: '#24335A' };
+
+// two hero states (A = SEAFOOD, default · B = TEXTILE)
+const FL = [
+  { word: 'SEAFOOD', bg: '#0A1530', wordC: '#33D0F2', copyC: '#EEF3FB', badge: '#1550C4', badgeT: '#FFFFFF',
+    copy: ['Frozen seafood, handled with care. Wisa sources, processes and',
+           'supplies tuna, squid and reef fish from Indonesian waters.'],
+    glass: { color: '#c4f1ff', att: '#1E8FE6', dist: 1.5, em: '#0a64ff' }, wC: '#ffffff' },
+  { word: 'TEXTILE', bg: '#33D0F2', wordC: '#0A1530', copyC: '#0A1530', badge: '#0A1530', badgeT: '#33D0F2',
+    copy: ['Garments, finished right. Wisa produces and finishes textile',
+           'work with trusted partners, from the cutting room to shipment.'],
+    glass: { color: '#d9e3ff', att: '#1550C4', dist: 1.0, em: '#0b2a9e' }, wC: '#0A1530' },
+];
+const S1_COPY = ['PT. Wisa Multi Solusi is a Jakarta supplier of seafood, textile work',
+                 'and industrial packing, trusted by retailers since 2024.'];
+const S2_COPY = ['Tuna, tongkol, squid and reef fish, frozen and packed',
+                 'to order. Message us for sizes, stock and prices.'];
+const BLURBS = [
+  ['SEAFOOD SUPPLY', 'Tuna, squid and reef fish,', 'frozen and packed to order.'],
+  ['TEXTILE & VCI WRAP', 'Garment finishing and', 'anti-corrosion wrapping.'],
+  ['COLD STORAGE', 'Portable freezer units', 'for fishing communities.'],
+];
+
+/* ------------------------------------------------------------------ layouts */
+const DESK = {
+  W: 1440, H: 900,
+  logo: { x: 56, cy: 58, cap: 34 },
+  nav: { cy: 58, cap: 17, xs: [490, 586, 722, 846] },
+  wa: { x: 1270, cy: 58, w: 114, h: 48, cap: 14 },
+  cat: { x: 1208, cy: 775, w: 176, h: 52, cap: 15 },
+  word: { w: 1209, cx: 725, cy: 453 },
+  badge: { x: 137, y: 252, r: 70 },
+  copy0: { x: 55, size: 21, base: [770, 803] },
+  s1: { outline: { cap: 150, x: 55, cys: [222, 412, 603], lines: ['SOURCED.', 'PACKED.', 'SHIPPED.'] },
+        solid: [{ id: 's1a', xr: 1338, cy: 222, cap: 163 }, { id: 's1b', xr: 1388, cy: 417, cap: 160 }],
+        copy: { x: 55, size: 20, base: [754, 789] }, pill: { x: 752, cy: 676, w: 176, h: 52, cap: 15 } },
+  s2: { outline: { cap: 124, x: 55, cys: [203, 354, 506], lines: ['FRESH,', 'FROZEN,', 'READY.'] },
+        copy: { x: 55, size: 20, base: [686, 721] }, card: { x: 763, cy: 453, w: 622, h: 555, r: 40, label: 17 },
+        pill: { x: 55, cy: 800, w: 176, h: 52, cap: 15 } },
+  s3: { outline: { cap: 124, x: 55, cys: [177, 321, 456], lines: ['ONE PARTNER', 'FOR EVERY', 'SHIPMENT.'] },
+        solid: [{ id: 's3a', xr: 1384, cy: 244, cap: 132 }, { id: 's3b', xl: 1036, cy: 401, cap: 139 }],
+        blurbs: { xs: [55, 305, 912], title: 587, body: [618, 647], size: 16, div: [280, 888], dy: [572, 664] },
+        pill: { x: 1226, cy: 616, w: 158, h: 50, cap: 14 }, foot: { x: 55, y: 860 } },
+  tile: { side: 330, cx: 720, cy: 450 },
+  objs: [
+    [0, 'chip', 'tuna-steak', 880, 220, 205, -0.2, 1],
+    [1, 'chip', 'cumi-ring', 790, 148, 200, 0.12, 1.5],
+    [1, 'bead', 0, 668, 92, 40, 0, 1.5], [1, 'bead', 0, 884, 268, 44, 1.2, 1.5], [1, 'bead', 0, 1248, 588, 50, 2, 1.5],
+    [1, 'bead', 0, 1025, 669, 50, 0.6, 1.5], [1, 'bead', 0, 1265, 726, 52, 2.6, 1.5],
+    [1, 'chip', 'tongkol-batik', 1084, 738, 150, 0.1, 1.5],
+    [2, 'chip', 'kue', 470, 800, 150, 0.1, 1.5], [2, 'chip', 'cumi-tube', 1290, 92, 130, -0.15, 1.5],
+    [2, 'bead', 0, 1208, 772, 44, 0.3, 1.5],
+    [3, 'chip', 'baby-tuna', 905, 128, 170, -0.22, 1.5], [3, 'chip', 'ikan-ayam-ayam', 404, 770, 200, 0.18, 1.5],
+    [3, 'bead', 0, 187, 786, 32, 0, 1.5],
+  ],
+};
+const MOB = {
+  W: 390, H: 844, mobile: true,
+  logo: { x: 20, cy: 34, cap: 20 },
+  nav: null,
+  wa: { x: 280, cy: 34, w: 90, h: 34, cap: 12 },
+  cat: { x: 20, cy: 760, w: 150, h: 42, cap: 13 },
+  word: { w: 350, cx: 195, cy: 470 },
+  badge: { x: 322, y: 282, r: 38 },
+  copy0: { x: 20, size: 16, base: [650], lead: 25, wrap: 350 },
+  s1: { outline: { cap: 60, x: 20, cys: [150, 225, 300], lines: ['SOURCED.', 'PACKED.', 'SHIPPED.'] },
+        solid: [{ id: 's1a', xr: 370, cy: 590, cap: 62 }, { id: 's1b', xr: 370, cy: 662, cap: 62 }],
+        copy: { x: 20, size: 15, base: [726], lead: 22, wrap: 350 }, pill: { x: 20, cy: 818, w: 150, h: 38, cap: 13 } },
+  s2: { outline: { cap: 50, x: 20, cys: [110, 175, 240], lines: ['FRESH,', 'FROZEN,', 'READY.'] },
+        copy: { x: 20, size: 15, base: [300], lead: 22, wrap: 350 }, card: { x: 20, cy: 540, w: 350, h: 300, r: 26, label: 11 },
+        pill: { x: 20, cy: 740, w: 150, h: 40, cap: 13 } },
+  s3: { outline: { cap: 46, x: 20, cys: [110, 170, 230], lines: ['ONE PARTNER', 'FOR EVERY', 'SHIPMENT.'] },
+        solid: [{ id: 's3a', xr: 370, cy: 322, cap: 54 }, { id: 's3b', xr: 370, cy: 386, cap: 54 }],
+        blurbs: { x: 20, titles: [590, 660, 730], size: 15, lead: 19 },
+        pill: { x: 20, cy: 806, w: 150, h: 38, cap: 13 } },
+  tile: { side: 180, cx: 195, cy: 470 },
+  objs: [
+    [0, 'chip', 'tuna-steak', 90, 330, 110, -0.2, 1],
+    [1, 'chip', 'cumi-ring', 318, 78, 100, 0.12, 1.5], [1, 'bead', 0, 40, 395, 22, 0, 1.5], [1, 'bead', 0, 355, 420, 24, 1.2, 1.5],
+    [1, 'bead', 0, 60, 552, 24, 2, 1.5], [1, 'chip', 'tongkol-batik', 322, 470, 100, 0.1, 1.5],
+    [2, 'bead', 0, 360, 770, 22, 0, 1.5],
+    [3, 'chip', 'baby-tuna', 72, 322, 92, -0.2, 1.5], [3, 'bead', 0, 362, 548, 22, 0, 1.5],
+  ],
+};
+
+/* ------------------------------------------------------------------ helpers */
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const easeIn = t => t * t * t;
+const easeOut = t => 1 - Math.pow(1 - t, 3);
+const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const DPR = Math.min(2, window.devicePixelRatio || 1);
+const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = rej; i.src = src; });
+const waHref = k => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA[k])}`;
+document.querySelectorAll('[data-wa]').forEach(a => a.href = waHref(a.dataset.wa));
+
+// screen-reader copies
+$('#sr-copy').textContent = FL[0].copy.join(' ');
+$('#sr-s1').textContent = S1_COPY.join(' ');
+$('#sr-s2').textContent = S2_COPY.join(' ');
+$('#sr-cat').innerHTML = CATALOG.map(c => `<li>${c[1]} (${c[2]})</li>`).join('');
+$('#sr-svc').innerHTML = BLURBS.map(b => `<li>${b[0]}: ${b[1]} ${b[2]}</li>`).join('');
+
+/* ------------------------------------------------------------------ state */
+let L, S, OX, OY, vw, vh, CAMZ, KZ, mobile;
+let CAPR = 0.735, CAPC = 0.5;          // Anton cap-height ratio; cap-centre from top of a 1em line box
+let cur = 0;                            // current hero state
+let sw = null, lastSwitch = performance.now();
+const X = x => OX + x * S, Y = y => OY + y * S;
+
+/* ------------------------------------------------------------------ fonts + images */
+await Promise.all([
+  document.fonts.load('100px Anton'),
+  document.fonts.load('500 20px "Plus Jakarta Sans"'),
+  document.fonts.load('600 13px "Plus Jakarta Sans"'),
+  document.fonts.load('700 20px "Plus Jakarta Sans"'),
+]);
+{
+  const c = document.createElement('canvas').getContext('2d');
+  c.font = '100px Anton';
+  const m = c.measureText('H');
+  CAPR = m.actualBoundingBoxAscent / 100;
+  const asc = m.fontBoundingBoxAscent / 100, desc = m.fontBoundingBoxDescent / 100;
+  CAPC = (1 - (asc + desc)) / 2 + asc - CAPR / 2;
+}
+const PHOTOS = {};
+await Promise.all(CATALOG.map(async c => { PHOTOS[c[0]] = await loadImg(IMG(c[0])); }));
+
+/* ------------------------------------------------------------------ three setup */
+const canvas = $('#gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(DPR);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+renderer.setClearColor(COL.stage);
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(18, 1, 1, 10000);
+const dir = new THREE.DirectionalLight(0xffffff, 2.2);
+dir.position.set(-0.6, 1, 0.9).multiplyScalar(1000);
+scene.add(dir, new THREE.AmbientLight(0xffffff, 0.35));
+
+const DEEP = -1100;
+const unitPlane = new THREE.PlaneGeometry(1, 1);
+
+/* ------------------------------------------------------------------ canvas helpers */
+function makeCanvas() {
+  const c = document.createElement('canvas');
+  c.width = Math.round(vw * DPR); c.height = Math.round(vh * DPR);
+  const ctx = c.getContext('2d');
+  ctx.scale(DPR, DPR);
+  return [c, ctx];
+}
+const anton = cap => `${cap / CAPR * S}px Anton`;
+const jakarta = (w, size) => `${w} ${size * S}px "Plus Jakarta Sans"`;
+function wrapLines(ctx, text, maxW) {
+  const words = text.split(' '), out = []; let line = '';
+  for (const w of words) {
+    const t = line ? line + ' ' + w : w;
+    if (ctx.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t;
+  }
+  if (line) out.push(line);
+  return out;
+}
+function drawCopy(ctx, lines, spec, color) {
+  ctx.fillStyle = color; ctx.font = jakarta(500, spec.size); ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+  const list = spec.wrap ? wrapLines(ctx, lines.join(' '), spec.wrap * S) : lines;
+  list.forEach((l, i) => ctx.fillText(l, X(spec.x), Y(spec.wrap ? spec.base[0] + i * spec.lead : spec.base[i])));
+}
+function drawOutline(ctx, o) {
+  ctx.font = anton(o.cap); ctx.strokeStyle = COL.ink; ctx.lineWidth = 1.7 * S; ctx.lineJoin = 'round';
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  o.lines.forEach((t, i) => ctx.strokeText(t, X(o.x), Y(o.cys[i] + o.cap / 2)));
+}
+function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+function cover(ctx, img, x, y, w, h) {
+  const s = Math.max(w / img.width, h / img.height), iw = w / s, ih = h / s;
+  ctx.drawImage(img, (img.width - iw) / 2, (img.height - ih) / 2, iw, ih, x, y, w, h);
+}
+function tex(c) { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; return t; }
+
+/* ------------------------------------------------------------------ hero layers */
+let wordMetrics = { base: 0, cap: 0 };
+function heroLayers(f) {
+  const F = FL[f];
+  // 1 · static
+  const [c1, x1] = makeCanvas();
+  x1.fillStyle = F.bg; x1.fillRect(0, 0, vw, vh);
+  drawCopy(x1, F.copy, L.copy0, F.copyC);
+  // 2 · word mask, ink width fitted exactly
+  const [c2, x2] = makeCanvas();
+  x2.font = '100px Anton';
+  const m = x2.measureText(F.word);
+  const inkW = m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
+  const size = 100 * (L.word.w * S) / inkW, cap = size * CAPR;
+  x2.font = `${size}px Anton`;
+  const m2 = x2.measureText(F.word);
+  const x = X(L.word.cx) - (m2.actualBoundingBoxRight - m2.actualBoundingBoxLeft) / 2;
+  const base = Y(L.word.cy) + cap / 2;
+  x2.fillStyle = '#fff'; x2.textBaseline = 'alphabetic'; x2.fillText(F.word, x, base);
+  if (f === 0) wordMetrics = { base, cap };
+  // 3 · overlay: starburst badge
+  const [c3, x3] = makeCanvas();
+  const b = L.badge, cx = X(b.x), cy = Y(b.y), r = b.r * S, n = 22, depth = 0.14;
+  x3.beginPath();
+  for (let i = 0; i < n * 2; i++) {
+    const a = (i / (n * 2)) * Math.PI * 2 - Math.PI / 2, rr = i % 2 ? r * (1 - depth) : r;
+    x3.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr);
+  }
+  x3.closePath(); x3.fillStyle = F.badge; x3.fill();
+  x3.fillStyle = F.badgeT; x3.textAlign = 'center'; x3.textBaseline = 'alphabetic';
+  x3.font = `${0.2 * r / CAPR * 0.9}px Anton`;
+  if (x3.letterSpacing !== undefined) x3.letterSpacing = `${0.06 * r}px`;
+  x3.fillText('SINCE', cx, cy - 0.16 * r);
+  if (x3.letterSpacing !== undefined) x3.letterSpacing = '0px';
+  x3.font = `${0.52 * r}px Anton`;
+  x3.fillText('2024', cx, cy + 0.36 * r);
+  return { t: tex(c1), w: tex(c2), o: tex(c3) };
+}
+
+/* ------------------------------------------------------------------ sections 1–3 */
+function section1() {
+  const [c, ctx] = makeCanvas();
+  ctx.fillStyle = COL.stage; ctx.fillRect(0, 0, vw, vh);
+  drawOutline(ctx, L.s1.outline);
+  drawCopy(ctx, S1_COPY, L.s1.copy, COL.ink);
+  return tex(c);
+}
+function section2() {
+  const [c, ctx] = makeCanvas();
+  ctx.fillStyle = COL.stage; ctx.fillRect(0, 0, vw, vh);
+  drawOutline(ctx, L.s2.outline);
+  drawCopy(ctx, S2_COPY, L.s2.copy, COL.ink);
+  // catalogue mosaic card
+  const k = L.s2.card, x = X(k.x), w = k.w * S, h = k.h * S, y = Y(k.cy) - h / 2, gap = 6 * S;
+  ctx.save(); roundRect(ctx, x, y, w, h, k.r * S); ctx.clip();
+  ctx.fillStyle = '#06102a'; ctx.fillRect(x, y, w, h);
+  const cw = (w - gap * 2) / 3, ch = (h - gap * 2) / 3;
+  CATALOG.forEach((p, i) => {
+    const cx = x + (i % 3) * (cw + gap), cy = y + Math.floor(i / 3) * (ch + gap);
+    cover(ctx, PHOTOS[p[0]], cx, cy, cw, ch);
+    const g = ctx.createLinearGradient(0, cy + ch * .45, 0, cy + ch);
+    g.addColorStop(0, 'rgba(6,16,42,0)'); g.addColorStop(1, 'rgba(6,16,42,.85)');
+    ctx.fillStyle = g; ctx.fillRect(cx, cy, cw, ch);
+    ctx.fillStyle = '#fff'; ctx.font = jakarta(700, k.label); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText(p[1], cx + 12 * S, cy + ch - 12 * S);
+    ctx.fillStyle = COL.cyan; ctx.font = `${k.label * 0.7 / CAPR * S}px Anton`;
+    ctx.fillText(String(i + 1).padStart(2, '0'), cx + 12 * S, cy + 12 * S + k.label * 0.7 * S);
+  });
+  ctx.restore();
+  return tex(c);
+}
+function section3() {
+  const [c, ctx] = makeCanvas();
+  ctx.fillStyle = COL.stage; ctx.fillRect(0, 0, vw, vh);
+  drawOutline(ctx, L.s3.outline);
+  const b = L.s3.blurbs;
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  const title = (t, x, y) => {
+    ctx.font = jakarta(600, 13); ctx.fillStyle = COL.label;
+    if (ctx.letterSpacing !== undefined) ctx.letterSpacing = `${1.4 * S}px`;
+    ctx.fillText(t, x, y);
+    if (ctx.letterSpacing !== undefined) ctx.letterSpacing = '0px';
+  };
+  if (!mobile) {
+    BLURBS.forEach((bl, i) => {
+      title(bl[0], X(b.xs[i]), Y(b.title));
+      ctx.font = jakarta(500, b.size); ctx.fillStyle = COL.ink;
+      ctx.fillText(bl[1], X(b.xs[i]), Y(b.body[0])); ctx.fillText(bl[2], X(b.xs[i]), Y(b.body[1]));
+    });
+    ctx.fillStyle = COL.divider;
+    b.div.forEach(dx => ctx.fillRect(Math.round(X(dx)), Y(b.dy[0]), 1, (b.dy[1] - b.dy[0]) * S));
+  } else {
+    BLURBS.forEach((bl, i) => {
+      title(bl[0], X(b.x), Y(b.titles[i]));
+      ctx.font = jakarta(500, b.size); ctx.fillStyle = COL.ink;
+      ctx.fillText(bl[1], X(b.x), Y(b.titles[i] + 21)); ctx.fillText(bl[2], X(b.x), Y(b.titles[i] + 21 + b.lead));
+    });
+  }
+  return tex(c);
+}
+
+/* ------------------------------------------------------------------ floating objects (opaque, refracted by the glass) */
+const chipTex = {}, beadTex = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
+  const g = x.createRadialGradient(46, 42, 4, 64, 64, 62);
+  g.addColorStop(0, '#e6fbff'); g.addColorStop(.25, '#7fdcff'); g.addColorStop(.7, '#1E8FE6'); g.addColorStop(1, '#0D3FB0');
+  x.fillStyle = g; x.beginPath(); x.arc(64, 64, 62, 0, Math.PI * 2); x.fill();
+  return tex(c);
+})();
+function chip(slug) {
+  if (chipTex[slug]) return chipTex[slug];
+  const W = 480, H = 360, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  roundRect(x, 0, W, H, 34); x.fillStyle = '#fff'; x.fill();
+  x.save(); roundRect(x, 12, 12, W - 24, H - 24, 24); x.clip();
+  cover(x, PHOTOS[slug], 12, 12, W - 24, H - 24);
+  const g = x.createLinearGradient(0, H * .5, 0, H); g.addColorStop(0, 'rgba(6,16,42,0)'); g.addColorStop(1, 'rgba(6,16,42,.8)');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.fillStyle = '#fff'; x.font = '700 30px "Plus Jakarta Sans"'; x.textBaseline = 'alphabetic';
+  x.fillText(CATALOG.find(p => p[0] === slug)[1], 34, H - 36);
+  x.restore();
+  return (chipTex[slug] = tex(c));
+}
+const objects = [];
+function buildObjects() {
+  objects.forEach(o => { scene.remove(o.mesh); o.mesh.material.dispose(); });
+  objects.length = 0;
+  for (const [sec, kind, item, x, y, w, rot, par] of L.objs) {
+    const mat = new THREE.MeshBasicMaterial({ map: kind === 'chip' ? chip(item) : beadTex, alphaTest: 0.5 });
+    const mesh = new THREE.Mesh(unitPlane, mat);
+    const h = kind === 'chip' ? w * 0.75 : w;
+    mesh.scale.set(w * S * KZ, h * S * KZ, 1);
+    scene.add(mesh);
+    objects.push({ mesh, sec, x, y, h, rot, par, idle: sec === 0, phase: Math.random() * Math.PI * 2 });
+  }
+}
+
+/* ------------------------------------------------------------------ page planes */
+const heroUniforms = {
+  tA: { value: null }, tB: { value: null }, wA: { value: null }, wB: { value: null }, oA: { value: null }, oB: { value: null },
+  cwA: { value: new THREE.Color() }, cwB: { value: new THREE.Color() }, pw: { value: 0 },
+  wordBase: { value: 0.5 }, wordCap: { value: 0.3 },
+};
+const heroMat = new THREE.ShaderMaterial({
+  uniforms: heroUniforms,
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`,
+  fragmentShader: `
+    uniform sampler2D tA, tB, wA, wB, oA, oB; uniform vec3 cwA, cwB; uniform float pw, wordBase, wordCap;
+    varying vec2 vUv;
+    float mask(sampler2D t, vec2 uv){ if (uv.x < 0. || uv.x > 1.) return 0.; return texture2D(t, uv).a; }
+    void main(){
+      vec2 uv = vUv;
+      float wave = 0.045 * sin(uv.y * 7. + pw * 6.2831853) + 0.025 * sin(uv.y * 15. - pw * 9.);
+      float edge = mix(1.12, -0.12, pw) + wave * smoothstep(0., .15, pw) * smoothstep(1., .85, pw);
+      float onNew = step(edge, uv.x);
+      float nearE = exp(-pow((uv.x - edge) / 0.16, 2.));
+      float s = sin((uv.y - wordBase) / wordCap * 6.2831853 + 1.2);
+      float bend = 0.07 * nearE * s * smoothstep(0., .12, pw) * smoothstep(1., .88, pw);
+      vec3 col = mix(texture2D(tA, uv).rgb, texture2D(tB, uv).rgb, onNew);
+      col = mix(col, cwA, mask(wA, uv + vec2(pw * 0.30 + bend, 0.)) * (1. - onNew));
+      col = mix(col, cwB, mask(wB, uv + vec2(-(1. - pw) * 0.22 + bend, 0.)) * onNew);
+      vec4 o = mix(texture2D(oA, uv), texture2D(oB, uv), onNew);
+      col = mix(col, o.rgb, o.a);
+      gl_FragColor = vec4(col, 1.);
+      #include <colorspace_fragment>
+    }`,
+});
+const planes = [new THREE.Mesh(unitPlane, heroMat)];
+for (let i = 1; i < 4; i++) planes.push(new THREE.Mesh(unitPlane, new THREE.MeshBasicMaterial()));
+planes.forEach(p => scene.add(p));
+let heroTex = [];
+function setHero(a, b) {
+  const A = heroTex[a], B = heroTex[b];
+  heroUniforms.tA.value = A.t; heroUniforms.wA.value = A.w; heroUniforms.oA.value = A.o; heroUniforms.cwA.value.set(FL[a].wordC);
+  heroUniforms.tB.value = B.t; heroUniforms.wB.value = B.w; heroUniforms.oB.value = B.o; heroUniforms.cwB.value.set(FL[b].wordC);
+}
+
+/* ------------------------------------------------------------------ shadow */
+const shadow = (() => {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 256; const x = c.getContext('2d');
+  const g = x.createRadialGradient(128, 128, 0, 128, 128, 128);
+  g.addColorStop(0, 'rgba(0,0,0,.85)'); g.addColorStop(.55, 'rgba(0,0,0,.35)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 256, 256);
+  const m = new THREE.Mesh(unitPlane, new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, opacity: 0.5, depthWrite: false }));
+  scene.add(m); return m;
+})();
+
+/* ------------------------------------------------------------------ the glass logo tile */
+// Superellipsoid: a rounded square (like the logo box) whose faces bulge into a lens.
+function tileGeometry() {
+  const g = new THREE.SphereGeometry(1, 192, 144);
+  const p = g.attributes.position, v = new THREE.Vector3();
+  const a = 0.5, c = 0.2, e = 5, q = 2.6;
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i).normalize();
+    const F = Math.pow(Math.pow(Math.abs(v.x / a), e) + Math.pow(Math.abs(v.y / a), e), q / e) + Math.pow(Math.abs(v.z / c), q);
+    v.multiplyScalar(Math.pow(F, -1 / q));
+    p.setXYZ(i, v.x, v.y, v.z);
+  }
+  g.computeVertexNormals();
+  return g;
+}
+// The W from the Wisa mark (SVG units, box 116 × 116 centred on 59.5, 38.5)
+function wGeometry() {
+  const P = (x, y) => [x - 59.5, -(y - 38.5)];
+  const poly = pts => { const s = new THREE.Shape(); pts.forEach(([x, y], i) => { const [a, b] = P(x, y); i ? s.lineTo(a, b) : s.moveTo(a, b); }); s.closePath(); return s; };
+  const bar = (x1, y1, x2, y2, w) => {
+    const dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy), nx = -dy / l * w / 2, ny = dx / l * w / 2;
+    return poly([[x1 + nx, y1 + ny], [x2 + nx, y2 + ny], [x2 - nx, y2 - ny], [x1 - nx, y1 - ny]]);
+  };
+  const wing = new THREE.Shape();
+  wing.moveTo(...P(12, 32)); wing.lineTo(...P(21, 32));
+  wing.bezierCurveTo(...P(26.5, 32), ...P(30.6, 37.5), ...P(32, 45));
+  wing.lineTo(...P(43.5, 68)); wing.lineTo(...P(30, 68)); wing.closePath();
+  const dot = new THREE.Shape(); dot.absarc(...P(83, 31), 1.6, 0, Math.PI * 2, false);
+  const shapes = [
+    wing,
+    poly([[30, 68], [46, 68], [64.4, 22], [48.4, 22]]),
+    poly([[48.4, 22], [64.4, 22], [82.8, 68], [66.8, 68]]),
+    poly([[66.8, 68], [82.8, 68], [93.6, 41], [77.6, 41]]),
+    bar(85.2, 25.5, 91.8, 9.0, 2.8), bar(87.4, 36.5, 95.8, 15.5, 2.8), bar(94.0, 36.5, 103.4, 13.0, 2.8), dot,
+  ];
+  const g = new THREE.ExtrudeGeometry(shapes, { depth: 3.2, bevelEnabled: true, bevelThickness: 0.9, bevelSize: 0.55, bevelSegments: 3, curveSegments: 16 });
+  g.center();
+  // centre on the box, not on the W's own bounds: shift by the W's offset from the box centre
+  g.translate(61 - 59.5, -(34 - 38.5), 0);
+  g.scale(0.8 / 116, 0.8 / 116, 0.8 / 116);
+  return g;
+}
+const glass = new THREE.MeshPhysicalMaterial({
+  color: FL[0].glass.color, transmission: 1, roughness: 0.04, metalness: 0, ior: 1.5, thickness: 0.9,
+  attenuationColor: new THREE.Color(FL[0].glass.att), attenuationDistance: 400,
+  specularIntensity: 1, envMapIntensity: 1.0, clearcoat: 1, clearcoatRoughness: 0.05,
+  emissive: new THREE.Color(FL[0].glass.em), emissiveIntensity: 0.35,
+});
+glass.onBeforeCompile = sh => {
+  sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>',
+    `#include <emissivemap_fragment>
+     totalEmissiveRadiance *= pow(clamp(dot(normal, normalize(vViewPosition)), 0., 1.), 2.6);`);
+};
+const wMat = new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.1, emissive: '#ffffff', emissiveIntensity: 0.12, envMapIntensity: 1 });
+const tileMesh = new THREE.Mesh(tileGeometry(), glass);
+const wMesh = new THREE.Mesh(wGeometry(), wMat);
+const tile = new THREE.Group(), tiltG = new THREE.Group(), yawG = new THREE.Group(), rollG = new THREE.Group();
+rollG.add(tileMesh, wMesh); yawG.add(rollG); tiltG.add(yawG); tile.add(tiltG); scene.add(tile);
+let sidePx = 300;
+function applyGlass(f) {
+  const G = FL[f].glass;
+  glass.color.set(G.color); glass.attenuationColor.set(G.att); glass.emissive.set(G.em);
+  glass.attenuationDistance = G.dist * sidePx;
+  wMat.color.set(FL[f].wC); wMat.emissive.set(FL[f].wC); wMat.emissiveIntensity = f === 0 ? 0.12 : 0;
+}
+
+/* ------------------------------------------------------------------ DOM layout */
+const sections = [...document.querySelectorAll('.sec')];
+function placeAnton(el, cap, cy, { x, xr } = {}) {
+  const fs = cap / CAPR * S;
+  el.style.fontSize = fs + 'px';
+  el.style.top = (Y(cy) - CAPC * fs) + 'px';
+  if (xr !== undefined) { el.style.left = X(xr) + 'px'; el.style.transform = 'translateX(-100%)'; }
+  else { el.style.left = X(x) + 'px'; el.style.transform = ''; }
+}
+function placePill(el, p) {
+  const fs = p.cap / CAPR * S;
+  Object.assign(el.style, { left: X(p.x) + 'px', top: Y(p.cy - p.h / 2) + 'px', width: p.w * S + 'px', height: p.h * S + 'px', fontSize: fs + 'px' });
+  el.firstElementChild.style.transform = `translateY(${(0.5 - CAPC) * fs}px)`;
+}
+function layoutDOM() {
+  document.documentElement.classList.toggle('is-mobile', mobile);
+  sections.forEach(s => s.style.height = vh + 'px');
+  const logo = $('#logo');
+  placeAnton(logo, L.logo.cap, L.logo.cy, { x: L.logo.x });
+  if (L.nav) document.querySelectorAll('.navlink').forEach((a, i) => placeAnton(a, L.nav.cap, L.nav.cy, { x: L.nav.xs[i] }));
+  placePill($('#pill-wa'), L.wa); placePill($('#pill-cat'), L.cat);
+  const wb = $('#wordbtn'), ww = L.word.w * S;
+  Object.assign(wb.style, { left: X(L.word.cx) - ww / 2 + 'px', top: Y(L.word.cy) - ww * 0.2 + 'px', width: ww + 'px', height: ww * 0.4 + 'px' });
+  for (const k of ['s1', 's3']) for (const s of L[k].solid) placeAnton($('#' + s.id), s.cap, s.cy, s.xr !== undefined ? { xr: s.xr } : { x: s.xl });
+  placePill($('#pill-s1'), L.s1.pill); placePill($('#pill-s2'), L.s2.pill); placePill($('#pill-s3'), L.s3.pill);
+  if (L.s3.foot) Object.assign($('#foot').style, { left: X(L.s3.foot.x) + 'px', top: Y(L.s3.foot.y) + 'px', fontSize: Math.max(12, 13 * S) + 'px' });
+  // which DOM elements recolour during the hero wipe, and where their centre sits (0–1 across the screen)
+  tints = [...document.querySelectorAll('#s0 .tint')].map(el => { const r = el.getBoundingClientRect(); return { el, u: (r.left + r.width / 2) / vw }; });
+}
+let tints = [];
+function setTint(el, f) { el.classList.toggle('alt', f === 1); }
+
+/* ------------------------------------------------------------------ build / resize */
+function build() {
+  vw = window.innerWidth; vh = window.innerHeight;
+  mobile = vw < 820 || vw / vh < 0.9;
+  L = mobile ? MOB : DESK;
+  S = Math.min(vw / L.W, vh / L.H);
+  OX = (vw - L.W * S) / 2; OY = (vh - L.H * S) / 2;
+  renderer.setSize(vw, vh, false);
+  camera.aspect = vw / vh;
+  CAMZ = (vh / 2) / Math.tan(THREE.MathUtils.degToRad(9));
+  camera.position.set(0, 0, CAMZ); camera.near = 10; camera.far = CAMZ + 3000; camera.updateProjectionMatrix();
+  KZ = (CAMZ - DEEP) / CAMZ;
+
+  heroTex.forEach(h => Object.values(h).forEach(t => t.dispose()));
+  heroTex = [heroLayers(0), heroLayers(1)];
+  setHero(cur, 1 - cur);
+  heroUniforms.wordBase.value = 1 - wordMetrics.base / vh;
+  heroUniforms.wordCap.value = wordMetrics.cap / vh;
+  [section1, section2, section3].forEach((fn, i) => {
+    const m = planes[i + 1].material; if (m.map) m.map.dispose(); m.map = fn(); m.needsUpdate = true;
+  });
+  planes.forEach(p => { p.scale.set(vw * KZ, vh * KZ, 1); p.position.z = DEEP; });
+  buildObjects();
+  sidePx = L.tile.side * S;
+  applyGlass(sw && sw.swapped ? sw.to : cur);
+  layoutDOM();
+  document.querySelectorAll('#s0 .tint').forEach(el => setTint(el, cur));
+}
+build();
+let rT;
+addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(build, 150); });
+
+/* ------------------------------------------------------------------ scrolling */
+let lenis = null;
+if (!RM && window.Lenis) lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, smoothWheel: true, autoRaf: false });
+const goTo = i => lenis ? lenis.scrollTo(i * vh) : window.scrollTo({ top: i * vh, behavior: RM ? 'auto' : 'smooth' });
+document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); goTo(+a.dataset.go); }));
+
+/* ------------------------------------------------------------------ hero switch */
+function startSwitch(now) {
+  if (sw || RM) return;
+  const to = 1 - cur;
+  setHero(cur, to);
+  sw = { t0: now, to, swapped: false, done: new Set() };
+  $('#sr-word').textContent = FL[to].word.toLowerCase().replace(/^./, c => c.toUpperCase());
+  $('#sr-copy').textContent = FL[to].copy.join(' ');
+}
+$('#wordbtn').addEventListener('click', () => startSwitch(performance.now()));
+document.addEventListener('visibilitychange', () => { lastSwitch = performance.now(); });
+
+/* ------------------------------------------------------------------ frame loop */
+const veil = $('#veil');
+let first = true;
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (lenis) lenis.raf(now);
+  const scrollY = lenis ? lenis.animatedScroll : window.scrollY;
+  const sc = scrollY / vh;
+  const t = now / 1000;
+
+  // autoplay
+  if (sc >= 0.25 || document.hidden) lastSwitch = now;
+  if (!RM && !sw && now - lastSwitch > 4000) startSwitch(now);
+
+  // switch timeline
+  let slide = 0, tileVisible = true;
+  if (sw) {
+    const st = (now - sw.t0) / 1000;
+    const dist = vw * 0.5 + 0.8 * sidePx;
+    if (st < 0.43) slide = -dist * easeIn(st / 0.43);
+    else if (st < 0.9) tileVisible = false;
+    else if (st < 1.35) slide = dist * (1 - easeOut((st - 0.9) / 0.45));
+    if (st >= 0.43 && !sw.swapped) { applyGlass(sw.to); sw.swapped = true; }
+    const pw = easeInOut(clamp((st - 0.23) / 0.84));
+    heroUniforms.pw.value = pw;
+    const edge = 1.12 - 1.24 * pw;
+    for (const d of tints) if (!sw.done.has(d.el) && edge < d.u) { setTint(d.el, sw.to); sw.done.add(d.el); }
+    if (st >= 1.35) {
+      cur = sw.to; setHero(cur, 1 - cur); heroUniforms.pw.value = 0;
+      tints.forEach(d => setTint(d.el, cur));
+      sw = null; lastSwitch = now; slide = 0; tileVisible = true;
+    }
+  }
+
+  // page planes
+  planes.forEach((p, i) => { p.position.y = -(i * vh - scrollY) * KZ; });
+
+  // floating objects
+  for (const o of objects) {
+    const d = scrollY - o.sec * vh;
+    let sy = Y(o.y) + o.sec * vh - scrollY - d * (o.par - 1);
+    let rot = o.rot + (o.par > 1 ? d * 0.00045 : 0);
+    if (o.idle && !RM) { sy += Math.sin(t * 0.9 + o.phase) * 3 * S; rot += Math.sin(t * 0.6 + o.phase) * 0.02; }
+    const sx = X(o.x);
+    const hh = o.h * S;
+    o.mesh.visible = sy > -300 - hh && sy < vh + 300 + hh;
+    o.mesh.position.set((sx - vw / 2) * KZ, (vh / 2 - sy) * KZ, DEEP + 1);
+    o.mesh.rotation.z = rot;
+  }
+
+  // glass tile pose: a pure function of scroll
+  const tilt = -0.087 * (1 - smooth(0, 0.9, sc));
+  const roll = 0.45 + sc * Math.PI;
+  const yawP = smooth(2.25, 3.0, sc);
+  tiltG.rotation.z = tilt;
+  yawG.rotation.x = -0.7 * yawP;
+  rollG.rotation.y = roll;
+  const z = sidePx * 0.75 + 30, mag = CAMZ / (CAMZ - z);
+  const cx = X(L.tile.cx) + slide, cy = Y(L.tile.cy);
+  tile.position.set((cx - vw / 2) / mag, (vh / 2 - cy) / mag, z);
+  tile.scale.setScalar(sidePx / mag);
+  tile.visible = tileVisible;
+
+  shadow.visible = tileVisible;
+  shadow.position.set((cx + 10 * S - vw / 2) * KZ, (vh / 2 - (cy + sidePx * 0.62)) * KZ, DEEP + 3);
+  shadow.scale.set(sidePx * (1.05 - 0.3 * yawP) * KZ, sidePx * 0.32 * KZ, 1);
+
+  renderer.render(scene, camera);
+  if (first) { first = false; requestAnimationFrame(() => { veil.style.opacity = '0'; }); }
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
