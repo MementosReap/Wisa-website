@@ -12,6 +12,7 @@
     "nav_about": "Tentang",
     "nav_services": "Layanan",
     "nav_projects": "Proyek",
+    "nav_catalog": "Katalog",
     "nav_partners": "Mitra",
     "nav_contact": "Hubungi kami",
     "menu_open": "Buka menu",
@@ -58,16 +59,61 @@
     "tab_textile": "Tekstil",
     "tab_seafood": "Hasil Laut",
     "tab_vci": "VCI Wrap",
-    "tab_cold": "Cold Storage Mamuju",
+    "tab_cold": "Cold Storage",
     "intro_textile": "Produksi dan penyelesaian garmen bersama mitra tekstil kami.",
-    "intro_seafood": "Penanganan, pengolahan, dan penyimpanan beku hasil laut.",
+    "intro_seafood": "Penanganan dan pengolahan hasil laut, dari pemotongan dan pengemasan hingga kontainer berpendingin yang disegel.",
     "intro_vci": "Pembungkusan VCI (anti-korosi) untuk melindungi mesin dan peralatan industri selama pengiriman.",
-    "intro_cold": "Gudang beku portabel untuk Kampung Nelayan Merah Putih, Kabupaten Mamuju, Sulawesi Barat.",
+    "intro_cold": "Gudang beku portabel dan fasilitas penyimpanan beku untuk hasil laut.",
     "alt_textile": "Proyek tekstil",
     "alt_seafood": "Proyek hasil laut",
     "alt_vci": "Proyek VCI wrap",
-    "alt_cold": "Cold storage Mamuju",
+    "alt_cold": "Cold storage",
     "photo": "foto",
+    "catalog_kicker": "Katalog hasil laut",
+    "catalog_h2": "Hasil laut beku, siap dipasok.",
+    "catalog_lead": "Ragam hasil laut yang tersedia saat ini. Stok, ukuran, dan kemasan menyesuaikan musim. Hubungi kami untuk ketersediaan dan harga.",
+    "catalog_note": "Butuh produk lain atau jumlah besar? Kirim kebutuhan Anda, kami bantu carikan.",
+    "catalog_cta": "Tanya ketersediaan & harga",
+    "catalog_zoom": "Perbesar foto",
+    "wa_catalog_text": "Halo PT. Wisa Multi Solusi, saya ingin bertanya mengenai katalog hasil laut Anda.\n\nProduk:\nJumlah:\nLokasi pengiriman:",
+    "catalog": [
+      {
+        "name": "Cucut Air",
+        "desc": "Ikan cucut · beku utuh & loin"
+      },
+      {
+        "name": "Baby Tuna",
+        "desc": "Tuna kecil · beku utuh"
+      },
+      {
+        "name": "Tuna Steak",
+        "desc": "Tuna · steak kemasan vakum"
+      },
+      {
+        "name": "Tongkol Batik",
+        "desc": "Tongkol · beku utuh"
+      },
+      {
+        "name": "Tongkol Lisong",
+        "desc": "Tongkol · beku utuh"
+      },
+      {
+        "name": "Kue",
+        "desc": "Ikan kuwe · beku utuh"
+      },
+      {
+        "name": "Cumi Ring",
+        "desc": "Cumi · potongan cincin"
+      },
+      {
+        "name": "Cumi Tube",
+        "desc": "Cumi · tube bersih"
+      },
+      {
+        "name": "Ikan Ayam Ayam",
+        "desc": "Fillet ikan · beku"
+      }
+    ],
     "partners_kicker": "Mitra & klien",
     "partners_h2": "Dipercaya oleh bisnis yang tumbuh bersama kami.",
     "partners_h3": "Mitra bisnis",
@@ -106,6 +152,7 @@
     "nav_about": "About",
     "nav_services": "Services",
     "nav_projects": "Projects",
+    "nav_catalog": "Catalogue",
     "nav_partners": "Partners",
     "nav_contact": "Contact us",
     "menu_open": "Open menu",
@@ -152,16 +199,61 @@
     "tab_textile": "Textile",
     "tab_seafood": "Seafood",
     "tab_vci": "VCI Wrap",
-    "tab_cold": "Cold Storage Mamuju",
+    "tab_cold": "Cold Storage",
     "intro_textile": "Garment production and finishing work with our textile partners.",
-    "intro_seafood": "Seafood (hasil laut) handling, processing and frozen storage.",
+    "intro_seafood": "Seafood (hasil laut) handling and processing, from cutting and packing to sealed reefer containers.",
     "intro_vci": "VCI (anti-corrosion) wrapping to protect machinery and industrial equipment in transit.",
-    "intro_cold": "Portable cold storage for Kampung Nelayan Merah Putih, Mamuju Regency, West Sulawesi.",
+    "intro_cold": "Portable cold storage units and frozen storage facilities for seafood.",
     "alt_textile": "Textile project",
     "alt_seafood": "Seafood project",
     "alt_vci": "VCI wrap project",
-    "alt_cold": "Cold storage Mamuju",
+    "alt_cold": "Cold storage",
     "photo": "photo",
+    "catalog_kicker": "Seafood catalogue",
+    "catalog_h2": "Frozen seafood, ready to supply.",
+    "catalog_lead": "Our current seafood (hasil laut) range. Stock, sizes and packing vary by season. Message us for availability and prices.",
+    "catalog_note": "Looking for another product or a larger volume? Send us your requirements and we will source it.",
+    "catalog_cta": "Ask for availability & prices",
+    "catalog_zoom": "View larger photo",
+    "wa_catalog_text": "Hello PT. Wisa Multi Solusi, I would like to ask about your seafood catalogue.\n\nProduct:\nQuantity:\nDelivery location:",
+    "catalog": [
+      {
+        "name": "Cucut Air",
+        "desc": "Shark · frozen whole & loins"
+      },
+      {
+        "name": "Baby Tuna",
+        "desc": "Small tuna · frozen whole"
+      },
+      {
+        "name": "Tuna Steak",
+        "desc": "Tuna · vacuum-packed steaks"
+      },
+      {
+        "name": "Tongkol Batik",
+        "desc": "Kawakawa · frozen whole"
+      },
+      {
+        "name": "Tongkol Lisong",
+        "desc": "Bullet tuna · frozen whole"
+      },
+      {
+        "name": "Kue",
+        "desc": "Trevally · frozen whole"
+      },
+      {
+        "name": "Cumi Ring",
+        "desc": "Squid · cleaned rings"
+      },
+      {
+        "name": "Cumi Tube",
+        "desc": "Squid · cleaned tubes"
+      },
+      {
+        "name": "Ikan Ayam Ayam",
+        "desc": "Triggerfish · frozen fillets"
+      }
+    ],
     "partners_kicker": "Partners & clients",
     "partners_h2": "Trusted by the businesses we grow with.",
     "partners_h3": "Business partners",

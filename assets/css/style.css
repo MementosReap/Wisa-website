@@ -60,6 +60,8 @@ p { margin: 0 0 1em; }
 .btn-primary:hover { box-shadow: 0 12px 26px -8px rgba(21, 80, 196, .6); }
 .btn-ghost { background: #fff; color: var(--navy); border-color: var(--line); }
 .btn-ghost svg { fill: #25D366; }
+.btn-wa { background: #25D366; color: #fff; box-shadow: 0 8px 20px -8px rgba(37, 211, 102, .6); }
+.btn-wa:hover { background: #1FBE5B; box-shadow: 0 12px 26px -8px rgba(37, 211, 102, .7); }
 .btn-ghost:hover { border-color: var(--blue); }
 .btn-white { background: #fff; color: var(--deep); }
 .btn-outline-light { color: #fff; border-color: rgba(255,255,255,.55); }
@@ -126,6 +128,7 @@ p { margin: 0 0 1em; }
 .section { padding: 110px 0; position: relative; }
 .section-tint { background: var(--tint); }
 .section-head { max-width: 680px; margin-bottom: 48px; }
+.section-lead { color: var(--muted); font-size: 1.08rem; margin: 18px 0 0; }
 
 /* about */
 .about-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 64px; align-items: start; }
@@ -178,6 +181,31 @@ p { margin: 0 0 1em; }
 .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
 .gallery a:hover img { transform: scale(1.04); }
 .gallery-cold a { aspect-ratio: 4 / 3; }
+
+/* seafood catalogue */
+.catalog { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.product {
+  display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line);
+  border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm);
+  transition: transform .25s ease, box-shadow .25s ease, opacity .7s ease;
+}
+.product.in:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.product-img { display: block; position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--line); }
+.product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.product:hover .product-img img { transform: scale(1.05); }
+.product-no {
+  position: absolute; top: 14px; left: 14px; padding: 6px 11px; border-radius: 999px;
+  background: rgba(255, 255, 255, .94); color: var(--navy); font-size: .78rem; font-weight: 800; letter-spacing: .04em;
+  box-shadow: 0 4px 12px -4px rgba(14, 27, 61, .35);
+}
+.product-body { padding: 20px 22px 24px; }
+.product-body h3 { font-size: 1.18rem; margin: 0 0 6px; }
+.product-body p { margin: 0; color: var(--muted); font-size: .93rem; }
+.catalog-foot {
+  margin-top: 36px; display: flex; align-items: center; justify-content: space-between; gap: 20px 32px; flex-wrap: wrap;
+  padding: 26px 30px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm);
+}
+.catalog-foot p { margin: 0; font-weight: 600; color: var(--navy); max-width: 560px; }
 
 /* partners */
 .logo-groups { display: grid; gap: 24px; }
@@ -262,6 +290,9 @@ p { margin: 0 0 1em; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 980px) {
+  .catalog { grid-template-columns: repeat(2, 1fr); }
+  .product:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .product:last-child:nth-child(odd) .product-img { aspect-ratio: 16 / 9; }
   .hero-grid, .about-grid, .footer-grid { grid-template-columns: 1fr; }
   .hero { padding-top: 40px; }
   .hero-visual { max-width: 520px; margin: 10px auto 0; width: 100%; }
@@ -296,6 +327,14 @@ p { margin: 0 0 1em; }
   .gallery, .gallery-3 { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .gallery-cold a:first-child { grid-column: span 2; }
   .gallery a { border-radius: 12px; }
+  .catalog { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .product { border-radius: 16px; }
+  .product-no { top: 8px; left: 8px; padding: 4px 8px; font-size: .7rem; }
+  .product-body { padding: 12px 14px 16px; }
+  .product-body h3 { font-size: 1rem; margin-bottom: 4px; }
+  .product-body p { font-size: .8rem; line-height: 1.45; }
+  .catalog-foot { padding: 22px 20px; margin-top: 24px; }
+  .catalog-foot .btn { width: 100%; }
   .logo-group { padding: 20px; }
   .logos { grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
   .logos li { height: 96px; padding: 10px; border-radius: 14px; }

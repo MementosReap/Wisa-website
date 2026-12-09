@@ -48,6 +48,7 @@
         <a href="#about">{{nav_about}}</a>
         <a href="#services">{{nav_services}}</a>
         <a href="#projects">{{nav_projects}}</a>
+        <a href="#catalog">{{nav_catalog}}</a>
         <a href="#partners">{{nav_partners}}</a>
         <a href="#contact" class="btn btn-primary btn-sm">{{nav_contact}}</a>
       </nav>
@@ -188,8 +189,24 @@
       </div>
     </section>
 
+    <!-- ============ SEAFOOD CATALOGUE ============ -->
+    <section class="section section-tint" id="catalog">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">{{catalog_kicker}}</span>
+          <h2>{{catalog_h2}}</h2>
+          <p class="section-lead">{{catalog_lead}}</p>
+        </div>
+        <ol class="catalog">{{@catalog}}</ol>
+        <div class="catalog-foot reveal">
+          <p>{{catalog_note}}</p>
+          <a class="btn btn-wa" href="{{@wa_catalog}}" target="_blank" rel="noopener">{{@wa_icon}}{{catalog_cta}}</a>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ PARTNERS & CLIENTS ============ -->
-    <section class="section section-tint" id="partners">
+    <section class="section" id="partners">
       <div class="container">
         <div class="section-head reveal">
           <span class="kicker">{{partners_kicker}}</span>
@@ -264,7 +281,7 @@
         </address>
 
         <nav class="footer-nav" aria-label="{{footer_nav_label}}">
-          <a href="#about">{{nav_about}}</a><a href="#services">{{nav_services}}</a><a href="#projects">{{nav_projects}}</a><a href="#partners">{{nav_partners}}</a><a href="#contact">{{nav_contact}}</a>
+          <a href="#about">{{nav_about}}</a><a href="#services">{{nav_services}}</a><a href="#projects">{{nav_projects}}</a><a href="#catalog">{{nav_catalog}}</a><a href="#partners">{{nav_partners}}</a><a href="#contact">{{nav_contact}}</a>
         </nav>
       </div>
     </div>

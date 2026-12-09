@@ -64,7 +64,7 @@
     lbImg.src = a.href;
     lbImg.alt = $('img', a).alt;
   };
-  $$('.gallery').forEach(g => {
+  $$('.gallery, .catalog').forEach(g => {
     const items = $$('a', g);
     items.forEach((a, i) => a.addEventListener('click', e => {
       e.preventDefault();

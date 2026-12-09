@@ -20,6 +20,11 @@ LANGS = {"en": "", "id": "id/"}       # language -> folder ("" = site root)
 DEFAULT_LANG = "en"
 WA_NUMBER = "6287886287572"
 PROJECTS = ["textile", "seafood", "vci", "cold"]
+# Seafood catalogue: one photo per product, in the same order as "catalog" in
+# src/strings.json. Each slug needs assets/img/catalog/<slug>.jpg (4:3 card crop)
+# and <slug>-full.jpg (the full photo shown when the card is clicked).
+CATALOG = ["cucut-air", "baby-tuna", "tuna-steak", "tongkol-batik", "tongkol-lisong",
+           "kue", "cumi-ring", "cumi-tube", "ikan-ayam-ayam"]
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 T = json.load(open(os.path.join(HERE, "src", "strings.json"), encoding="utf-8"))
@@ -54,6 +59,27 @@ def gallery(key, t, root):
     return "".join(out) + "\n          "
 
 
+def catalog(t, root):
+    assert len(t["catalog"]) == len(CATALOG), "strings.json catalog must match CATALOG in build.py"
+    out = []
+    for n, (slug, item) in enumerate(zip(CATALOG, t["catalog"]), 1):
+        thumb = f"assets/img/catalog/{slug}.jpg"
+        w, h = jpeg_size(os.path.join(HERE, thumb))
+        name, desc = html.escape(item["name"]), html.escape(item["desc"])
+        out.append(f"""
+          <li class="product reveal">
+            <a class="product-img" href="{root}assets/img/catalog/{slug}-full.jpg" aria-label="{html.escape(t['catalog_zoom'])}: {name}">
+              <img src="{root}{thumb}" alt="{name}, {desc}" loading="lazy" width="{w}" height="{h}">
+              <span class="product-no" aria-hidden="true">{n:02d}</span>
+            </a>
+            <div class="product-body">
+              <h3>{name}</h3>
+              <p>{desc}</p>
+            </div>
+          </li>""")
+    return "".join(out) + "\n        "
+
+
 def page_url(lang):
     return SITE_URL + LANGS[lang]
 
@@ -81,6 +107,15 @@ def jsonld(lang, t):
                     "addressRegion": "DKI Jakarta",
                     "postalCode": "11410",
                     "addressCountry": "ID",
+                },
+                "hasOfferCatalog": {
+                    "@type": "OfferCatalog",
+                    "name": t["catalog_kicker"],
+                    "itemListElement": [
+                        {"@type": "Offer", "itemOffered": {
+                            "@type": "Product", "name": i["name"], "description": i["desc"],
+                            "image": SITE_URL + f"assets/img/catalog/{slug}.jpg"}}
+                        for slug, i in zip(CATALOG, t["catalog"])],
                 },
                 "contactPoint": {
                     "@type": "ContactPoint",
@@ -131,7 +166,9 @@ def build(lang):
         "@og_locale_alt": " ".join(T[l]["og_locale"] for l in other),
         "@lang_switch": switch,
         "@wa": f"https://wa.me/{WA_NUMBER}?text={quote(t['wa_text'])}",
+        "@wa_catalog": f"https://wa.me/{WA_NUMBER}?text={quote(t['wa_catalog_text'])}",
         "@wa_icon": WA_ICON,
+        "@catalog": catalog(t, root),
         "@jsonld": jsonld(lang, t),
         **{f"@gallery_{k}": gallery(k, t, root) for k in PROJECTS},
     }

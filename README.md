@@ -25,6 +25,7 @@ python3 build.py
 ## Common edits
 - **Change text:** edit both the `en` and `id` entries in `src/strings.json`, then rebuild.
 - **Add project photos:** drop `assets/img/projects/<project>-<number>.jpg` (for example `cold-4.jpg`), then rebuild. Galleries pick up new files automatically.
+- **Seafood catalogue:** product names and descriptions live in the `catalog` list in `src/strings.json` (one list per language). Photos live in `assets/img/catalog/`: `<slug>.jpg` is the 4:3 card image and `<slug>-full.jpg` is the full photo opened on click. The slugs, in order, are in `CATALOG` in `build.py`. To add a product, add an entry to both `catalog` lists, add its slug to `CATALOG`, add both photos, then rebuild.
 - **Add a partner or client logo:** put the image in `assets/img/partners/` or `assets/img/clients/` and add an `<li>` in `src/template.html`.
 - **Move to a custom domain:** change `SITE_URL` in `build.py`, add a `CNAME` file, then rebuild.
 
