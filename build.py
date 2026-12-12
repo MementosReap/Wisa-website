@@ -47,15 +47,34 @@ def jpeg_size(path):
             f.read(length - 2)
 
 
+def make_thumb(src, dst, size=640):
+    """Create a small grid copy of a project photo (needs Pillow; skipped without it)."""
+    try:
+        from PIL import Image, ImageOps
+    except ImportError:
+        return False
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+    im.thumbnail((size, size), Image.LANCZOS)
+    im.save(dst, quality=74, optimize=True, progressive=True)
+    return True
+
+
 def gallery(key, t, root):
     files = sorted(glob.glob(os.path.join(HERE, "assets/img/projects", f"{key}-*.jpg")),
                    key=lambda p: int(re.search(r"-(\d+)\.jpg$", p).group(1)))
     out = []
     for n, p in enumerate(files, 1):
-        w, h = jpeg_size(p)
-        src = f"{root}assets/img/projects/{os.path.basename(p)}"
+        name = os.path.basename(p)
+        thumb = os.path.join(HERE, "assets/img/projects/thumb", name)
+        if not os.path.exists(thumb) or os.path.getmtime(thumb) < os.path.getmtime(p):
+            make_thumb(p, thumb)
+        full = f"{root}assets/img/projects/{name}"
+        # small copy for the grid (lighter on phones), full-size photo for the lightbox
+        src = f"{root}assets/img/projects/thumb/{name}" if os.path.exists(thumb) else full
+        w, h = jpeg_size(thumb if os.path.exists(thumb) else p)
         alt = html.escape(f"{t['alt_' + key]}, {t['photo']} {n}")
-        out.append(f'\n            <a href="{src}"><img src="{src}" alt="{alt}" loading="lazy" width="{w}" height="{h}"></a>')
+        out.append(f'\n            <a href="{full}"><img src="{src}" alt="{alt}" loading="lazy" decoding="async" width="{w}" height="{h}"></a>')
     return "".join(out) + "\n          "
 
 
