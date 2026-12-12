@@ -78,7 +78,7 @@
           <dl class="hero-stats">
             <div><dt>2024</dt><dd>{{stat1}}</dd></div>
             <div><dt>4</dt><dd>{{stat2}}</dd></div>
-            <div><dt>4</dt><dd>{{stat3}}</dd></div>
+            <div><dt>5</dt><dd>{{stat3}}</dd></div>
           </dl>
         </div>
         <div class="hero-visual reveal">
@@ -167,6 +167,7 @@
           <button role="tab" id="tab-textile" aria-controls="panel-textile" aria-selected="true">{{tab_textile}}</button>
           <button role="tab" id="tab-seafood" aria-controls="panel-seafood" aria-selected="false" tabindex="-1">{{tab_seafood}}</button>
           <button role="tab" id="tab-vci" aria-controls="panel-vci" aria-selected="false" tabindex="-1">{{tab_vci}}</button>
+          <button role="tab" id="tab-vcl" aria-controls="panel-vcl" aria-selected="false" tabindex="-1">{{tab_vcl}}</button>
           <button role="tab" id="tab-cold" aria-controls="panel-cold" aria-selected="false" tabindex="-1">{{tab_cold}}</button>
         </div>
 
@@ -181,6 +182,10 @@
         <div class="panel" id="panel-vci" role="tabpanel" aria-labelledby="tab-vci" hidden>
           <p class="panel-intro">{{intro_vci}}</p>
           <div class="gallery gallery-feature">{{@gallery_vci}}</div>
+        </div>
+        <div class="panel" id="panel-vcl" role="tabpanel" aria-labelledby="tab-vcl" hidden>
+          <p class="panel-intro">{{intro_vcl}}</p>
+          <div class="gallery gallery-3">{{@gallery_vcl}}</div>
         </div>
         <div class="panel" id="panel-cold" role="tabpanel" aria-labelledby="tab-cold" hidden>
           <p class="panel-intro">{{intro_cold}}</p>

@@ -19,7 +19,7 @@ SITE_URL = "https://mementosreap.github.io/Wisa-website/"   # must end with "/"
 LANGS = {"en": "", "id": "id/"}       # language -> folder ("" = site root)
 DEFAULT_LANG = "en"
 WA_NUMBER = "6287886287572"
-PROJECTS = ["textile", "seafood", "vci", "cold"]
+PROJECTS = ["textile", "seafood", "vci", "vcl", "cold"]
 # Seafood catalogue: one photo per product, in the same order as "catalog" in
 # src/strings.json. Each slug needs assets/img/catalog/<slug>.jpg (4:3 card crop)
 # and <slug>-full.jpg (the full photo shown when the card is clicked).

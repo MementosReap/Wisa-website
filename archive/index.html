@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Catalogue & Projects Archive | PT. Wisa Multi Solusi</title>
-<meta name="description" content="Browse PT. Wisa Multi Solusi's seafood catalogue and project photos: seafood processing, cold storage, textile and VCI anti-corrosion wrapping.">
+<meta name="description" content="Browse PT. Wisa Multi Solusi's seafood catalogue and project photos: seafood processing, cold storage, textile, VCI anti-corrosion wrapping and VCL protective wrapping for aircraft and heavy equipment.">
 <link rel="canonical" href="https://mementosreap.github.io/Wisa-website/archive/">
 <meta name="theme-color" content="#ECE8E0">
 <link rel="icon" type="image/svg+xml" href="../assets/img/brand/mark.svg">
@@ -173,7 +173,7 @@ button { font: inherit; color: inherit; background: none; border: 0; }
   .c-sub { font-size: 8.5px; letter-spacing: .12em; }
   .tl .lf { display: none; }
   .tl .ls { display: inline; }
-  .tl { transform: none; }
+  .tl { transform: none; font-size: 8.5px; letter-spacing: .04em; }
   .timeline { left: 16px; right: 16px; bottom: 54px; }
   .tl.mh { display: none; }
   .foot { left: 16px; right: 16px; }
@@ -277,7 +277,7 @@ const CATS = {
   catalogue: { en: 'Seafood catalogue', id: 'Katalog hasil laut', code: 'SEA', band: '#1550C4', short: 'Catalogue',
     intro: 'Our current seafood range. Stock, sizes and packing vary by season. Message us for availability and prices.',
     credit: 'Supplied by PT. Wisa Multi Solusi, Jakarta.' },
-  seafood: { en: 'Seafood processing', id: 'Pengolahan hasil laut', code: 'PRO', band: '#0E7C9B', short: 'Processing',
+  seafood: { en: 'Seafood processing', id: 'Pengolahan hasil laut', code: 'PRO', band: '#0E7C9B', short: 'Process',
     intro: 'Seafood handling and processing, from cutting and packing to sealed reefer containers.',
     credit: 'Project work by PT. Wisa Multi Solusi and partners.' },
   cold: { en: 'Cold storage', id: 'Gudang beku', code: 'COLD', band: '#5BA8C9', short: 'Cold',
@@ -286,8 +286,11 @@ const CATS = {
   textile: { en: 'Textile', id: 'Tekstil', code: 'TEX', band: '#D9472B', short: 'Textile',
     intro: 'Garment production and finishing work with our textile partners.',
     credit: 'Project work by PT. Wisa Multi Solusi and partners.' },
-  vci: { en: 'VCI wrap', id: 'Bungkus VCI', code: 'VCI', band: '#C9962B', short: 'VCI wrap',
+  vci: { en: 'VCI wrap', id: 'Bungkus VCI', code: 'VCI', band: '#C9962B', short: 'VCI wrap', tl: 'VCI',
     intro: 'VCI (anti-corrosion) wrapping to protect machinery and industrial equipment in transit.',
+    credit: 'Project work by PT. Wisa Multi Solusi and partners.' },
+  vcl: { en: 'VCL wrap', id: 'Bungkus VCL', code: 'VCL', band: '#7A5CB8', short: 'VCL wrap', tl: 'VCL',
+    intro: 'Protective wrapping for aircraft, helicopters and heavy equipment, sealed for storage and shipment.',
     credit: 'Project work by PT. Wisa Multi Solusi and partners.' },
 };
 // [image id, category, title, Indonesian line, English tag, sentence]
@@ -328,6 +331,27 @@ const RAW = [
   ['vci-5', 'vci', 'Frame Loading', 'Muat rangka', 'Loading', 'A wrapped unit secured on its frame before loading.'],
   ['vci-6', 'vci', 'Truck Loading', 'Muat truk', 'Loading', 'Wrapped equipment lifted onto a truck.'],
   ['vci-7', 'vci', 'Final Seal', 'Segel akhir', 'Wrapping', 'Sealing the VCI wrap around a machine before transit.'],
+  ['vcl-1', 'vcl', 'Helicopter Wrap', 'Bungkus helikopter', 'Aircraft', 'A helicopter fully shrink-wrapped and strapped in the hangar.'],
+  ['vcl-2', 'vcl', 'Wrap Team', 'Tim pembungkus', 'Team', 'The wrapping crew with two finished helicopters.'],
+  ['vcl-3', 'vcl', 'Night Shift', 'Shift malam', 'Aircraft', 'A helicopter sealed in white wrap during a night shift.'],
+  ['vcl-4', 'vcl', 'Sealed Airframe', 'Badan pesawat tersegel', 'Aircraft', 'A wrapped helicopter airframe waiting in the hangar.'],
+  ['vcl-5', 'vcl', 'Top Seal', 'Segel atas', 'Wrapping', 'The crew sealing the top of a helicopter wrap from a work platform.'],
+  ['vcl-6', 'vcl', 'Rotor Mast Wrap', 'Bungkus tiang rotor', 'Wrapping', 'Wrapping around the rotor mast from a mobile staircase.'],
+  ['vcl-7', 'vcl', 'Full Cover', 'Tutup penuh', 'Aircraft', 'A helicopter covered end to end before transport.'],
+  ['vcl-8', 'vcl', 'Flat-Rack Load', 'Muat flat rack', 'Shipping', 'Two wrapped helicopters strapped onto flat-rack containers.'],
+  ['vcl-9', 'vcl', 'Panel Protection', 'Pelindung panel', 'Preparation', 'Cardboard panels taped over the fuselage before wrapping.'],
+  ['vcl-10', 'vcl', 'Window Guard', 'Pelindung jendela', 'Preparation', 'Windows and doors covered with cardboard to protect them under the wrap.'],
+  ['vcl-11', 'vcl', 'Cockpit Cover', 'Tutup kokpit', 'Preparation', 'The cockpit and cabin padded with cardboard before sealing.'],
+  ['vcl-12', 'vcl', 'Side Padding', 'Bantalan samping', 'Preparation', 'Side panels padded and taped on a helicopter fuselage.'],
+  ['vcl-13', 'vcl', 'Pre-Wrap Check', 'Pemeriksaan awal', 'Inspection', 'The team inspecting a helicopter before protection work begins.'],
+  ['vcl-14', 'vcl', 'Engine Wrap', 'Bungkus mesin', 'Engine', 'An aircraft engine wrapped on its transport stand.'],
+  ['vcl-15', 'vcl', 'Engine Transport', 'Angkut mesin', 'Shipping', 'A wrapped engine secured on a trailer for transport.'],
+  ['vcl-16', 'vcl', 'Pallet Strapping', 'Ikat palet', 'Equipment', 'Equipment wrapped in barrier foil and strapped to a pallet.'],
+  ['vcl-17', 'vcl', 'Foil Enclosure', 'Selubung foil', 'Equipment', 'A large unit enclosed in barrier foil on its skid.'],
+  ['vcl-18', 'vcl', 'Barrier Bag', 'Kantong pelindung', 'Crating', 'A component sealed in a foil barrier bag inside its crate.'],
+  ['vcl-19', 'vcl', 'Crate Fit', 'Penempatan peti', 'Crating', 'A component wrapped in protective film and fitted into a wooden crate.'],
+  ['vcl-20', 'vcl', 'Trailer Cover', 'Tutup trailer', 'Shipping', 'A long machine covered in foil on a flatbed trailer.'],
+  ['vcl-21', 'vcl', 'Rolls in Crates', 'Gulungan dalam peti', 'Crating', 'Wrapped rolls braced inside long wooden crates.'],
 ];
 const ITEMS = RAW.map(([img, cat, title, idl, tag, sentence], i) => ({
   i, img, cat, title, idl, tag, sentence, C: CATS[cat], no: String(i + 1).padStart(2, '0'),
@@ -384,9 +408,9 @@ ITEMS.forEach((it, i) => {
   ticks.appendChild(tk);
   if (i === 0 || ITEMS[i - 1].cat !== it.cat) {
     const l = document.createElement('div');
-    l.className = 'tl' + (i === 0 ? ' first' : '') + (it.cat === 'cold' ? ' mh' : '');
+    l.className = 'tl' + (i === 0 ? ' first' : '') + (it.cat === 'cold' || it.cat === 'textile' ? ' mh' : '');
     l.style.left = (frac(i) * 100) + '%';
-    l.innerHTML = `<span class="lf">${esc(it.C.en)}</span><span class="ls">${esc(it.C.short)}</span>`;
+    l.innerHTML = `<span class="lf">${esc(it.C.en)}</span><span class="ls">${esc(it.C.tl || it.C.short)}</span>`;
     ticks.appendChild(l);
   }
 });
