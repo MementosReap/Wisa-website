@@ -20,7 +20,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="{{og_locale}}">
-  <meta property="og:locale:alternate" content="{{@og_locale_alt}}">
+  {{@og_locale_alt}}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{og_title}}">
   <meta name="twitter:description" content="{{og_desc}}">
@@ -31,6 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  {{@extra_head}}
   <link rel="preload" as="image" href="{{@root}}assets/img/hero-building.jpg" fetchpriority="high">
   <link rel="stylesheet" href="{{@root}}assets/css/style.css">
   <script type="application/ld+json">{{@jsonld}}</script>
@@ -90,7 +91,7 @@
             <div><strong>{{float_a_t}}</strong><small>{{float_a_s}}</small></div>
           </div>
           <div class="float-card float-card-b">
-            <span class="badge">KSO</span>
+            <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
             <div><strong>{{float_b_t}}</strong><small>{{float_b_s}}</small></div>
           </div>
         </div>
@@ -177,7 +178,10 @@
         </div>
         <div class="panel" id="panel-seafood" role="tabpanel" aria-labelledby="tab-seafood" hidden>
           <p class="panel-intro">{{intro_seafood}}</p>
-          <div class="gallery gallery-feature">{{@gallery_seafood}}</div>
+          <h3 class="panel-sub">{{seafood_prod_h}}</h3>
+          <div class="gallery">{{@gallery_seafood}}</div>
+          <h3 class="panel-sub">{{seafood_ship_h}}</h3>
+          <div class="gallery gallery-3 gallery-lead">{{@gallery_shipping}}</div>
         </div>
         <div class="panel" id="panel-vci" role="tabpanel" aria-labelledby="tab-vci" hidden>
           <p class="panel-intro">{{intro_vci}}</p>
@@ -224,17 +228,15 @@
         <div class="logo-groups">
           <div class="logo-group reveal">
             <h3>{{partners_h3}}</h3>
-            <ul class="logos">
-              <li><img src="{{@root}}assets/img/partners/bhl.png" alt="UD Berkah Hasil Laut (BHL)" loading="lazy" width="400" height="252"></li>
+            <ul class="logos logos-2">
+              <li><img src="{{@root}}assets/img/partners/bhl.png" alt="{{alt_bhl}}" loading="lazy" width="400" height="164"></li>
               <li><img src="{{@root}}assets/img/partners/arrows.png" alt="{{alt_arrows}}" loading="lazy" width="345" height="364"></li>
-              <li><img src="{{@root}}assets/img/partners/sc.png" alt="SC" loading="lazy" width="400" height="329"></li>
             </ul>
           </div>
           <div class="logo-group reveal">
             <h3>{{clients_h3}}</h3>
-            <ul class="logos logos-wide">
+            <ul class="logos logos-wide logos-2">
               <li><img src="{{@root}}assets/img/clients/lotte-grosir.png" alt="Lotte Grosir" loading="lazy" width="537" height="71"></li>
-              <li><img src="{{@root}}assets/img/clients/lotte-mart.png" alt="Lotte Mart" loading="lazy" width="533" height="67"></li>
               <li><img src="{{@root}}assets/img/clients/indogrosir.png" alt="Indogrosir" loading="lazy" width="600" height="211"></li>
             </ul>
           </div>

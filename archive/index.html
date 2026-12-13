@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Catalogue & Projects Archive | PT. Wisa Multi Solusi</title>
-<meta name="description" content="Browse PT. Wisa Multi Solusi's seafood catalogue and project photos: seafood processing, cold storage, textile, VCI anti-corrosion wrapping and VCL protective wrapping for aircraft and heavy equipment.">
+<meta name="description" content="Browse PT. Wisa Multi Solusi's seafood catalogue and project photos: seafood production and shipping, cold storage, textile, VCI anti-corrosion wrapping and VCL protective wrapping for aircraft and heavy equipment.">
 <link rel="canonical" href="https://mementosreap.github.io/Wisa-website/archive/">
 <meta name="theme-color" content="#ECE8E0">
 <link rel="icon" type="image/svg+xml" href="../assets/img/brand/mark.svg">
@@ -121,7 +121,7 @@ button { font: inherit; color: inherit; background: none; border: 0; }
 .tl { position: absolute; top: 30px; font-weight: 500; font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; transform: translateX(-50%); }
 .tl.first { transform: none; }
 .tl.last { transform: translateX(-100%); }
-.tl .ls { display: none; }
+.tl .ls, .tl .lm { display: none; }
 @media (max-width: 1100px) { .tl .lf { display: none; } .tl .ls { display: inline; } }
 /* larger touch areas for the small text links */
 .nav a, .brand, .foot a { position: relative; }
@@ -175,8 +175,8 @@ button { font: inherit; color: inherit; background: none; border: 0; }
   .c-title { font-size: 27px; }
   .cap { width: 94vw; }
   .c-sub { font-size: 8.5px; letter-spacing: .12em; }
-  .tl .lf { display: none; }
-  .tl .ls { display: inline; }
+  .tl .lf, .tl .ls { display: none; }
+  .tl .lm { display: inline; }
   .tl { transform: none; font-size: 8.5px; letter-spacing: .04em; }
   .timeline { left: 16px; right: 16px; bottom: 54px; }
   .tl.mh { display: none; }
@@ -295,11 +295,14 @@ const wa = text => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`
 const WA_GENERAL = 'Hello PT. Wisa Multi Solusi, I would like to ask about your services.\n\nName:\nCompany:\nInquiry:';
 
 const CATS = {
-  catalogue: { en: 'Seafood catalogue', id: 'Katalog hasil laut', code: 'SEA', band: '#1550C4', short: 'Catalogue',
+  catalogue: { en: 'Seafood catalogue', id: 'Katalog hasil laut', code: 'SEA', band: '#1550C4', short: 'Catalogue', tl: 'Catalog',
     intro: 'Our current seafood range. Stock, sizes and packing vary by season. Message us for availability and prices.',
     credit: 'Supplied by PT. Wisa Multi Solusi, Jakarta.' },
-  seafood: { en: 'Seafood processing', id: 'Pengolahan hasil laut', code: 'PRO', band: '#0E7C9B', short: 'Process',
-    intro: 'Seafood handling and processing, from cutting and packing to sealed reefer containers.',
+  seafood: { en: 'Seafood production', id: 'Produksi hasil laut', code: 'PRO', band: '#0E7C9B', short: 'Production', tl: 'Prod', lab: 'Production',
+    intro: 'Seafood handling and processing: cutting, trimming, sorting and packing.',
+    credit: 'Project work by PT. Wisa Multi Solusi and partners.' },
+  shipping: { en: 'Seafood shipping', id: 'Pengiriman hasil laut', code: 'SHP', band: '#2E5F8A', short: 'Shipping', tl: 'Ship', lab: 'Shipping',
+    intro: 'Packed seafood sealed into reefer containers and trucks for delivery.',
     credit: 'Project work by PT. Wisa Multi Solusi and partners.' },
   cold: { en: 'Cold storage', id: 'Gudang beku', code: 'COLD', band: '#5BA8C9', short: 'Cold',
     intro: 'Portable cold storage units and frozen storage facilities for seafood.',
@@ -331,14 +334,14 @@ const RAW = [
   ['seafood-4', 'seafood', 'Loin Prep', 'Persiapan loin', 'Preparation', 'Loins prepared on a stainless table before packing.'],
   ['seafood-5', 'seafood', 'Crate Packing', 'Pengemasan keranjang', 'Packing', 'Cut loins packed into crates for chilling.'],
   ['seafood-6', 'seafood', 'Washing Station', 'Pencucian', 'Hygiene', 'Crates handled and washed at the washing station.'],
-  ['seafood-7', 'seafood', 'Reefer Sealing', 'Segel kontainer', 'Shipping', 'A refrigerated container sealed for shipment.'],
-  ['seafood-8', 'seafood', 'Reefer Pickup', 'Penjemputan kontainer', 'Shipping', 'A reefer truck in the yard, ready to collect.'],
-  ['seafood-9', 'seafood', 'Sorting Line', 'Jalur sortir', 'Sorting', 'The team sorting loins by size on the processing floor.'],
-  ['seafood-10', 'seafood', 'Fresh Loins', 'Loin segar', 'Raw material', 'Fresh loins in a crate, ready for freezing.'],
-  ['seafood-11', 'seafood', 'Container Loading', 'Muat kontainer', 'Shipping', 'Packed product loaded into a reefer container.'],
+  ['seafood-7', 'seafood', 'Sorting Line', 'Jalur sortir', 'Sorting', 'The team sorting loins by size on the processing floor.'],
+  ['seafood-8', 'seafood', 'Fresh Loins', 'Loin segar', 'Raw material', 'Fresh loins in a crate, ready for freezing.'],
+  ['shipping-1', 'shipping', 'Reefer Sealing', 'Segel kontainer', 'Container seal', 'A refrigerated container sealed for shipment.'],
+  ['shipping-2', 'shipping', 'Reefer Pickup', 'Penjemputan kontainer', 'Pickup', 'A reefer truck in the yard, ready to collect.'],
+  ['shipping-3', 'shipping', 'Container Loading', 'Muat kontainer', 'Loading', 'Packed product loaded into a reefer container.'],
   ['cold-1', 'cold', 'Portable Freezer', 'Gudang beku portabel', 'Portable unit', 'A portable cold storage unit (gudang beku portabel).'],
   ['cold-2', 'cold', 'Freezer Unit', 'Unit pembeku', 'Portable unit', 'Side view of the portable cold storage unit.'],
-  ['cold-3', 'cold', 'Gudang 88', 'Fasilitas penyimpanan beku', 'Storage facility', 'A frozen storage facility used for seafood stock.'],
+  ['cold-3', 'cold', 'Frozen Storage', 'Fasilitas penyimpanan beku', 'Storage facility', 'A frozen storage facility used for seafood stock.'],
   ['textile-1', 'textile', 'Safety Uniforms', 'Seragam keselamatan', 'Finishing', 'Reflective safety uniforms being finished by the team.'],
   ['textile-2', 'textile', 'Folding & Bagging', 'Lipat & kemas', 'Packing', 'Garments folded and bagged for delivery.'],
   ['textile-3', 'textile', 'Packed Garments', 'Garmen siap kirim', 'Ready to ship', 'Finished garments packed and stacked for shipment.'],
@@ -431,7 +434,7 @@ ITEMS.forEach((it, i) => {
     const l = document.createElement('div');
     l.className = 'tl' + (i === 0 ? ' first' : '') + (it.cat === 'cold' || it.cat === 'textile' ? ' mh' : '');
     l.style.left = (frac(i) * 100) + '%';
-    l.innerHTML = `<span class="lf">${esc(it.C.en)}</span><span class="ls">${esc(it.C.tl || it.C.short)}</span>`;
+    l.innerHTML = `<span class="lf">${esc(it.C.lab || it.C.en)}</span><span class="ls">${esc(it.C.short)}</span><span class="lm">${esc(it.C.tl || it.C.short)}</span>`;
     ticks.appendChild(l);
   }
 });

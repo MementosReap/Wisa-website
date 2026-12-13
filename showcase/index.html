@@ -163,16 +163,16 @@ const FL = [
            'work with trusted partners, from the cutting room to shipment.'],
     glass: { color: '#d9e3ff', att: '#1550C4', dist: 1.0, em: '#0b2a9e' }, wC: '#0A1530' },
 ];
-const S1_COPY = ['PT. Wisa Multi Solusi, founded on 15 May 2024 in Jakarta, focuses on strategic partnerships and integrated business solutions. We help businesses scale through Joint Operations (KSO), retail distribution and import services from China to Indonesia.'];
-const S1_COPY_M = ['Founded on 15 May 2024 in Jakarta, we help businesses scale through Joint Operations (KSO), retail distribution and import services from China to Indonesia.'];
-const S1_STATS = [['2024', 'Founded in', 'Jakarta'], ['4', 'Core service', 'lines'], ['5', 'Project', 'sectors'], ['3', 'Retail', 'clients']];
-const S1_CLIENTS = ['CLIENTS', 'Indogrosir  ·  Lotte Grosir  ·  Lotte Mart'];
+const S1_COPY = ['PT. Wisa Multi Solusi, founded on 15 May 2024 in Jakarta, focuses on strategic partnerships and integrated business solutions. We help businesses scale through strategic alliances, retail distribution and import services from China to Indonesia.'];
+const S1_COPY_M = ['Founded on 15 May 2024 in Jakarta, we help businesses scale through strategic alliances, retail distribution and import services from China to Indonesia.'];
+const S1_STATS = [['2024', 'Founded in', 'Jakarta'], ['4', 'Core service', 'lines'], ['5', 'Project', 'sectors'], ['2', 'Retail', 'clients']];
+const S1_CLIENTS = ['CLIENTS', 'Indogrosir  ·  Lotte Grosir'];
 const S1_VISION = ['OUR VISION', 'To become a key enabler in the regional business ecosystem, creating scalable ventures, strong partnerships and long-term value across industries.'];
 const S2_COPY = ['Tuna, tongkol, squid and reef fish, frozen and packed',
                  'to order. Message us for sizes, stock and prices.'];
 const BLURBS = [
   ['TRADE & IMPORT', 'Sourcing and import', 'from China to Indonesia.'],
-  ['ALLIANCES & KSO', 'Joint Operations and', 'structured partnerships.'],
+  ['STRATEGIC ALLIANCES', 'Structured partnerships', 'built for shared growth.'],
   ['GROWTH & MARKETING', 'Brand positioning that', 'delivers measurable growth.'],
   ['RETAIL & DISTRIBUTION', 'New retail channels and', 'distribution networks.'],
 ];
@@ -258,7 +258,7 @@ document.querySelectorAll('[data-wa]').forEach(a => a.href = waHref(a.dataset.wa
 
 // screen-reader copies
 $('#sr-copy').textContent = FL[0].copy.join(' ');
-$('#sr-s1').textContent = [S1_COPY.join(' '), S1_STATS.map(st => `${st[0]}: ${st[1]} ${st[2]}`).join('. ') + '.', `Clients: Indogrosir, Lotte Grosir and Lotte Mart.`, `Our vision: ${S1_VISION[1]}`].join(' ');
+$('#sr-s1').textContent = [S1_COPY.join(' '), S1_STATS.map(st => `${st[0]}: ${st[1]} ${st[2]}`).join('. ') + '.', `Clients: Indogrosir and Lotte Grosir.`, `Our vision: ${S1_VISION[1]}`].join(' ');
 $('#sr-s2').textContent = S2_COPY.join(' ');
 $('#sr-cat').innerHTML = CATALOG.map(c => `<li>${c[1]} (${c[2]})</li>`).join('');
 $('#sr-svc').innerHTML = BLURBS.map(b => `<li>${b[0]}: ${b[1]} ${b[2]}</li>`).join('');

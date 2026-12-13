@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Build the bilingual site from src/template.html + src/strings.json.
+"""Build the multilingual site from src/template.html + src/strings.json.
 
     python3 build.py
 
 Outputs:
   index.html      English (main page)
   id/index.html   Bahasa Indonesia
+  zh/index.html   简体中文 (Mandarin, Simplified Chinese)
   sitemap.xml, robots.txt
 
 Change SITE_URL when the site moves to a custom domain, then rebuild.
@@ -16,10 +17,14 @@ from datetime import date
 from urllib.parse import quote
 
 SITE_URL = "https://mementosreap.github.io/Wisa-website/"   # must end with "/"
-LANGS = {"en": "", "id": "id/"}       # language -> folder ("" = site root)
+LANGS = {"en": "", "id": "id/", "zh": "zh/"}   # language -> folder ("" = site root)
+HREFLANG = {"en": "en", "id": "id", "zh": "zh-Hans"}   # codes used in hreflang / lang attributes
+SWITCH_LABEL = {"en": "EN", "id": "ID", "zh": "中文"}
+# extra <head> tags per language (Chinese needs a CJK web font; Latin text keeps Plus Jakarta Sans)
+EXTRA_HEAD = {"zh": '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet">'}
 DEFAULT_LANG = "en"
 WA_NUMBER = "6287886287572"
-PROJECTS = ["textile", "seafood", "vci", "vcl", "cold"]
+PROJECTS = ["textile", "seafood", "shipping", "vci", "vcl", "cold"]
 # Seafood catalogue: one photo per product, in the same order as "catalog" in
 # src/strings.json. Each slug needs assets/img/catalog/<slug>.jpg (4:3 card crop)
 # and <slug>-full.jpg (the full photo shown when the card is clicked).
@@ -150,14 +155,14 @@ def jsonld(lang, t):
                 "url": SITE_URL,
                 "name": "PT. Wisa Multi Solusi",
                 "publisher": {"@id": SITE_URL + "#organization"},
-                "inLanguage": ["en", "id"],
+                "inLanguage": [HREFLANG[l] for l in LANGS],
             },
             {
                 "@type": "WebPage",
                 "url": page_url(lang),
                 "name": t["meta_title"],
                 "description": t["meta_desc"],
-                "inLanguage": lang,
+                "inLanguage": HREFLANG[lang],
                 "isPartOf": {"@id": SITE_URL + "#website"},
                 "about": {"@id": SITE_URL + "#organization"},
             },
@@ -171,18 +176,19 @@ def build(lang):
     root = "../" * LANGS[lang].count("/")
     other = [l for l in LANGS if l != lang]
     hreflang = "\n  ".join(
-        [f'<link rel="alternate" hreflang="{l}" href="{page_url(l)}">' for l in LANGS]
+        [f'<link rel="alternate" hreflang="{HREFLANG[l]}" href="{page_url(l)}">' for l in LANGS]
         + [f'<link rel="alternate" hreflang="x-default" href="{page_url(DEFAULT_LANG)}">'])
     switch = "".join(
-        f'<a href="{(root + LANGS[l]) or "./"}" hreflang="{l}" lang="{l}"'
-        + (' aria-current="true"' if l == lang else "") + f">{l.upper()}</a>"
+        f'<a href="{(root + LANGS[l]) or "./"}" hreflang="{HREFLANG[l]}" lang="{HREFLANG[l]}"'
+        + (' aria-current="true"' if l == lang else "") + f">{SWITCH_LABEL[l]}</a>"
         for l in LANGS)
     special = {
         "@root": root,
         "@url": page_url(lang),
         "@hreflang": hreflang,
-        "@og_image": SITE_URL + f"assets/img/og-{lang}.jpg",
-        "@og_locale_alt": " ".join(T[l]["og_locale"] for l in other),
+        "@og_image": SITE_URL + "assets/img/" + (f"og-{lang}.jpg" if os.path.exists(os.path.join(HERE, "assets/img", f"og-{lang}.jpg")) else f"og-{DEFAULT_LANG}.jpg"),
+        "@og_locale_alt": "\n  ".join(f'<meta property="og:locale:alternate" content="{T[l]["og_locale"]}">' for l in other),
+        "@extra_head": EXTRA_HEAD.get(lang, ""),
         "@lang_switch": switch,
         "@wa": f"https://wa.me/{WA_NUMBER}?text={quote(t['wa_text'])}",
         "@wa_catalog": f"https://wa.me/{WA_NUMBER}?text={quote(t['wa_catalog_text'])}",
@@ -207,7 +213,7 @@ def build(lang):
 
 def sitemap():
     today = date.today().isoformat()
-    alts = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{page_url(l)}"/>' for l in LANGS)
+    alts = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{HREFLANG[l]}" href="{page_url(l)}"/>' for l in LANGS)
     alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{page_url(DEFAULT_LANG)}"/>'
     urls = "".join(f"""
   <url>
