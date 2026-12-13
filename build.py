@@ -189,6 +189,7 @@ def build(lang):
         "@og_image": SITE_URL + "assets/img/" + (f"og-{lang}.jpg" if os.path.exists(os.path.join(HERE, "assets/img", f"og-{lang}.jpg")) else f"og-{DEFAULT_LANG}.jpg"),
         "@og_locale_alt": "\n  ".join(f'<meta property="og:locale:alternate" content="{T[l]["og_locale"]}">' for l in other),
         "@extra_head": EXTRA_HEAD.get(lang, ""),
+        "@lang_q": "" if lang == DEFAULT_LANG else f"?lang={lang}",
         "@lang_switch": switch,
         "@wa": f"https://wa.me/{WA_NUMBER}?text={quote(t['wa_text'])}",
         "@wa_catalog": f"https://wa.me/{WA_NUMBER}?text={quote(t['wa_catalog_text'])}",

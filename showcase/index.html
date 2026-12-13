@@ -10,6 +10,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/brand/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>if (/[?&]lang=zh\b/.test(location.search)) document.write('<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;900&display=block" rel="stylesheet">');</script>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@500;600;700&display=block" rel="stylesheet">
 <style>
   :root {
@@ -33,7 +34,6 @@
   .navlink:hover { color: var(--ink); }
   .navlink.alt { color: #0E3A66; }
   .navlink.alt:hover { color: var(--navy); }
-  .logo.alt { color: var(--navy); }
   .pill {
     display: flex; align-items: center; justify-content: center; border-radius: 999px; text-decoration: none;
     background: var(--cyan); color: var(--navy); letter-spacing: .02em; border: 0; cursor: pointer;
@@ -44,6 +44,14 @@
   .pill.alt { background: var(--navy); color: var(--cyan); }
   .pill-ghost { background: transparent; color: var(--cyan); box-shadow: inset 0 0 0 1.5px var(--cyan); }
   .solid { color: var(--cyan); }
+  .cjk, .cjk span { font-family: "Noto Sans SC", sans-serif !important; font-weight: 900; letter-spacing: .02em; }
+  .langs { display: flex; gap: .8em; color: var(--slate); transition: color .35s; }
+  .langs.alt { color: #0E3A66; }
+  .langs a { color: inherit; text-decoration: none; opacity: .6; position: relative; }
+  .langs a:hover, .langs a[aria-current] { opacity: 1; }
+  .langs a[aria-current]::before { content: ""; position: absolute; left: 0; right: 0; bottom: -.35em; height: 2px; background: currentColor; }
+  .langs a::after { content: ""; position: absolute; inset: -12px -6px; }
+  .langs a:lang(zh-Hans) { font-family: "Noto Sans SC", sans-serif; font-weight: 900; }
   .wordbtn { position: absolute; background: transparent; border: 0; padding: 0; cursor: pointer; }
   .wordbtn:focus-visible, .pill:focus-visible, .navlink:focus-visible, .logo:focus-visible, .foot a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
   .foot { font-size: 13px; color: var(--slate); }
@@ -83,17 +91,18 @@
 <main id="front">
   <!-- 0 · hero -->
   <section class="sec" id="s0" aria-labelledby="h-hero">
-    <a class="abs anton logo tint" id="logo" href="../" aria-label="Wisa Multi Solusi, main website"><img src="../assets/img/brand/mark.svg" alt=""><span>WISA</span></a>
+    <a class="abs anton logo" id="logo" href="../" aria-label="Wisa Multi Solusi, main website"><img src="../assets/img/brand/mark-white.svg" alt=""><span>WISA</span></a>
     <nav aria-label="Main" class="desk-only">
       <a class="abs anton navlink tint" data-go="1" href="#s1">About</a>
       <a class="abs anton navlink tint" data-go="2" href="#s2">Catalogue</a>
       <a class="abs anton navlink tint" data-go="3" href="#s3">Services</a>
-      <a class="abs anton navlink tint" href="../archive/">Archive</a>
+      <a class="abs anton navlink tint" id="nav-arch" href="../archive/">Archive</a>
     </nav>
+    <div class="abs anton langs tint" id="langs" role="group" aria-label="Choose language"><a data-l="en" lang="en" href="./">EN</a><a data-l="id" lang="id" href="?lang=id">ID</a><a data-l="zh" lang="zh-Hans" href="?lang=zh">中文</a></div>
     <a class="abs anton pill tint" id="pill-wa" data-wa="general" href="#" target="_blank" rel="noopener"><span>WhatsApp</span></a>
     <a class="abs anton pill tint" id="pill-cat" data-go="2" href="#s2"><span>View catalogue</span></a>
     <button class="wordbtn" id="wordbtn" type="button" aria-label="Switch between seafood and textile"></button>
-    <h1 class="sr" id="h-hero">PT. Wisa Multi Solusi: <span id="sr-word">Seafood</span></h1>
+    <h1 class="sr" id="h-hero"><span id="sr-name">PT. Wisa Multi Solusi</span>: <span id="sr-word"></span></h1>
     <p class="sr" id="sr-copy"></p>
   </section>
 
@@ -108,7 +117,7 @@
 
   <!-- 2 · catalogue -->
   <section class="sec" id="s2" aria-labelledby="h-cat">
-    <h2 class="sr" id="h-cat">Fresh, frozen, ready. Seafood catalogue.</h2>
+    <h2 class="sr" id="h-cat">Seafood catalogue</h2>
     <p class="sr" id="sr-s2"></p>
     <ul class="sr" id="sr-cat"></ul>
     <a class="abs anton pill" id="pill-s2" data-wa="catalog" href="#" target="_blank" rel="noopener"><span>Ask for prices</span></a>
@@ -117,32 +126,114 @@
 
   <!-- 3 · services & contact -->
   <section class="sec" id="s3" aria-labelledby="h-svc">
-    <h2 class="sr" id="h-svc">One partner for every shipment. Let's talk.</h2>
+    <h2 class="sr" id="h-svc">What we do. Let’s talk.</h2>
     <ul class="sr" id="sr-svc"></ul>
     <p class="abs anton solid" id="s3a" aria-hidden="true">Let's</p>
     <p class="abs anton solid" id="s3b" aria-hidden="true">Talk</p>
     <a class="abs anton pill" id="pill-s3" data-wa="general" href="#" target="_blank" rel="noopener"><span>Contact us</span></a>
-    <p class="abs foot desk-only" id="foot">Citicon Tower Lt. 10, Jl. Letjen S. Parman Kav. 72, Slipi, Jakarta Barat 11410 &nbsp;·&nbsp; <a href="mailto:wisamultisolusi@gmail.com">wisamultisolusi@gmail.com</a> &nbsp;·&nbsp; <a href="tel:+6287886287572">+62 878-8628-7572</a> &nbsp;·&nbsp; <a href="../">Full website</a></p>
+    <p class="abs foot desk-only" id="foot">Citicon Tower Lt. 10, Jl. Letjen S. Parman Kav. 72, Slipi, Jakarta Barat 11410 &nbsp;·&nbsp; <a href="mailto:wisamultisolusi@gmail.com">wisamultisolusi@gmail.com</a> &nbsp;·&nbsp; <a href="tel:+6287886287572">+62 878-8628-7572</a> &nbsp;·&nbsp; <a href="../" id="foot-main">Full website</a></p>
   </section>
 </main>
 <div id="veil"></div>
 <div id="rotate" role="dialog" aria-label="Turn your phone upright">
   <img src="../assets/img/brand/mark.svg" alt="">
-  <strong class="anton" style="font-size:30px">Turn your phone upright</strong>
-  <p>This page is designed to be viewed in portrait. Or open one of these instead:</p>
-  <div class="row"><a class="anton pill" href="../">Main website</a><a class="anton pill pill-ghost" href="../archive/">Photo archive</a></div>
+  <strong class="anton" style="font-size:30px" id="rot-t">Turn your phone upright</strong>
+  <p id="rot-p">This page is designed to be viewed in portrait. Or open one of these instead:</p>
+  <div class="row"><a class="anton pill" href="../" id="rot-main">Main website</a><a class="anton pill pill-ghost" href="../archive/" id="rot-arch">Photo archive</a></div>
 </div>
 
 <script type="module">
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
+/* ------------------------------------------------------------------ language */
+const LANGS = { en: 'en', id: 'id', zh: 'zh-Hans' };
+const LANG = LANGS[new URLSearchParams(location.search).get('lang')] ? new URLSearchParams(location.search).get('lang') : 'en';
+document.documentElement.lang = LANGS[LANG];
+const Q = LANG === 'en' ? '' : `?lang=${LANG}`;
+const MAIN = { en: '../', id: '../id/', zh: '../zh/' }[LANG];
+const TXT = {
+  en: {
+    title: 'Wisa Multi Solusi | Strategic Partnerships & Seafood Supply',
+    desc: 'PT. Wisa Multi Solusi is a Jakarta company building strategic partnerships, with a frozen seafood catalogue, import services and project work in textile, VCI and VCL wrapping and cold storage.',
+    nav: ['About', 'Catalogue', 'Services', 'Archive'], lang: 'Choose language', logo: 'Wisa Multi Solusi, main website',
+    wa: 'WhatsApp', cat: 'View catalogue', s1pill: 'Our services', s2pill: 'Ask for prices', s2pill2: 'All photos', s3pill: 'Contact us', full: 'Full website',
+    since: 'SINCE', switchLabel: 'Switch between partners and solutions',
+    hero: [{ word: 'PARTNERS', copy: ['PT. Wisa Multi Solusi turns business challenges into high-value', 'partnerships, connecting local businesses with global opportunities.'] },
+           { word: 'SOLUTIONS', copy: ['Integrated solutions from sourcing to shelf: import, strategic', 'alliances, growth marketing and retail distribution.'] }],
+    s1: { outline: ['PARTNER.', 'SOURCE.', 'SCALE.'], solid: ['Multi', 'Solusi'],
+          stats: [['Founded in', 'Jakarta'], ['Core service', 'lines'], ['Project', 'sectors'], ['Retail', 'clients']],
+          copy: 'PT. Wisa Multi Solusi, founded on 15 May 2024 in Jakarta, is a trusted bridge between domestic markets and international trade. We turn operational challenges into structured, high-value collaborations and are building a platform that connects local businesses with global opportunities.',
+          copyM: 'Founded on 15 May 2024 in Jakarta, we are a trusted bridge between domestic markets and international trade, connecting local businesses with global opportunities.',
+          clients: 'CLIENTS', vision: 'OUR VISION', office: 'OFFICE', officeV: 'Citicon Tower, 10th floor, Jakarta',
+          visionT: 'To become a key enabler in the regional business ecosystem, creating scalable ventures, strong partnerships and long-term value across industries.' },
+    s2: { outline: ['FRESH,', 'FROZEN,', 'READY.'], copy: ['Tuna, tongkol, squid and reef fish, frozen and packed', 'to order. Message us for sizes, stock and prices.'] },
+    s3: { outline: ['ONE PARTNER', 'FROM SOURCE', 'TO SHELF.'], solid: ["Let's", 'Talk'],
+          blurbs: [['TRADE & IMPORT', 'Sourcing and import', 'from China to Indonesia.'], ['STRATEGIC ALLIANCES', 'Structured partnerships', 'built for shared growth.'],
+                   ['GROWTH & MARKETING', 'Brand positioning that', 'delivers measurable growth.'], ['RETAIL & DISTRIBUTION', 'New retail channels and', 'distribution networks.']] },
+    chips: { office: 'Jakarta office', city: 'Jakarta', team: 'On site', vcl: 'VCL wrap', textile: 'Textile', cold: 'Cold storage' },
+    sr: { hero: 'PT. Wisa Multi Solusi', about: 'About PT. Wisa Multi Solusi', cat: 'Seafood catalogue', svc: 'What we do. Let’s talk.', clients: 'Clients: Indogrosir and Lotte Grosir.', vision: 'Our vision:' },
+    rotate: ['Turn your phone upright', 'This page is designed to be viewed in portrait. Or open one of these instead:', 'Main website', 'Photo archive'],
+    waGeneral: 'Hello PT. Wisa Multi Solusi, I would like to ask about your services.\n\nName:\nCompany:\nInquiry:',
+    waCatalog: 'Hello PT. Wisa Multi Solusi, I would like to ask about your seafood catalogue.\n\nProduct:\nQuantity:\nDelivery location:',
+  },
+  id: {
+    title: 'Wisa Multi Solusi | Kemitraan Strategis & Pasokan Hasil Laut',
+    desc: 'PT. Wisa Multi Solusi adalah perusahaan di Jakarta yang membangun kemitraan strategis, dengan katalog hasil laut beku, layanan impor, serta proyek tekstil, pembungkusan VCI dan VCL, dan gudang beku.',
+    nav: ['Tentang', 'Katalog', 'Layanan', 'Arsip'], lang: 'Pilih bahasa', logo: 'Wisa Multi Solusi, situs utama',
+    wa: 'WhatsApp', cat: 'Lihat katalog', s1pill: 'Layanan kami', s2pill: 'Tanya harga', s2pill2: 'Semua foto', s3pill: 'Hubungi kami', full: 'Situs lengkap',
+    since: 'SEJAK', switchLabel: 'Ganti antara mitra dan solusi',
+    hero: [{ word: 'MITRA', copy: ['PT. Wisa Multi Solusi mengubah tantangan bisnis menjadi kemitraan', 'bernilai tinggi, menghubungkan bisnis lokal dengan peluang global.'] },
+           { word: 'SOLUSI', copy: ['Solusi terintegrasi dari sumber hingga rak: impor, aliansi strategis,', 'pemasaran pertumbuhan, dan distribusi ritel.'] }],
+    s1: { outline: ['MITRA.', 'PASOK.', 'TUMBUH.'], solid: ['Multi', 'Solusi'],
+          stats: [['Berdiri di', 'Jakarta'], ['Lini layanan', 'utama'], ['Sektor', 'proyek'], ['Klien', 'ritel']],
+          copy: 'PT. Wisa Multi Solusi, berdiri 15 Mei 2024 di Jakarta, adalah jembatan tepercaya antara pasar domestik dan perdagangan internasional. Kami mengubah tantangan operasional menjadi kolaborasi bernilai tinggi dan menghubungkan bisnis lokal dengan peluang global.',
+          copyM: 'Berdiri 15 Mei 2024 di Jakarta, kami adalah jembatan tepercaya antara pasar domestik dan perdagangan internasional, menghubungkan bisnis lokal dengan peluang global.',
+          clients: 'KLIEN', vision: 'VISI KAMI', office: 'KANTOR', officeV: 'Citicon Tower lt. 10, Jakarta',
+          visionT: 'Menjadi penggerak utama ekosistem bisnis regional, menciptakan usaha yang dapat berkembang, kemitraan yang kuat, dan nilai jangka panjang lintas industri.' },
+    s2: { outline: ['SEGAR,', 'BEKU,', 'SIAP.'], copy: ['Tuna, tongkol, cumi, dan ikan karang, dibekukan dan dikemas', 'sesuai pesanan. Hubungi kami untuk ukuran, stok, dan harga.'] },
+    s3: { outline: ['SATU MITRA', 'DARI SUMBER', 'KE RAK.'], solid: ['Mari', 'Bicara'],
+          blurbs: [['IMPOR & DAGANG', 'Sourcing dan impor', 'dari Tiongkok ke Indonesia.'], ['ALIANSI STRATEGIS', 'Kemitraan terstruktur', 'untuk tumbuh bersama.'],
+                   ['PEMASARAN', 'Positioning merek yang', 'memberi hasil terukur.'], ['RITEL & DISTRIBUSI', 'Saluran ritel dan', 'jaringan distribusi baru.']] },
+    chips: { office: 'Kantor Jakarta', city: 'Jakarta', team: 'Di lapangan', vcl: 'Bungkus VCL', textile: 'Tekstil', cold: 'Gudang beku' },
+    sr: { hero: 'PT. Wisa Multi Solusi', about: 'Tentang PT. Wisa Multi Solusi', cat: 'Katalog hasil laut', svc: 'Layanan kami. Mari bicara.', clients: 'Klien: Indogrosir dan Lotte Grosir.', vision: 'Visi kami:' },
+    rotate: ['Putar ponsel Anda tegak', 'Halaman ini dirancang untuk tampilan potret. Atau buka salah satu halaman ini:', 'Situs utama', 'Arsip foto'],
+    waGeneral: 'Halo PT. Wisa Multi Solusi, saya ingin bertanya mengenai layanan Anda.\n\nNama:\nPerusahaan:\nKebutuhan:',
+    waCatalog: 'Halo PT. Wisa Multi Solusi, saya ingin bertanya mengenai katalog hasil laut Anda.\n\nProduk:\nJumlah:\nLokasi pengiriman:',
+  },
+  zh: {
+    title: 'Wisa Multi Solusi | 战略合作与海产品供应',
+    desc: 'PT. Wisa Multi Solusi 是一家位于雅加达的公司，致力于建立战略合作关系，提供冷冻海产品目录、进口服务，以及纺织、VCI 与 VCL 包装和冷库项目。',
+    nav: ['关于', '目录', '服务', '档案'], lang: '选择语言', logo: 'Wisa Multi Solusi，主网站',
+    wa: 'WhatsApp', cat: '查看目录', s1pill: '我们的服务', s2pill: '咨询价格', s2pill2: '全部照片', s3pill: '联系我们', full: '完整网站',
+    since: '成立于', switchLabel: '切换合作伙伴与解决方案',
+    hero: [{ word: '合作伙伴', copy: ['PT. Wisa Multi Solusi 将商业挑战转化为高价值的合作关系，', '连接本地企业与全球机遇。'] },
+           { word: '综合方案', copy: ['从采购到上架的综合解决方案：', '进口、战略联盟、增长营销与零售分销。'] }],
+    s1: { outline: ['合作', '采购', '成长'], solid: ['Multi', 'Solusi'],
+          stats: [['成立于', '雅加达'], ['核心', '业务线'], ['项目', '领域'], ['零售', '客户']],
+          copy: 'PT. Wisa Multi Solusi 于2024年5月15日在雅加达成立，是连接国内市场与国际贸易的可靠桥梁。我们将运营挑战转化为结构化、高价值的合作，并致力于打造连接本地企业与全球机遇的平台。',
+          copyM: '2024年5月15日成立于雅加达，我们是连接国内市场与国际贸易的可靠桥梁，帮助本地企业对接全球机遇。',
+          clients: '客户', vision: '我们的愿景', office: '办公室', officeV: '雅加达 Citicon Tower 10楼',
+          visionT: '成为区域商业生态系统的重要推动者，跨行业创造可扩展的业务、稳固的合作关系和长期价值。' },
+    s2: { outline: ['新鲜', '冷冻', '现货'], copy: ['金枪鱼、鲣鱼、鱿鱼和礁鱼，按订单冷冻包装。', '欢迎咨询规格、库存和价格。'] },
+    s3: { outline: ['一站式', '从采购', '到上架'], solid: ['联系', '我们'],
+          blurbs: [['贸易与进口', '从中国到印度尼西亚的', '采购与进口。'], ['战略联盟', '结构化的合作，', '实现共同成长。'],
+                   ['增长与营销', '品牌定位，', '带来可衡量的成果。'], ['零售与分销', '新的零售渠道', '与分销网络。']] },
+    chips: { office: '雅加达办公室', city: '雅加达', team: '项目现场', vcl: 'VCL 包装', textile: '纺织', cold: '冷库' },
+    sr: { hero: 'PT. Wisa Multi Solusi', about: '关于 PT. Wisa Multi Solusi', cat: '海产品目录', svc: '我们的服务。联系我们。', clients: '客户：Indogrosir 和 Lotte Grosir。', vision: '我们的愿景：' },
+    rotate: ['请竖屏浏览', '本页面为竖屏设计，或打开以下页面：', '主网站', '照片档案'],
+    waGeneral: '您好 PT. Wisa Multi Solusi，我想咨询贵公司的服务。\n\n姓名：\n公司：\n咨询内容：',
+    waCatalog: '您好 PT. Wisa Multi Solusi，我想咨询贵公司的海产品目录。\n\n产品：\n数量：\n交货地点：',
+  },
+}[LANG];
+const isC = s => /[　-鿿＀-￯]/.test(s);
+
 /* ------------------------------------------------------------------ content */
 const WA_NUMBER = '6287886287572';
-const WA = {
-  general: 'Hello PT. Wisa Multi Solusi, I would like to ask about your services.\n\nName:\nCompany:\nInquiry:',
-  catalog: 'Hello PT. Wisa Multi Solusi, I would like to ask about your seafood catalogue.\n\nProduct:\nQuantity:\nDelivery location:',
-};
+const WA = { general: TXT.waGeneral, catalog: TXT.waCatalog };
+// photos for the floating chips: who we are, the catalogue, what we do
+const CHIP_SRC = { office: '../assets/img/archive/office.jpg', city: '../assets/img/archive/city.jpg', team: '../assets/img/archive/vcl-2.jpg',
+                   vcl: '../assets/img/archive/vcl-1.jpg', textile: '../assets/img/archive/textile-1.jpg', cold: '../assets/img/archive/cold-1.jpg' };
 const CATALOG = [
   ['cucut-air', 'Cucut Air', 'Shark'], ['baby-tuna', 'Baby Tuna', 'Small tuna'], ['tuna-steak', 'Tuna Steak', 'Vacuum-packed'],
   ['tongkol-batik', 'Tongkol Batik', 'Kawakawa'], ['tongkol-lisong', 'Tongkol Lisong', 'Bullet tuna'], ['kue', 'Kue', 'Trevally'],
@@ -152,94 +243,85 @@ const IMG = s => `../assets/img/catalog/${s}.jpg`;
 
 const COL = { stage: '#0A1530', cyan: '#33D0F2', ink: '#EEF3FB', label: '#8FA3C8', divider: '#24335A' };
 
-// two hero states (A = SEAFOOD, default · B = TEXTILE)
+// two hero states about who the company is (A = partners, default · B = solutions); the W stays white in both
 const FL = [
-  { word: 'SEAFOOD', bg: '#0A1530', wordC: '#33D0F2', copyC: '#EEF3FB', badge: '#1550C4', badgeT: '#FFFFFF',
-    copy: ['Frozen seafood, handled with care. Wisa sources, processes and',
-           'supplies tuna, squid and reef fish from Indonesian waters.'],
-    glass: { color: '#c4f1ff', att: '#1E8FE6', dist: 1.5, em: '#0a64ff' }, wC: '#ffffff' },
-  { word: 'TEXTILE', bg: '#33D0F2', wordC: '#0A1530', copyC: '#0A1530', badge: '#0A1530', badgeT: '#33D0F2',
-    copy: ['Garments, finished right. Wisa produces and finishes textile',
-           'work with trusted partners, from the cutting room to shipment.'],
-    glass: { color: '#d9e3ff', att: '#1550C4', dist: 1.0, em: '#0b2a9e' }, wC: '#0A1530' },
+  { word: TXT.hero[0].word, bg: '#0A1530', wordC: '#33D0F2', copyC: '#EEF3FB', badge: '#1550C4', badgeT: '#FFFFFF',
+    copy: TXT.hero[0].copy, glass: { color: '#c4f1ff', att: '#1E8FE6', dist: 1.5, em: '#0a64ff' }, wC: '#ffffff' },
+  { word: TXT.hero[1].word, bg: '#33D0F2', wordC: '#0A1530', copyC: '#0A1530', badge: '#0A1530', badgeT: '#33D0F2',
+    copy: TXT.hero[1].copy, glass: { color: '#d9e3ff', att: '#1550C4', dist: 1.0, em: '#0b2a9e' }, wC: '#ffffff' },
 ];
-const S1_COPY = ['PT. Wisa Multi Solusi, founded on 15 May 2024 in Jakarta, focuses on strategic partnerships and integrated business solutions. We help businesses scale through strategic alliances, retail distribution and import services from China to Indonesia.'];
-const S1_COPY_M = ['Founded on 15 May 2024 in Jakarta, we help businesses scale through strategic alliances, retail distribution and import services from China to Indonesia.'];
-const S1_STATS = [['2024', 'Founded in', 'Jakarta'], ['4', 'Core service', 'lines'], ['5', 'Project', 'sectors'], ['2', 'Retail', 'clients']];
-const S1_CLIENTS = ['CLIENTS', 'Indogrosir  ·  Lotte Grosir'];
-const S1_VISION = ['OUR VISION', 'To become a key enabler in the regional business ecosystem, creating scalable ventures, strong partnerships and long-term value across industries.'];
-const S2_COPY = ['Tuna, tongkol, squid and reef fish, frozen and packed',
-                 'to order. Message us for sizes, stock and prices.'];
-const BLURBS = [
-  ['TRADE & IMPORT', 'Sourcing and import', 'from China to Indonesia.'],
-  ['STRATEGIC ALLIANCES', 'Structured partnerships', 'built for shared growth.'],
-  ['GROWTH & MARKETING', 'Brand positioning that', 'delivers measurable growth.'],
-  ['RETAIL & DISTRIBUTION', 'New retail channels and', 'distribution networks.'],
-];
+const S1_COPY = [TXT.s1.copy];
+const S1_COPY_M = [TXT.s1.copyM];
+const S1_STATS = [['2024', ...TXT.s1.stats[0]], ['4', ...TXT.s1.stats[1]], ['5', ...TXT.s1.stats[2]], ['2', ...TXT.s1.stats[3]]];
+const S1_CLIENTS = [TXT.s1.clients, 'Indogrosir  ·  Lotte Grosir'];
+const S1_VISION = [TXT.s1.vision, TXT.s1.visionT];
+const S1_OFFICE = [TXT.s1.office, TXT.s1.officeV];
+const S2_COPY = TXT.s2.copy;
+const BLURBS = TXT.s3.blurbs;
 
 /* ------------------------------------------------------------------ layouts */
 const DESK = {
   W: 1440, H: 900,
   logo: { x: 56, cy: 58, cap: 34 },
-  nav: { cy: 58, cap: 17, xs: [490, 586, 722, 846] },
+  nav: { cy: 58, cap: 17, xs: [490, 586, 722, 846] }, langs: { xr: 1238, cy: 58, cap: 13 },
   wa: { x: 1270, cy: 58, w: 114, h: 48, cap: 14 },
   cat: { x: 1208, cy: 775, w: 176, h: 52, cap: 15 },
   word: { w: 1209, cx: 725, cy: 453 },
   badge: { x: 137, y: 252, r: 70 },
   copy0: { x: 55, size: 21, base: [770, 803] },
-  s1: { outline: { cap: 118, x: 55, cys: [160, 302, 444], lines: ['PARTNER.', 'SOURCE.', 'SCALE.'] },
+  s1: { outline: { cap: 118, x: 55, cys: [160, 302, 444], lines: TXT.s1.outline },
         solid: [{ id: 's1a', xr: 1338, cy: 222, cap: 163 }, { id: 's1b', xr: 1388, cy: 417, cap: 160 }],
         stats: { xs: [55, 200, 300, 400], cy: 560, cap: 46, lab: [604, 621], size: 13 },
         copy: { x: 55, size: 18, base: [704], lead: 29, wrap: 660 },
         clients: { x: 55, y: 848, size: 15 },
-        vision: { x: 925, y: 566, size: 18, base: 602, lead: 29, wrap: 455 },
+        vision: { x: 925, y: 566, size: 18, base: 602, lead: 29, wrap: 455 }, office: { x: 925, y: 724, size: 15 },
         pill: { x: 925, cy: 772, w: 176, h: 52, cap: 15 } },
-  s2: { outline: { cap: 124, x: 55, cys: [203, 354, 506], lines: ['FRESH,', 'FROZEN,', 'READY.'] },
+  s2: { outline: { cap: 124, x: 55, cys: [203, 354, 506], lines: TXT.s2.outline },
         copy: { x: 55, size: 20, base: [686, 721] }, card: { x: 763, cy: 453, w: 622, h: 555, r: 40, label: 17 },
         pill: { x: 55, cy: 800, w: 176, h: 52, cap: 15 }, pill2: { x: 245, cy: 800, w: 176, h: 52, cap: 15 } },
-  s3: { outline: { cap: 124, x: 55, cys: [177, 321, 456], lines: ['ONE PARTNER', 'FROM SOURCE', 'TO SHELF.'] },
-        solid: [{ id: 's3a', xr: 1384, cy: 244, cap: 132 }, { id: 's3b', xl: 1036, cy: 401, cap: 139 }],
+  s3: { outline: { cap: 124, x: 55, cys: [177, 321, 456], lines: TXT.s3.outline },
+        solid: [{ id: 's3a', xr: 1384, cy: 244, cap: 132 }, LANG === 'en' ? { id: 's3b', xl: 1036, cy: 401, cap: 139 } : { id: 's3b', xr: 1384, cy: 401, cap: 139 }],
         blurbs: { xs: [55, 305, 912, 1162], title: 587, body: [618, 647], size: 16, tsize: 13, div: [280, 888, 1140], dy: [572, 664] },
         pill: { x: 1226, cy: 760, w: 158, h: 50, cap: 14 }, foot: { x: 55, y: 860 } },
   tile: { side: 330, cx: 720, cy: 450 },
   objs: [
-    [0, 'chip', 'tuna-steak', 880, 220, 205, -0.2, 1],
-    [1, 'chip', 'cumi-ring', 790, 148, 200, 0.12, 1.5],
+    [0, 'chip', 'office', 880, 220, 205, -0.2, 1],
+    [1, 'chip', 'team', 790, 148, 200, 0.12, 1.5],
     [1, 'bead', 0, 668, 92, 40, 0, 1.5], [1, 'bead', 0, 884, 268, 44, 1.2, 1.5], [1, 'bead', 0, 1162, 776, 40, 2, 1.5],
-    [1, 'chip', 'tongkol-batik', 1295, 792, 140, 0.1, 1.5],
+    [1, 'chip', 'city', 1295, 792, 140, 0.1, 1.5],
     [2, 'chip', 'kue', 568, 800, 150, 0.1, 1.5], [2, 'chip', 'cumi-tube', 1290, 92, 130, -0.15, 1.5],
     [2, 'bead', 0, 1208, 772, 44, 0.3, 1.5],
-    [3, 'chip', 'baby-tuna', 905, 128, 170, -0.22, 1.5], [3, 'chip', 'ikan-ayam-ayam', 404, 770, 200, 0.18, 1.5],
+    [3, 'chip', 'vcl', 905, 128, 170, -0.22, 1.5], [3, 'chip', 'textile', 404, 770, 200, 0.18, 1.5], [3, 'chip', 'cold', 700, 772, 150, -0.1, 1.5],
     [3, 'bead', 0, 187, 786, 32, 0, 1.5],
   ],
 };
 const MOB = {
   W: 390, H: 844, mobile: true,
   logo: { x: 20, cy: 34, cap: 20 },
-  nav: null,
+  nav: null, langs: { xr: 266, cy: 34, cap: 11 },
   wa: { x: 280, cy: 34, w: 90, h: 34, cap: 12 },
-  cat: { x: 20, cy: 760, w: 150, h: 42, cap: 13 },
-  word: { w: 350, cx: 195, cy: 470 },
+  cat: { x: 20, cy: 786, w: 150, h: 42, cap: 13 },
+  word: { w: 350, cx: 195, cy: 470, maxH: 110 },
   badge: { x: 322, y: 282, r: 38 },
-  copy0: { x: 20, size: 16, base: [650], lead: 25, wrap: 350 },
-  s1: { outline: { cap: 44, x: 20, cys: [96, 150, 204], lines: ['PARTNER.', 'SOURCE.', 'SCALE.'] },
+  copy0: { x: 20, size: 16, base: [640], lead: 25, wrap: 350 },
+  s1: { outline: { cap: 44, x: 20, cys: [96, 150, 204], lines: TXT.s1.outline },
         solid: [{ id: 's1a', xr: 370, cy: 592, cap: 50 }, { id: 's1b', xr: 370, cy: 650, cap: 50 }],
         stats: { xs: [20, 112, 204, 296], cy: 262, cap: 28, lab: [292, 306], size: 10.5 },
         copy: { x: 20, size: 14, base: [706], lead: 20, wrap: 350, mob: true }, pill: { x: 20, cy: 818, w: 150, h: 38, cap: 13 } },
-  s2: { outline: { cap: 50, x: 20, cys: [110, 175, 240], lines: ['FRESH,', 'FROZEN,', 'READY.'] },
+  s2: { outline: { cap: 50, x: 20, cys: [110, 175, 240], lines: TXT.s2.outline },
         copy: { x: 20, size: 15, base: [300], lead: 22, wrap: 350 }, card: { x: 20, cy: 540, w: 350, h: 300, r: 26, label: 11 },
         pill: { x: 20, cy: 740, w: 150, h: 40, cap: 13 }, pill2: { x: 185, cy: 740, w: 150, h: 40, cap: 13 } },
-  s3: { outline: { cap: 46, x: 20, cys: [110, 170, 230], lines: ['ONE PARTNER', 'FROM SOURCE', 'TO SHELF.'] },
+  s3: { outline: { cap: 46, x: 20, cys: [110, 170, 230], lines: TXT.s3.outline },
         solid: [{ id: 's3a', xr: 370, cy: 322, cap: 54 }, { id: 's3b', xr: 370, cy: 386, cap: 54 }],
         blurbs: { xs: [20, 205], titles: [592, 676], size: 13, tsize: 10.5, lead: 17 },
         pill: { x: 20, cy: 806, w: 150, h: 38, cap: 13 } },
   tile: { side: 180, cx: 195, cy: 470 },
   objs: [
-    [0, 'chip', 'tuna-steak', 90, 330, 110, -0.2, 1],
-    [1, 'chip', 'cumi-ring', 318, 78, 100, 0.12, 1.5], [1, 'bead', 0, 40, 395, 22, 0, 1.5], [1, 'bead', 0, 355, 420, 24, 1.2, 1.5],
-    [1, 'bead', 0, 60, 552, 24, 2, 1.5], [1, 'chip', 'tongkol-batik', 322, 470, 100, 0.1, 1.5],
+    [0, 'chip', 'office', 90, 330, 110, -0.2, 1],
+    [1, 'chip', 'team', 318, 78, 100, 0.12, 1.5], [1, 'bead', 0, 40, 395, 22, 0, 1.5], [1, 'bead', 0, 355, 420, 24, 1.2, 1.5],
+    [1, 'bead', 0, 60, 552, 24, 2, 1.5], [1, 'chip', 'city', 322, 470, 100, 0.1, 1.5],
     [2, 'bead', 0, 360, 770, 22, 0, 1.5],
-    [3, 'chip', 'baby-tuna', 72, 322, 92, -0.2, 1.5], [3, 'bead', 0, 362, 548, 22, 0, 1.5],
+    [3, 'chip', 'vcl', 72, 322, 92, -0.2, 1.5], [3, 'chip', 'textile', 332, 520, 80, 0.12, 1.5], [3, 'bead', 0, 40, 560, 22, 0, 1.5],
   ],
 };
 
@@ -255,17 +337,42 @@ const DPR = Math.min(2, window.devicePixelRatio || 1);
 const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = rej; i.src = src; });
 const waHref = k => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA[k])}`;
 document.querySelectorAll('[data-wa]').forEach(a => a.href = waHref(a.dataset.wa));
+// page text in the chosen language
+document.title = TXT.title;
+document.querySelector('meta[name=description]').content = TXT.desc;
+document.querySelectorAll('.navlink').forEach((a, i) => { a.textContent = TXT.nav[i]; });
+$('#nav-arch').href = '../archive/' + Q;
+$('#langs').setAttribute('aria-label', TXT.lang);
+document.querySelectorAll('#langs a').forEach(a => { if (a.dataset.l === LANG) a.setAttribute('aria-current', 'true'); });
+$('#logo').href = MAIN; $('#logo').setAttribute('aria-label', TXT.logo);
+const setPill = (id, t) => { $(id).firstElementChild.textContent = t; };
+setPill('#pill-wa', TXT.wa); setPill('#pill-cat', TXT.cat); setPill('#pill-s1', TXT.s1pill); setPill('#pill-s2', TXT.s2pill);
+setPill('#pill-s2b', TXT.s2pill2); setPill('#pill-s3', TXT.s3pill);
+$('#pill-s2b').href = '../archive/' + Q;
+$('#s1a').textContent = TXT.s1.solid[0]; $('#s1b').textContent = TXT.s1.solid[1];
+$('#s3a').textContent = TXT.s3.solid[0]; $('#s3b').textContent = TXT.s3.solid[1];
+$('#foot-main').textContent = TXT.full; $('#foot-main').href = MAIN;
+$('#wordbtn').setAttribute('aria-label', TXT.switchLabel);
+$('#sr-name').textContent = TXT.sr.hero; $('#sr-word').textContent = FL[0].word;
+$('#h-about').textContent = TXT.sr.about; $('#h-cat').textContent = TXT.sr.cat; $('#h-svc').textContent = TXT.sr.svc;
+$('#rot-t').textContent = TXT.rotate[0]; $('#rot-p').textContent = TXT.rotate[1];
+$('#rot-main').textContent = TXT.rotate[2]; $('#rot-main').href = MAIN;
+$('#rot-arch').textContent = TXT.rotate[3]; $('#rot-arch').href = '../archive/' + Q;
+$('#rotate').setAttribute('aria-label', TXT.rotate[0]);
+document.querySelectorAll('.pill span, .solid, .navlink, #rot-t').forEach(el => el.classList.toggle('cjk', isC(el.textContent)));
 
 // screen-reader copies
-$('#sr-copy').textContent = FL[0].copy.join(' ');
-$('#sr-s1').textContent = [S1_COPY.join(' '), S1_STATS.map(st => `${st[0]}: ${st[1]} ${st[2]}`).join('. ') + '.', `Clients: Indogrosir and Lotte Grosir.`, `Our vision: ${S1_VISION[1]}`].join(' ');
-$('#sr-s2').textContent = S2_COPY.join(' ');
+const J = a => a.join(isC(a.join('')) ? '' : ' ');
+$('#sr-copy').textContent = J(FL[0].copy);
+$('#sr-s1').textContent = [S1_COPY[0], S1_STATS.map(st => `${st[0]}: ${st[1]} ${st[2]}`).join('. ') + '.', TXT.sr.clients, `${TXT.sr.vision} ${S1_VISION[1]}`].join(' ');
+$('#sr-s2').textContent = J(S2_COPY);
 $('#sr-cat').innerHTML = CATALOG.map(c => `<li>${c[1]} (${c[2]})</li>`).join('');
-$('#sr-svc').innerHTML = BLURBS.map(b => `<li>${b[0]}: ${b[1]} ${b[2]}</li>`).join('');
+$('#sr-svc').innerHTML = BLURBS.map(b => `<li>${b[0]}: ${J([b[1], b[2]])}</li>`).join('');
 
 /* ------------------------------------------------------------------ state */
 let L, S, OX, OY, vw, vh, CAMZ, KZ, mobile;
 let CAPR = 0.735, CAPC = 0.5;          // Anton cap-height ratio; cap-centre from top of a 1em line box
+let CJKR = 0.9, CJKA = 0.8, CJKD = 0.1, CJKC = 0.5;   // the same for Chinese (Noto Sans SC 900)
 let cur = 0;                            // current hero state
 let sw = null, lastSwitch = performance.now();
 const X = x => OX + x * S, Y = y => OY + y * S;
@@ -276,6 +383,7 @@ await Promise.all([
   document.fonts.load('500 20px "Plus Jakarta Sans"'),
   document.fonts.load('600 13px "Plus Jakarta Sans"'),
   document.fonts.load('700 20px "Plus Jakarta Sans"'),
+  ...(LANG === 'zh' ? [document.fonts.load('900 100px "Noto Sans SC"', '国合作伙伴综合方案'), document.fonts.load('500 20px "Noto Sans SC"', '国'), document.fonts.load('700 20px "Noto Sans SC"', '国')] : []),
 ]);
 {
   const c = document.createElement('canvas').getContext('2d');
@@ -284,9 +392,15 @@ await Promise.all([
   CAPR = m.actualBoundingBoxAscent / 100;
   const asc = m.fontBoundingBoxAscent / 100, desc = m.fontBoundingBoxDescent / 100;
   CAPC = (1 - (asc + desc)) / 2 + asc - CAPR / 2;
+  c.font = '900 100px "Noto Sans SC"';
+  const k = c.measureText('国');
+  CJKA = k.actualBoundingBoxAscent / 100; CJKD = k.actualBoundingBoxDescent / 100; CJKR = CJKA + CJKD;
+  const ka = k.fontBoundingBoxAscent / 100, kd = k.fontBoundingBoxDescent / 100;
+  CJKC = (1 - (ka + kd)) / 2 + ka - (CJKA - CJKD) / 2;
 }
 const PHOTOS = {};
-await Promise.all(CATALOG.map(async c => { PHOTOS[c[0]] = await loadImg(IMG(c[0])); }));
+await Promise.all([...CATALOG.map(async c => { PHOTOS[c[0]] = await loadImg(IMG(c[0])); }),
+  ...Object.entries(CHIP_SRC).map(async ([k, src]) => { PHOTOS[k] = await loadImg(src); })]);
 
 /* ------------------------------------------------------------------ three setup */
 const canvas = $('#gl');
@@ -315,8 +429,19 @@ function makeCanvas() {
   return [c, ctx];
 }
 const anton = cap => `${cap / CAPR * S}px Anton`;
-const jakarta = (w, size) => `${w} ${size * S}px "Plus Jakarta Sans"`;
+// display type: Anton for Latin, Noto Sans SC Black for Chinese, sized so both have the same visible height
+const big = (cap, text) => isC(text) ? `900 ${cap / CJKR * S}px "Noto Sans SC"` : anton(cap);
+const bigBase = (cap, text, cy) => isC(text) ? Y(cy) + (CJKA - CJKD) / 2 * cap / CJKR * S : Y(cy + cap / 2);
+const jakarta = (w, size) => `${w} ${size * S}px "Plus Jakarta Sans", "Noto Sans SC"`;
 function wrapLines(ctx, text, maxW) {
+  if (isC(text)) {   // Chinese wraps between characters; punctuation never starts a line
+    const out = []; let line = '';
+    for (const ch of text) {
+      if (ctx.measureText(line + ch).width > maxW && line && !/[，。、：；！？）》」]/.test(ch)) { out.push(line); line = ch; } else line += ch;
+    }
+    if (line) out.push(line);
+    return out;
+  }
   const words = text.split(' '), out = []; let line = '';
   for (const w of words) {
     const t = line ? line + ' ' + w : w;
@@ -327,13 +452,13 @@ function wrapLines(ctx, text, maxW) {
 }
 function drawCopy(ctx, lines, spec, color) {
   ctx.fillStyle = color; ctx.font = jakarta(500, spec.size); ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
-  const list = spec.wrap ? wrapLines(ctx, lines.join(' '), spec.wrap * S) : lines;
+  const list = spec.wrap ? wrapLines(ctx, J(lines), spec.wrap * S) : lines;
   list.forEach((l, i) => ctx.fillText(l, X(spec.x), Y(spec.wrap ? spec.base[0] + i * spec.lead : spec.base[i])));
 }
 function drawOutline(ctx, o) {
-  ctx.font = anton(o.cap); ctx.strokeStyle = COL.ink; ctx.lineWidth = 1.7 * S; ctx.lineJoin = 'round';
+  ctx.strokeStyle = COL.ink; ctx.lineWidth = 1.7 * S; ctx.lineJoin = 'round';
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-  o.lines.forEach((t, i) => ctx.strokeText(t, X(o.x), Y(o.cys[i] + o.cap / 2)));
+  o.lines.forEach((t, i) => { ctx.font = big(o.cap, t); ctx.strokeText(t, X(o.x), bigBase(o.cap, t, o.cys[i])); });
 }
 function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
 function cover(ctx, img, x, y, w, h) {
@@ -352,14 +477,17 @@ function heroLayers(f) {
   drawCopy(x1, F.copy, L.copy0, F.copyC);
   // 2 · word mask, ink width fitted exactly
   const [c2, x2] = makeCanvas();
-  x2.font = '100px Anton';
+  const fam = isC(F.word) ? '900 {}px "Noto Sans SC"' : '{}px Anton';
+  x2.font = fam.replace('{}', 100);
   const m = x2.measureText(F.word);
   const inkW = m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
-  const size = 100 * (L.word.w * S) / inkW, cap = size * CAPR;
-  x2.font = `${size}px Anton`;
+  let size = 100 * (L.word.w * S) / inkW;
+  size = Math.min(size, 100 * (L.word.maxH || 330) * S / (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent));   // short words: cap the height
+  x2.font = fam.replace('{}', size);
   const m2 = x2.measureText(F.word);
   const x = X(L.word.cx) - (m2.actualBoundingBoxRight - m2.actualBoundingBoxLeft) / 2;
-  const base = Y(L.word.cy) + cap / 2;
+  const cap = m2.actualBoundingBoxAscent + m2.actualBoundingBoxDescent;
+  const base = Y(L.word.cy) + (m2.actualBoundingBoxAscent - m2.actualBoundingBoxDescent) / 2;
   x2.fillStyle = '#fff'; x2.textBaseline = 'alphabetic'; x2.fillText(F.word, x, base);
   if (f === 0) wordMetrics = { base, cap };
   // 3 · overlay: starburst badge
@@ -372,9 +500,9 @@ function heroLayers(f) {
   }
   x3.closePath(); x3.fillStyle = F.badge; x3.fill();
   x3.fillStyle = F.badgeT; x3.textAlign = 'center'; x3.textBaseline = 'alphabetic';
-  x3.font = `${0.2 * r / CAPR * 0.9}px Anton`;
+  x3.font = isC(TXT.since) ? `900 ${0.2 * r / CJKR * 0.9}px "Noto Sans SC"` : `${0.2 * r / CAPR * 0.9}px Anton`;
   if (x3.letterSpacing !== undefined) x3.letterSpacing = `${0.06 * r}px`;
-  x3.fillText('SINCE', cx, cy - 0.16 * r);
+  x3.fillText(TXT.since, cx, cy - 0.16 * r);
   if (x3.letterSpacing !== undefined) x3.letterSpacing = '0px';
   x3.font = `${0.52 * r}px Anton`;
   x3.fillText('2024', cx, cy + 0.36 * r);
@@ -413,6 +541,11 @@ function section1() {
     label(S1_VISION[0], X(k.vision.x), Y(k.vision.y), 13);
     ctx.font = jakarta(500, k.vision.size); ctx.fillStyle = COL.ink;
     wrapLines(ctx, S1_VISION[1], k.vision.wrap * S).forEach((l, i) => ctx.fillText(l, X(k.vision.x), Y(k.vision.base + i * k.vision.lead)));
+  }
+  if (k.office) {
+    const w = label(S1_OFFICE[0], X(k.office.x), Y(k.office.y), 13);
+    ctx.font = jakarta(600, k.office.size); ctx.fillStyle = COL.ink;
+    ctx.fillText(S1_OFFICE[1], X(k.office.x) + w + 16 * S, Y(k.office.y));
   }
   return tex(c);
 }
@@ -488,8 +621,8 @@ function chip(slug) {
   cover(x, PHOTOS[slug], 12, 12, W - 24, H - 24);
   const g = x.createLinearGradient(0, H * .5, 0, H); g.addColorStop(0, 'rgba(6,16,42,0)'); g.addColorStop(1, 'rgba(6,16,42,.8)');
   x.fillStyle = g; x.fillRect(0, 0, W, H);
-  x.fillStyle = '#fff'; x.font = '700 30px "Plus Jakarta Sans"'; x.textBaseline = 'alphabetic';
-  x.fillText(CATALOG.find(p => p[0] === slug)[1], 34, H - 36);
+  x.fillStyle = '#fff'; x.font = '700 30px "Plus Jakarta Sans", "Noto Sans SC"'; x.textBaseline = 'alphabetic';
+  x.fillText(TXT.chips[slug] || CATALOG.find(p => p[0] === slug)[1], 34, H - 36);
   x.restore();
   return (chipTex[slug] = tex(c));
 }
@@ -620,22 +753,24 @@ function applyGlass(f) {
   const G = FL[f].glass;
   glass.color.set(G.color); glass.attenuationColor.set(G.att); glass.emissive.set(G.em);
   glass.attenuationDistance = G.dist * sidePx;
-  wMat.color.set(FL[f].wC); wMat.emissive.set(FL[f].wC); wMat.emissiveIntensity = f === 0 ? 0.12 : 0;
+  wMat.color.set(FL[f].wC); wMat.emissive.set(FL[f].wC); wMat.emissiveIntensity = 0.12;
 }
 
 /* ------------------------------------------------------------------ DOM layout */
 const sections = [...document.querySelectorAll('.sec')];
 function placeAnton(el, cap, cy, { x, xr } = {}) {
-  const fs = cap / CAPR * S;
+  const c = el.classList.contains('cjk');
+  const fs = cap / (c ? CJKR : CAPR) * S;
   el.style.fontSize = fs + 'px';
-  el.style.top = (Y(cy) - CAPC * fs) + 'px';
+  el.style.top = (Y(cy) - (c ? CJKC : CAPC) * fs) + 'px';
   if (xr !== undefined) { el.style.left = X(xr) + 'px'; el.style.transform = 'translateX(-100%)'; }
   else { el.style.left = X(x) + 'px'; el.style.transform = ''; }
 }
 function placePill(el, p) {
-  const fs = p.cap / CAPR * S;
+  const c = el.firstElementChild.classList.contains('cjk');
+  const fs = p.cap / (c ? CJKR : CAPR) * S * (c ? 0.92 : 1);
   Object.assign(el.style, { left: X(p.x) + 'px', top: Y(p.cy - p.h / 2) + 'px', width: p.w * S + 'px', height: p.h * S + 'px', fontSize: fs + 'px' });
-  el.firstElementChild.style.transform = `translateY(${(0.5 - CAPC) * fs}px)`;
+  el.firstElementChild.style.transform = `translateY(${(0.5 - (c ? CJKC : CAPC)) * fs}px)`;
 }
 function layoutDOM() {
   document.documentElement.classList.toggle('is-mobile', mobile);
@@ -644,6 +779,7 @@ function layoutDOM() {
   placeAnton(logo, L.logo.cap, L.logo.cy, { x: L.logo.x });
   if (L.nav) document.querySelectorAll('.navlink').forEach((a, i) => placeAnton(a, L.nav.cap, L.nav.cy, { x: L.nav.xs[i] }));
   placePill($('#pill-wa'), L.wa); placePill($('#pill-cat'), L.cat);
+  placeAnton($('#langs'), L.langs.cap, L.langs.cy, { xr: L.langs.xr });
   const wb = $('#wordbtn'), ww = L.word.w * S;
   Object.assign(wb.style, { left: X(L.word.cx) - ww / 2 + 'px', top: Y(L.word.cy) - ww * 0.2 + 'px', width: ww + 'px', height: ww * 0.4 + 'px' });
   for (const k of ['s1', 's3']) for (const s of L[k].solid) placeAnton($('#' + s.id), s.cap, s.cy, s.xr !== undefined ? { xr: s.xr } : { x: s.xl });

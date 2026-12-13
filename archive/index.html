@@ -12,6 +12,7 @@
 <link rel="apple-touch-icon" href="../assets/img/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>if (/[?&]lang=zh\b/.test(location.search)) document.write('<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;900&display=block" rel="stylesheet">');</script>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -20,7 +21,7 @@
   --H: min(47vh, 33vw);
   --cy: 41%;
   --h: 400px; --ws: 68px; --d: 248px;
-  --sans: "Inter Tight", system-ui, sans-serif; --serif: "Newsreader", Georgia, serif; --anton: Anton, Impact, sans-serif;
+  --sans: "Inter Tight", "Noto Sans SC", system-ui, sans-serif; --serif: "Newsreader", "Noto Sans SC", Georgia, serif; --anton: Anton, "Noto Sans SC", Impact, sans-serif;
 }
 @media (max-width: 767px) { :root { --H: min(68vw, 40svh); --cy: 43%; } }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -53,6 +54,14 @@ button { font: inherit; color: inherit; background: none; border: 0; }
 .nav a { position: relative; }
 .nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .45s var(--ease); }
 .nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+.langs { display: flex; gap: 12px; padding-left: 4px; border-left: 1px solid currentColor; padding-left: 16px; }
+.langs a { opacity: .55; }
+.langs a[aria-current] { opacity: 1; }
+.langs a[aria-current]::after { transform: scaleX(1); }
+:lang(zh-Hans) .kanji { font-weight: 900; letter-spacing: .08em; }
+:lang(zh-Hans) .sp .st, :lang(zh-Hans) .cv .cn { font-weight: 900; letter-spacing: .04em; }
+:lang(zh-Hans) .d-title, :lang(zh-Hans) .c-title { letter-spacing: 0; }
+:lang(zh-Hans) .lbl, :lang(zh-Hans) .tl { letter-spacing: .06em; }
 
 /* halftone words */
 .kanji {
@@ -166,6 +175,7 @@ button { font: inherit; color: inherit; background: none; border: 0; }
 .dright { display: grid; place-items: center; min-height: 0; }
 .poster { height: min(100%, 78vh); width: auto; max-width: 100%; display: block; }
 
+@media (max-width: 520px) { .brand i, .brand .opt-b { display: none; } .langs { gap: 10px; padding-left: 12px; } }
 @media (max-width: 767px) {
   .top { height: 60px; padding: 0 16px; }
   .brand { gap: 10px; }
@@ -186,6 +196,8 @@ button { font: inherit; color: inherit; background: none; border: 0; }
   .detail.on { display: grid; }
   .dright { order: -1; }
   .poster { height: 46svh; }
+  .dright { min-height: 46svh; }
+  .dleft { align-self: start; }
   .d-title { font-size: 42px; }
   .close { left: 16px; top: 18px; }
   .dbrand { display: none; }
@@ -213,11 +225,12 @@ button { font: inherit; color: inherit; background: none; border: 0; }
 <div class="grain" aria-hidden="true"></div>
 
 <header class="top">
-  <a class="brand lbl" href="../" aria-label="PT. Wisa Multi Solusi, main website"><img src="../assets/img/brand/mark.svg" alt="">WISA<i></i><span class="opt-b">Catalogue &amp; Projects</span></a>
+  <a class="brand lbl" href="../" aria-label="PT. Wisa Multi Solusi, main website"><img src="../assets/img/brand/mark.svg" alt="">WISA<i></i><span class="opt-b" id="b-sub">Catalogue &amp; Projects</span></a>
   <nav class="nav lbl" aria-label="Main">
-    <a class="opt" href="../">Home</a>
-    <a class="opt" href="../showcase/">Showcase</a>
+    <a class="opt" id="n-home" href="../">Home</a>
+    <a class="opt" id="n-show" href="../showcase/">Showcase</a>
     <a id="wa-top" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    <span class="langs" id="langs" role="group" aria-label="Choose language"><a href="./" data-l="en" lang="en">EN</a><a href="?lang=id" data-l="id" lang="id">ID</a><a href="?lang=zh" data-l="zh" lang="zh-Hans">中文</a></span>
   </nav>
 </header>
 
@@ -225,8 +238,8 @@ button { font: inherit; color: inherit; background: none; border: 0; }
 <div class="kanji k2" aria-hidden="true">Proyek</div>
 
 <main>
-  <h1 class="sr">PT. Wisa Multi Solusi catalogue and project archive</h1>
-  <p class="sr">Use the left and right arrow keys to move along the shelf, Enter to open an item and Escape to close it.</p>
+  <h1 class="sr" id="h1">PT. Wisa Multi Solusi catalogue and project archive</h1>
+  <p class="sr" id="help">Use the left and right arrow keys to move along the shelf, Enter to open an item and Escape to close it.</p>
   <div class="floor" aria-hidden="true"></div>
   <section class="shelf" id="shelf" aria-label="Shelf of catalogue items and project photos">
     <div class="stage" id="stage"></div>
@@ -253,13 +266,13 @@ button { font: inherit; color: inherit; background: none; border: 0; }
 </main>
 
 <footer class="foot">
-  <span class="lbl">© PT. Wisa Multi Solusi<span class="long">. All rights reserved.</span></span>
-  <span class="lbl"><a id="wa-foot" href="#" target="_blank" rel="noopener">WA</a> / <a href="mailto:wisamultisolusi@gmail.com">Email</a></span>
+  <span class="lbl">© PT. Wisa Multi Solusi<span class="long" id="rights">. All rights reserved.</span></span>
+  <span class="lbl"><a id="wa-foot" href="#" target="_blank" rel="noopener">WA</a> / <a href="mailto:wisamultisolusi@gmail.com" id="mail">Email</a></span>
 </footer>
 
 <section class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="d-title" aria-hidden="true">
   <button class="close lbl box" id="close">Close / Tutup</button>
-  <div class="dbrand lbl" aria-hidden="true">WISA<i></i>Catalogue &amp; Projects</div>
+  <div class="dbrand lbl" aria-hidden="true">WISA<i></i><span id="d-bsub">Catalogue &amp; Projects</span></div>
   <div class="dleft">
     <div class="dl"><span class="lbl d-sub" id="d-sub"></span></div>
     <div class="dl"><h2 class="d-title" id="d-title"></h2></div>
@@ -285,106 +298,155 @@ button { font: inherit; color: inherit; background: none; border: 0; }
   </div>
 </section>
 
-<div class="cur" id="cur" aria-hidden="true"><div class="r"></div><div class="d"></div><div class="t"><span>OPEN</span><span>BUKA</span></div></div>
+<div class="cur" id="cur" aria-hidden="true"><div class="r"></div><div class="d"></div><div class="t"><span id="cur-t">Open</span></div></div>
 
 <script>
 (() => {
 /* ------------------------------------------------------------------ data */
 const WA_NUMBER = '6287886287572';
 const wa = text => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
-const WA_GENERAL = 'Hello PT. Wisa Multi Solusi, I would like to ask about your services.\n\nName:\nCompany:\nInquiry:';
+/* ------------------------------------------------------------------ language */
+const LANGS = { en: 'en', id: 'id', zh: 'zh-Hans' };
+const QS = new URLSearchParams(location.search);
+const LANG = LANGS[QS.get('lang')] ? QS.get('lang') : 'en';
+const LI = { en: 0, id: 1, zh: 2 }[LANG];
+const pick = a => Array.isArray(a) ? a[LI] : a;
+document.documentElement.lang = LANGS[LANG];
 
+const UI = {
+  en: { title: 'Catalogue & Projects Archive | PT. Wisa Multi Solusi', sub: 'Catalogue & Projects', home: 'Home', show: 'Showcase',
+        h1: 'PT. Wisa Multi Solusi catalogue and project archive',
+        help: 'Use the left and right arrow keys to move along the shelf, Enter to open an item and Escape to close it.',
+        shelf: 'Shelf of catalogue items and project photos', prev: 'Previous item', next: 'Next item', rights: '. All rights reserved.',
+        email: 'Email', close: 'Close', open: 'Open', product: 'Product', project: 'Project photo', askPrice: 'Ask for price', askWa: 'Ask on WhatsApp',
+        city: 'Jakarta', k1: 'Katalog', k2: 'Proyek', lang: 'Choose language',
+        waGeneral: 'Hello PT. Wisa Multi Solusi, I would like to ask about your services.\n\nName:\nCompany:\nInquiry:',
+        waProduct: t => `Hello PT. Wisa Multi Solusi, I would like to ask about ${t} from your seafood catalogue.\n\nQuantity:\nDelivery location:`,
+        waService: c => `Hello PT. Wisa Multi Solusi, I would like to ask about your ${c.toLowerCase()} services.\n\nName:\nCompany:\nInquiry:` },
+  id: { title: 'Arsip Katalog & Proyek | PT. Wisa Multi Solusi', sub: 'Katalog & Proyek', home: 'Beranda', show: 'Showcase',
+        h1: 'Arsip katalog dan proyek PT. Wisa Multi Solusi',
+        help: 'Gunakan tombol panah kiri dan kanan untuk menggeser rak, Enter untuk membuka item, dan Escape untuk menutupnya.',
+        shelf: 'Rak item katalog dan foto proyek', prev: 'Item sebelumnya', next: 'Item berikutnya', rights: '. Hak cipta dilindungi.',
+        email: 'Email', close: 'Tutup', open: 'Buka', product: 'Produk', project: 'Foto proyek', askPrice: 'Tanya harga', askWa: 'Tanya via WhatsApp',
+        city: 'Jakarta', k1: 'Katalog', k2: 'Proyek', lang: 'Pilih bahasa',
+        waGeneral: 'Halo PT. Wisa Multi Solusi, saya ingin bertanya mengenai layanan Anda.\n\nNama:\nPerusahaan:\nKebutuhan:',
+        waProduct: t => `Halo PT. Wisa Multi Solusi, saya ingin bertanya tentang ${t} dari katalog hasil laut Anda.\n\nJumlah:\nLokasi pengiriman:`,
+        waService: c => `Halo PT. Wisa Multi Solusi, saya ingin bertanya tentang layanan ${c.toLowerCase()} Anda.\n\nNama:\nPerusahaan:\nKebutuhan:` },
+  zh: { title: '产品与项目档案 | PT. Wisa Multi Solusi', sub: '产品与项目', home: '首页', show: '展示页',
+        h1: 'PT. Wisa Multi Solusi 产品与项目档案',
+        help: '使用左右方向键移动货架，按 Enter 打开项目，按 Escape 关闭。',
+        shelf: '产品与项目照片货架', prev: '上一项', next: '下一项', rights: '。版权所有。',
+        email: '邮箱', close: '关闭', open: '打开', product: '产品', project: '项目照片', askPrice: '咨询价格', askWa: 'WhatsApp 咨询',
+        city: '雅加达', k1: '目录', k2: '项目', lang: '选择语言',
+        waGeneral: '您好 PT. Wisa Multi Solusi，我想咨询贵公司的服务。\n\n姓名：\n公司：\n咨询内容：',
+        waProduct: t => `您好 PT. Wisa Multi Solusi，我想咨询海产品目录中的 ${t}。\n\n数量：\n交货地点：`,
+        waService: c => `您好 PT. Wisa Multi Solusi，我想咨询贵公司的${c}服务。\n\n姓名：\n公司：\n咨询内容：` },
+}[LANG];
+
+const PROJECT_CREDIT = ['Project work by PT. Wisa Multi Solusi and partners.', 'Pekerjaan proyek oleh PT. Wisa Multi Solusi dan mitra.', 'PT. Wisa Multi Solusi 与合作伙伴完成的项目。'];
+// name, short (narrow screens), tl (phones), lab (wide timeline label), intro, credit — each [en, id, zh]
 const CATS = {
-  catalogue: { en: 'Seafood catalogue', id: 'Katalog hasil laut', code: 'SEA', band: '#1550C4', short: 'Catalogue', tl: 'Catalog',
-    intro: 'Our current seafood range. Stock, sizes and packing vary by season. Message us for availability and prices.',
-    credit: 'Supplied by PT. Wisa Multi Solusi, Jakarta.' },
-  seafood: { en: 'Seafood production', id: 'Produksi hasil laut', code: 'PRO', band: '#0E7C9B', short: 'Production', tl: 'Prod', lab: 'Production',
-    intro: 'Seafood handling and processing: cutting, trimming, sorting and packing.',
-    credit: 'Project work by PT. Wisa Multi Solusi and partners.' },
-  shipping: { en: 'Seafood shipping', id: 'Pengiriman hasil laut', code: 'SHP', band: '#2E5F8A', short: 'Shipping', tl: 'Ship', lab: 'Shipping',
-    intro: 'Packed seafood sealed into reefer containers and trucks for delivery.',
-    credit: 'Project work by PT. Wisa Multi Solusi and partners.' },
-  cold: { en: 'Cold storage', id: 'Gudang beku', code: 'COLD', band: '#5BA8C9', short: 'Cold',
-    intro: 'Portable cold storage units and frozen storage facilities for seafood.',
-    credit: 'Project work by PT. Wisa Multi Solusi and partners.' },
-  textile: { en: 'Textile', id: 'Tekstil', code: 'TEX', band: '#D9472B', short: 'Textile',
-    intro: 'Garment production and finishing work with our textile partners.',
-    credit: 'Project work by PT. Wisa Multi Solusi and partners.' },
-  vci: { en: 'VCI wrap', id: 'Bungkus VCI', code: 'VCI', band: '#C9962B', short: 'VCI wrap', tl: 'VCI',
-    intro: 'VCI (anti-corrosion) wrapping to protect machinery and industrial equipment in transit.',
-    credit: 'Project work by PT. Wisa Multi Solusi and partners.' },
-  vcl: { en: 'VCL wrap', id: 'Bungkus VCL', code: 'VCL', band: '#7A5CB8', short: 'VCL wrap', tl: 'VCL',
-    intro: 'Protective wrapping for aircraft, helicopters and heavy equipment, sealed for storage and shipment.',
-    credit: 'Project work by PT. Wisa Multi Solusi and partners.' },
+  catalogue: { code: 'SEA', band: '#1550C4', name: ['Seafood catalogue', 'Katalog hasil laut', '海产品目录'], short: ['Catalogue', 'Katalog', '目录'], tl: ['Catalog', 'Katalog', '目录'],
+    intro: ['Our current seafood range. Stock, sizes and packing vary by season. Message us for availability and prices.',
+            'Pilihan hasil laut kami saat ini. Stok, ukuran, dan kemasan menyesuaikan musim. Hubungi kami untuk ketersediaan dan harga.',
+            '我们目前供应的海产品。库存、规格和包装随季节变化，欢迎咨询货源与价格。'],
+    credit: ['Supplied by PT. Wisa Multi Solusi, Jakarta.', 'Dipasok oleh PT. Wisa Multi Solusi, Jakarta.', '由 PT. Wisa Multi Solusi（雅加达）供应。'] },
+  seafood: { code: 'PRO', band: '#0E7C9B', name: ['Seafood production', 'Produksi hasil laut', '海产品生产'], short: ['Production', 'Produksi', '生产'], tl: ['Prod', 'Prod', '生产'], lab: ['Production', 'Produksi', '生产'],
+    intro: ['Seafood handling and processing: cutting, trimming, sorting and packing.', 'Penanganan dan pengolahan hasil laut: pemotongan, perapian, sortir, dan pengemasan.', '海产品处理与加工：切割、修整、分拣和包装。'],
+    credit: PROJECT_CREDIT },
+  shipping: { code: 'SHP', band: '#2E5F8A', name: ['Seafood shipping', 'Pengiriman hasil laut', '海产品运输'], short: ['Shipping', 'Pengiriman', '运输'], tl: ['Ship', 'Kirim', '运输'], lab: ['Shipping', 'Pengiriman', '运输'],
+    intro: ['Packed seafood sealed into reefer containers and trucks for delivery.', 'Hasil laut yang sudah dikemas disegel ke kontainer dan truk berpendingin untuk dikirim.', '包装好的海产品装入冷藏集装箱和冷藏车发运。'],
+    credit: PROJECT_CREDIT },
+  cold: { code: 'COLD', band: '#5BA8C9', name: ['Cold storage', 'Gudang beku', '冷库'], short: ['Cold', 'Gudang beku', '冷库'],
+    intro: ['Portable cold storage units and frozen storage facilities for seafood.', 'Gudang beku portabel dan fasilitas penyimpanan beku untuk hasil laut.', '用于海产品的移动式冷库和冷冻仓储设施。'],
+    credit: PROJECT_CREDIT },
+  textile: { code: 'TEX', band: '#D9472B', name: ['Textile', 'Tekstil', '纺织'], short: ['Textile', 'Tekstil', '纺织'],
+    intro: ['Garment production and finishing work with our textile partners.', 'Produksi dan penyelesaian garmen bersama mitra tekstil kami.', '与纺织合作伙伴共同完成服装生产与后整理。'],
+    credit: PROJECT_CREDIT },
+  vci: { code: 'VCI', band: '#C9962B', name: ['VCI wrap', 'Bungkus VCI', 'VCI 包装'], short: ['VCI wrap', 'Bungkus VCI', 'VCI 包装'], tl: ['VCI', 'VCI', 'VCI'],
+    intro: ['VCI (anti-corrosion) wrapping to protect machinery and industrial equipment in transit.', 'Pembungkusan VCI (anti-korosi) untuk melindungi mesin dan peralatan industri selama pengiriman.', 'VCI（防锈）包装，在运输过程中保护机械和工业设备。'],
+    credit: PROJECT_CREDIT },
+  vcl: { code: 'VCL', band: '#7A5CB8', name: ['VCL wrap', 'Bungkus VCL', 'VCL 包装'], short: ['VCL wrap', 'Bungkus VCL', 'VCL 包装'], tl: ['VCL', 'VCL', 'VCL'],
+    intro: ['Protective wrapping for aircraft, helicopters and heavy equipment, sealed for storage and shipment.', 'Pembungkusan pelindung untuk pesawat, helikopter, dan peralatan berat, tersegel untuk penyimpanan dan pengiriman.', '为飞机、直升机及重型设备提供防护包装，密封后便于存储和运输。'],
+    credit: PROJECT_CREDIT },
 };
-// [image id, category, title, Indonesian line, English tag, sentence]
+for (const k in CATS) { const c = CATS[k]; c.en = c.name[0]; c.label = pick(c.name); c.sh = pick(c.short); c.tlL = pick(c.tl || c.short); c.labL = pick(c.lab || c.name); c.introL = pick(c.intro); c.creditL = pick(c.credit); }
+
+// [image id, category, title [en,id,zh], tag [en,id,zh], sentence [en,id,zh]]
 const RAW = [
-  ['cucut-air', 'catalogue', 'Cucut Air', 'Ikan cucut · beku utuh & loin', 'Frozen whole & loins', 'Shark, supplied frozen whole or as loins.'],
-  ['baby-tuna', 'catalogue', 'Baby Tuna', 'Tuna kecil · beku utuh', 'Frozen whole', 'Small tuna, supplied frozen whole.'],
-  ['tuna-steak', 'catalogue', 'Tuna Steak', 'Tuna · steak kemasan vakum', 'Vacuum-packed steaks', 'Tuna steaks, vacuum-packed and frozen.'],
-  ['tongkol-batik', 'catalogue', 'Tongkol Batik', 'Tongkol · beku utuh', 'Kawakawa · frozen whole', 'Kawakawa (tongkol batik), supplied frozen whole.'],
-  ['tongkol-lisong', 'catalogue', 'Tongkol Lisong', 'Tongkol · beku utuh', 'Bullet tuna · frozen whole', 'Bullet tuna (tongkol lisong), supplied frozen whole.'],
-  ['kue', 'catalogue', 'Kue', 'Ikan kuwe · beku utuh', 'Trevally · frozen whole', 'Trevally (ikan kuwe), supplied frozen whole.'],
-  ['cumi-ring', 'catalogue', 'Cumi Ring', 'Cumi · potongan cincin', 'Squid · cleaned rings', 'Squid, cleaned and cut into rings.'],
-  ['cumi-tube', 'catalogue', 'Cumi Tube', 'Cumi · tube bersih', 'Squid · cleaned tubes', 'Squid, supplied as cleaned whole tubes.'],
-  ['ikan-ayam-ayam', 'catalogue', 'Ikan Ayam Ayam', 'Fillet ikan · beku', 'Triggerfish · frozen fillets', 'Triggerfish fillets, frozen.'],
-  ['seafood-1', 'seafood', 'Cutting Floor', 'Lantai potong', 'Processing floor', 'Fish laid out on the processing floor for cutting and sorting.'],
-  ['seafood-2', 'seafood', 'Loin Trimming', 'Merapikan loin', 'Trimming table', 'Loins trimmed and cleaned on the processing table.'],
-  ['seafood-3', 'seafood', 'Open-Air Sorting', 'Sortir terbuka', 'Sorting', 'Fish sorted and cut under an open shelter.'],
-  ['seafood-4', 'seafood', 'Loin Prep', 'Persiapan loin', 'Preparation', 'Loins prepared on a stainless table before packing.'],
-  ['seafood-5', 'seafood', 'Crate Packing', 'Pengemasan keranjang', 'Packing', 'Cut loins packed into crates for chilling.'],
-  ['seafood-6', 'seafood', 'Washing Station', 'Pencucian', 'Hygiene', 'Crates handled and washed at the washing station.'],
-  ['seafood-7', 'seafood', 'Sorting Line', 'Jalur sortir', 'Sorting', 'The team sorting loins by size on the processing floor.'],
-  ['seafood-8', 'seafood', 'Fresh Loins', 'Loin segar', 'Raw material', 'Fresh loins in a crate, ready for freezing.'],
-  ['shipping-1', 'shipping', 'Reefer Sealing', 'Segel kontainer', 'Container seal', 'A refrigerated container sealed for shipment.'],
-  ['shipping-2', 'shipping', 'Reefer Pickup', 'Penjemputan kontainer', 'Pickup', 'A reefer truck in the yard, ready to collect.'],
-  ['shipping-3', 'shipping', 'Container Loading', 'Muat kontainer', 'Loading', 'Packed product loaded into a reefer container.'],
-  ['cold-1', 'cold', 'Portable Freezer', 'Gudang beku portabel', 'Portable unit', 'A portable cold storage unit (gudang beku portabel).'],
-  ['cold-2', 'cold', 'Freezer Unit', 'Unit pembeku', 'Portable unit', 'Side view of the portable cold storage unit.'],
-  ['cold-3', 'cold', 'Frozen Storage', 'Fasilitas penyimpanan beku', 'Storage facility', 'A frozen storage facility used for seafood stock.'],
-  ['textile-1', 'textile', 'Safety Uniforms', 'Seragam keselamatan', 'Finishing', 'Reflective safety uniforms being finished by the team.'],
-  ['textile-2', 'textile', 'Folding & Bagging', 'Lipat & kemas', 'Packing', 'Garments folded and bagged for delivery.'],
-  ['textile-3', 'textile', 'Packed Garments', 'Garmen siap kirim', 'Ready to ship', 'Finished garments packed and stacked for shipment.'],
-  ['textile-4', 'textile', 'Sewing Floor', 'Ruang jahit', 'Production', 'The sewing floor of a partner workshop.'],
-  ['textile-5', 'textile', 'Cutting Table', 'Meja potong', 'Production', 'Fabric laid out and cut at the cutting table.'],
-  ['textile-6', 'textile', 'Workshop', 'Bengkel garmen', 'Production', 'A partner garment workshop with its sewing stations.'],
-  ['vci-1', 'vci', 'Pallet Wrapping', 'Bungkus palet', 'Wrapping', 'Equipment wrapped in VCI film on a pallet.'],
-  ['vci-2', 'vci', 'Ready to Ship', 'Siap kirim', 'Shipping', 'Wrapped machinery loaded on a trailer for shipment.'],
-  ['vci-3', 'vci', 'Machine Wrap', 'Bungkus mesin', 'Wrapping', 'A long machine section wrapped against corrosion.'],
-  ['vci-4', 'vci', 'Large Parts', 'Komponen besar', 'Wrapping', 'Large components wrapped and strapped on transport frames.'],
-  ['vci-5', 'vci', 'Frame Loading', 'Muat rangka', 'Loading', 'A wrapped unit secured on its frame before loading.'],
-  ['vci-6', 'vci', 'Truck Loading', 'Muat truk', 'Loading', 'Wrapped equipment lifted onto a truck.'],
-  ['vci-7', 'vci', 'Final Seal', 'Segel akhir', 'Wrapping', 'Sealing the VCI wrap around a machine before transit.'],
-  ['vcl-1', 'vcl', 'Helicopter Wrap', 'Bungkus helikopter', 'Aircraft', 'A helicopter fully shrink-wrapped and strapped in the hangar.'],
-  ['vcl-2', 'vcl', 'Wrap Team', 'Tim pembungkus', 'Team', 'The wrapping crew with two finished helicopters.'],
-  ['vcl-3', 'vcl', 'Night Shift', 'Shift malam', 'Aircraft', 'A helicopter sealed in white wrap during a night shift.'],
-  ['vcl-4', 'vcl', 'Sealed Airframe', 'Badan pesawat tersegel', 'Aircraft', 'A wrapped helicopter airframe waiting in the hangar.'],
-  ['vcl-5', 'vcl', 'Top Seal', 'Segel atas', 'Wrapping', 'The crew sealing the top of a helicopter wrap from a work platform.'],
-  ['vcl-6', 'vcl', 'Rotor Mast Wrap', 'Bungkus tiang rotor', 'Wrapping', 'Wrapping around the rotor mast from a mobile staircase.'],
-  ['vcl-7', 'vcl', 'Full Cover', 'Tutup penuh', 'Aircraft', 'A helicopter covered end to end before transport.'],
-  ['vcl-8', 'vcl', 'Flat-Rack Load', 'Muat flat rack', 'Shipping', 'Two wrapped helicopters strapped onto flat-rack containers.'],
-  ['vcl-9', 'vcl', 'Panel Protection', 'Pelindung panel', 'Preparation', 'Cardboard panels taped over the fuselage before wrapping.'],
-  ['vcl-10', 'vcl', 'Window Guard', 'Pelindung jendela', 'Preparation', 'Windows and doors covered with cardboard to protect them under the wrap.'],
-  ['vcl-11', 'vcl', 'Cockpit Cover', 'Tutup kokpit', 'Preparation', 'The cockpit and cabin padded with cardboard before sealing.'],
-  ['vcl-12', 'vcl', 'Side Padding', 'Bantalan samping', 'Preparation', 'Side panels padded and taped on a helicopter fuselage.'],
-  ['vcl-13', 'vcl', 'Pre-Wrap Check', 'Pemeriksaan awal', 'Inspection', 'The team inspecting a helicopter before protection work begins.'],
-  ['vcl-14', 'vcl', 'Engine Wrap', 'Bungkus mesin', 'Engine', 'An aircraft engine wrapped on its transport stand.'],
-  ['vcl-15', 'vcl', 'Engine Transport', 'Angkut mesin', 'Shipping', 'A wrapped engine secured on a trailer for transport.'],
-  ['vcl-16', 'vcl', 'Pallet Strapping', 'Ikat palet', 'Equipment', 'Equipment wrapped in barrier foil and strapped to a pallet.'],
-  ['vcl-17', 'vcl', 'Foil Enclosure', 'Selubung foil', 'Equipment', 'A large unit enclosed in barrier foil on its skid.'],
-  ['vcl-18', 'vcl', 'Barrier Bag', 'Kantong pelindung', 'Crating', 'A component sealed in a foil barrier bag inside its crate.'],
-  ['vcl-19', 'vcl', 'Crate Fit', 'Penempatan peti', 'Crating', 'A component wrapped in protective film and fitted into a wooden crate.'],
-  ['vcl-20', 'vcl', 'Trailer Cover', 'Tutup trailer', 'Shipping', 'A long machine covered in foil on a flatbed trailer.'],
-  ['vcl-21', 'vcl', 'Rolls in Crates', 'Gulungan dalam peti', 'Crating', 'Wrapped rolls braced inside long wooden crates.'],
+  ['cucut-air', 'catalogue', ['Cucut Air'], ['Shark · frozen whole & loins', 'Ikan cucut · beku utuh & loin', '鲨鱼 · 整条冷冻及鱼柳'], ['Shark, supplied frozen whole or as loins.', 'Ikan cucut, tersedia beku utuh atau dalam bentuk loin.', '鲨鱼，可供整条冷冻或鱼柳。']],
+  ['baby-tuna', 'catalogue', ['Baby Tuna'], ['Small tuna · frozen whole', 'Tuna kecil · beku utuh', '小金枪鱼 · 整条冷冻'], ['Small tuna, supplied frozen whole.', 'Tuna kecil, tersedia beku utuh.', '小金枪鱼，整条冷冻供应。']],
+  ['tuna-steak', 'catalogue', ['Tuna Steak'], ['Tuna · vacuum-packed steaks', 'Tuna · steak kemasan vakum', '金枪鱼 · 真空包装鱼排'], ['Tuna steaks, vacuum-packed and frozen.', 'Steak tuna, dikemas vakum dan dibekukan.', '金枪鱼排，真空包装并冷冻。']],
+  ['tongkol-batik', 'catalogue', ['Tongkol Batik'], ['Kawakawa · frozen whole', 'Tongkol · beku utuh', '巴鲣 · 整条冷冻'], ['Kawakawa (tongkol batik), supplied frozen whole.', 'Tongkol batik, tersedia beku utuh.', '巴鲣（tongkol batik），整条冷冻供应。']],
+  ['tongkol-lisong', 'catalogue', ['Tongkol Lisong'], ['Bullet tuna · frozen whole', 'Tongkol · beku utuh', '圆舵鲣 · 整条冷冻'], ['Bullet tuna (tongkol lisong), supplied frozen whole.', 'Tongkol lisong, tersedia beku utuh.', '圆舵鲣（tongkol lisong），整条冷冻供应。']],
+  ['kue', 'catalogue', ['Kue'], ['Trevally · frozen whole', 'Ikan kuwe · beku utuh', '鲹鱼 · 整条冷冻'], ['Trevally (ikan kuwe), supplied frozen whole.', 'Ikan kuwe, tersedia beku utuh.', '鲹鱼（ikan kuwe），整条冷冻供应。']],
+  ['cumi-ring', 'catalogue', ['Cumi Ring'], ['Squid · cleaned rings', 'Cumi · potongan cincin', '鱿鱼 · 清洗切圈'], ['Squid, cleaned and cut into rings.', 'Cumi yang sudah dibersihkan dan dipotong cincin.', '鱿鱼，清洗后切成圈。']],
+  ['cumi-tube', 'catalogue', ['Cumi Tube'], ['Squid · cleaned tubes', 'Cumi · tube bersih', '鱿鱼 · 清洗鱿鱼筒'], ['Squid, supplied as cleaned whole tubes.', 'Cumi utuh berbentuk tube yang sudah dibersihkan.', '鱿鱼，清洗后以整只鱿鱼筒供应。']],
+  ['ikan-ayam-ayam', 'catalogue', ['Ikan Ayam Ayam'], ['Triggerfish · frozen fillets', 'Fillet ikan · beku', '炮弹鱼 · 冷冻鱼片'], ['Triggerfish fillets, frozen.', 'Fillet ikan ayam-ayam beku.', '炮弹鱼鱼片，冷冻供应。']],
+  ['seafood-1', 'seafood', ['Cutting Floor', 'Lantai Potong', '切割车间'], ['Processing floor', 'Area proses', '加工区'], ['Fish laid out on the processing floor for cutting and sorting.', 'Ikan ditata di area proses untuk dipotong dan disortir.', '鱼被摆放在加工区，等待切割和分拣。']],
+  ['seafood-2', 'seafood', ['Loin Trimming', 'Merapikan Loin', '鱼柳修整'], ['Trimming table', 'Meja perapian', '修整台'], ['Loins trimmed and cleaned on the processing table.', 'Loin dirapikan dan dibersihkan di meja proses.', '在加工台上修整和清洗鱼柳。']],
+  ['seafood-3', 'seafood', ['Open-Air Sorting', 'Sortir Terbuka', '露天分拣'], ['Sorting', 'Sortir', '分拣'], ['Fish sorted and cut under an open shelter.', 'Ikan disortir dan dipotong di bawah naungan terbuka.', '在开放式棚下分拣和切割鱼。']],
+  ['seafood-4', 'seafood', ['Loin Prep', 'Persiapan Loin', '鱼柳准备'], ['Preparation', 'Persiapan', '准备'], ['Loins prepared on a stainless table before packing.', 'Loin disiapkan di meja stainless sebelum dikemas.', '包装前在不锈钢台上准备鱼柳。']],
+  ['seafood-5', 'seafood', ['Crate Packing', 'Pengemasan Keranjang', '装筐'], ['Packing', 'Pengemasan', '包装'], ['Cut loins packed into crates for chilling.', 'Potongan loin dikemas ke dalam keranjang untuk didinginkan.', '切好的鱼柳装入周转筐中冷藏。']],
+  ['seafood-6', 'seafood', ['Washing Station', 'Pencucian', '清洗区'], ['Hygiene', 'Kebersihan', '卫生'], ['Crates handled and washed at the washing station.', 'Keranjang ditangani dan dicuci di area pencucian.', '在清洗区处理和清洗周转筐。']],
+  ['seafood-7', 'seafood', ['Sorting Line', 'Jalur Sortir', '分拣线'], ['Sorting', 'Sortir', '分拣'], ['The team sorting loins by size on the processing floor.', 'Tim menyortir loin berdasarkan ukuran di area proses.', '团队在加工区按规格分拣鱼柳。']],
+  ['seafood-8', 'seafood', ['Fresh Loins', 'Loin Segar', '新鲜鱼柳'], ['Raw material', 'Bahan baku', '原料'], ['Fresh loins in a crate, ready for freezing.', 'Loin segar dalam keranjang, siap dibekukan.', '筐中的新鲜鱼柳，准备冷冻。']],
+  ['shipping-1', 'shipping', ['Reefer Sealing', 'Segel Kontainer', '冷藏柜封箱'], ['Container seal', 'Segel kontainer', '集装箱封条'], ['A refrigerated container sealed for shipment.', 'Kontainer berpendingin disegel untuk pengiriman.', '冷藏集装箱封箱发运。']],
+  ['shipping-2', 'shipping', ['Reefer Pickup', 'Penjemputan Kontainer', '冷藏车提货'], ['Pickup', 'Penjemputan', '提货'], ['A reefer truck in the yard, ready to collect.', 'Truk berpendingin di halaman, siap mengangkut.', '冷藏车在场地内待命提货。']],
+  ['shipping-3', 'shipping', ['Container Loading', 'Muat Kontainer', '集装箱装货'], ['Loading', 'Pemuatan', '装货'], ['Packed product loaded into a reefer container.', 'Produk yang sudah dikemas dimuat ke kontainer berpendingin.', '包装好的产品装入冷藏集装箱。']],
+  ['cold-1', 'cold', ['Portable Freezer', 'Gudang Beku Portabel', '移动式冷库'], ['Portable unit', 'Unit portabel', '移动单元'], ['A portable cold storage unit (gudang beku portabel).', 'Unit gudang beku portabel.', '一座移动式冷库单元。']],
+  ['cold-2', 'cold', ['Freezer Unit', 'Unit Pembeku', '冷冻单元'], ['Portable unit', 'Unit portabel', '移动单元'], ['Side view of the portable cold storage unit.', 'Tampak samping unit gudang beku portabel.', '移动式冷库单元的侧面。']],
+  ['cold-3', 'cold', ['Frozen Storage', 'Penyimpanan Beku', '冷冻仓库'], ['Storage facility', 'Fasilitas penyimpanan', '仓储设施'], ['A frozen storage facility used for seafood stock.', 'Fasilitas penyimpanan beku untuk stok hasil laut.', '用于存放海产品库存的冷冻仓储设施。']],
+  ['textile-1', 'textile', ['Safety Uniforms', 'Seragam Keselamatan', '安全制服'], ['Finishing', 'Penyelesaian', '后整理'], ['Reflective safety uniforms being finished by the team.', 'Seragam keselamatan reflektif dalam tahap penyelesaian oleh tim.', '团队正在对反光安全制服进行后整理。']],
+  ['textile-2', 'textile', ['Folding & Bagging', 'Lipat & Kemas', '折叠装袋'], ['Packing', 'Pengemasan', '包装'], ['Garments folded and bagged for delivery.', 'Garmen dilipat dan dikemas dalam kantong untuk dikirim.', '服装折叠装袋，准备交付。']],
+  ['textile-3', 'textile', ['Packed Garments', 'Garmen Siap Kirim', '成衣打包'], ['Ready to ship', 'Siap kirim', '待发货'], ['Finished garments packed and stacked for shipment.', 'Garmen jadi dikemas dan ditumpuk untuk pengiriman.', '成衣打包堆放，准备发运。']],
+  ['textile-4', 'textile', ['Sewing Floor', 'Ruang Jahit', '缝纫车间'], ['Production', 'Produksi', '生产'], ['The sewing floor of a partner workshop.', 'Ruang jahit di bengkel mitra.', '合作工厂的缝纫车间。']],
+  ['textile-5', 'textile', ['Cutting Table', 'Meja Potong', '裁剪台'], ['Production', 'Produksi', '生产'], ['Fabric laid out and cut at the cutting table.', 'Kain digelar dan dipotong di meja potong.', '在裁剪台上铺布和裁剪。']],
+  ['textile-6', 'textile', ['Workshop', 'Bengkel Garmen', '服装工坊'], ['Production', 'Produksi', '生产'], ['A partner garment workshop with its sewing stations.', 'Bengkel garmen mitra dengan stasiun jahitnya.', '设有缝纫工位的合作服装工坊。']],
+  ['vci-1', 'vci', ['Pallet Wrapping', 'Bungkus Palet', '托盘包装'], ['Wrapping', 'Pembungkusan', '包装'], ['Equipment wrapped in VCI film on a pallet.', 'Peralatan dibungkus film VCI di atas palet.', '托盘上的设备用 VCI 薄膜包裹。']],
+  ['vci-2', 'vci', ['Ready to Ship', 'Siap Kirim', '待发运'], ['Shipping', 'Pengiriman', '运输'], ['Wrapped machinery loaded on a trailer for shipment.', 'Mesin yang sudah dibungkus dimuat ke trailer untuk dikirim.', '包装好的机械装上拖车准备发运。']],
+  ['vci-3', 'vci', ['Machine Wrap', 'Bungkus Mesin', '机械包装'], ['Wrapping', 'Pembungkusan', '包装'], ['A long machine section wrapped against corrosion.', 'Bagian mesin panjang dibungkus untuk mencegah korosi.', '长型机械部件包裹防锈。']],
+  ['vci-4', 'vci', ['Large Parts', 'Komponen Besar', '大型部件'], ['Wrapping', 'Pembungkusan', '包装'], ['Large components wrapped and strapped on transport frames.', 'Komponen besar dibungkus dan diikat pada rangka angkut.', '大型部件包裹后固定在运输架上。']],
+  ['vci-5', 'vci', ['Frame Loading', 'Muat Rangka', '框架装载'], ['Loading', 'Pemuatan', '装货'], ['A wrapped unit secured on its frame before loading.', 'Unit yang sudah dibungkus diamankan pada rangkanya sebelum dimuat.', '包装好的设备在装货前固定在框架上。']],
+  ['vci-6', 'vci', ['Truck Loading', 'Muat Truk', '卡车装货'], ['Loading', 'Pemuatan', '装货'], ['Wrapped equipment lifted onto a truck.', 'Peralatan yang sudah dibungkus diangkat ke atas truk.', '包装好的设备吊装上卡车。']],
+  ['vci-7', 'vci', ['Final Seal', 'Segel Akhir', '最终密封'], ['Wrapping', 'Pembungkusan', '包装'], ['Sealing the VCI wrap around a machine before transit.', 'Menyegel bungkus VCI di sekeliling mesin sebelum dikirim.', '运输前在机器周围封好 VCI 包装。']],
+  ['vcl-1', 'vcl', ['Helicopter Wrap', 'Bungkus Helikopter', '直升机包装'], ['Aircraft', 'Pesawat', '航空器'], ['A helicopter fully shrink-wrapped and strapped in the hangar.', 'Helikopter dibungkus shrink wrap penuh dan diikat di hanggar.', '直升机在机库内完成整体热缩包装并加固。']],
+  ['vcl-2', 'vcl', ['Wrap Team', 'Tim Pembungkus', '包装团队'], ['Team', 'Tim', '团队'], ['The wrapping crew with two finished helicopters.', 'Kru pembungkus bersama dua helikopter yang telah selesai.', '包装团队与两架完成包装的直升机。']],
+  ['vcl-3', 'vcl', ['Night Shift', 'Shift Malam', '夜班作业'], ['Aircraft', 'Pesawat', '航空器'], ['A helicopter sealed in white wrap during a night shift.', 'Helikopter disegel dengan bungkus putih saat shift malam.', '夜班期间用白色包装密封直升机。']],
+  ['vcl-4', 'vcl', ['Sealed Airframe', 'Badan Pesawat Tersegel', '密封机身'], ['Aircraft', 'Pesawat', '航空器'], ['A wrapped helicopter airframe waiting in the hangar.', 'Badan helikopter yang sudah dibungkus menunggu di hanggar.', '包装好的直升机机身在机库内待运。']],
+  ['vcl-5', 'vcl', ['Top Seal', 'Segel Atas', '顶部密封'], ['Wrapping', 'Pembungkusan', '包装'], ['The crew sealing the top of a helicopter wrap from a work platform.', 'Kru menyegel bagian atas bungkus helikopter dari platform kerja.', '团队在工作平台上密封直升机顶部包装。']],
+  ['vcl-6', 'vcl', ['Rotor Mast Wrap', 'Bungkus Tiang Rotor', '旋翼轴包装'], ['Wrapping', 'Pembungkusan', '包装'], ['Wrapping around the rotor mast from a mobile staircase.', 'Membungkus sekitar tiang rotor dari tangga bergerak.', '在移动楼梯上包裹旋翼轴周围。']],
+  ['vcl-7', 'vcl', ['Full Cover', 'Tutup Penuh', '全面覆盖'], ['Aircraft', 'Pesawat', '航空器'], ['A helicopter covered end to end before transport.', 'Helikopter ditutup dari ujung ke ujung sebelum diangkut.', '运输前直升机从头到尾完全覆盖。']],
+  ['vcl-8', 'vcl', ['Flat-Rack Load', 'Muat Flat Rack', '框架箱装载'], ['Shipping', 'Pengiriman', '运输'], ['Two wrapped helicopters strapped onto flat-rack containers.', 'Dua helikopter yang sudah dibungkus diikat di kontainer flat rack.', '两架包装好的直升机固定在框架集装箱上。']],
+  ['vcl-9', 'vcl', ['Panel Protection', 'Pelindung Panel', '面板保护'], ['Preparation', 'Persiapan', '准备'], ['Cardboard panels taped over the fuselage before wrapping.', 'Panel karton ditempel di badan pesawat sebelum dibungkus.', '包装前在机身上贴上纸板保护。']],
+  ['vcl-10', 'vcl', ['Window Guard', 'Pelindung Jendela', '窗户保护'], ['Preparation', 'Persiapan', '准备'], ['Windows and doors covered with cardboard to protect them under the wrap.', 'Jendela dan pintu ditutup karton agar terlindungi di bawah bungkus.', '用纸板覆盖门窗，在包装下加以保护。']],
+  ['vcl-11', 'vcl', ['Cockpit Cover', 'Tutup Kokpit', '驾驶舱保护'], ['Preparation', 'Persiapan', '准备'], ['The cockpit and cabin padded with cardboard before sealing.', 'Kokpit dan kabin dilapisi karton sebelum disegel.', '密封前用纸板衬垫驾驶舱和机舱。']],
+  ['vcl-12', 'vcl', ['Side Padding', 'Bantalan Samping', '侧面衬垫'], ['Preparation', 'Persiapan', '准备'], ['Side panels padded and taped on a helicopter fuselage.', 'Panel samping badan helikopter diberi bantalan dan ditempel.', '直升机机身侧板加垫并贴牢。']],
+  ['vcl-13', 'vcl', ['Pre-Wrap Check', 'Pemeriksaan Awal', '包装前检查'], ['Inspection', 'Inspeksi', '检查'], ['The team inspecting a helicopter before protection work begins.', 'Tim memeriksa helikopter sebelum pekerjaan perlindungan dimulai.', '团队在防护作业开始前检查直升机。']],
+  ['vcl-14', 'vcl', ['Engine Wrap', 'Bungkus Mesin Pesawat', '发动机包装'], ['Engine', 'Mesin', '发动机'], ['An aircraft engine wrapped on its transport stand.', 'Mesin pesawat dibungkus di atas dudukan angkutnya.', '航空发动机在运输支架上包装完毕。']],
+  ['vcl-15', 'vcl', ['Engine Transport', 'Angkut Mesin', '发动机运输'], ['Shipping', 'Pengiriman', '运输'], ['A wrapped engine secured on a trailer for transport.', 'Mesin yang sudah dibungkus diamankan di trailer untuk diangkut.', '包装好的发动机固定在拖车上运输。']],
+  ['vcl-16', 'vcl', ['Pallet Strapping', 'Ikat Palet', '托盘捆扎'], ['Equipment', 'Peralatan', '设备'], ['Equipment wrapped in barrier foil and strapped to a pallet.', 'Peralatan dibungkus foil pelindung dan diikat ke palet.', '设备用阻隔铝箔包裹并捆扎在托盘上。']],
+  ['vcl-17', 'vcl', ['Foil Enclosure', 'Selubung Foil', '铝箔封装'], ['Equipment', 'Peralatan', '设备'], ['A large unit enclosed in barrier foil on its skid.', 'Unit besar diselubungi foil pelindung di atas skid-nya.', '大型设备在底座上用阻隔铝箔封装。']],
+  ['vcl-18', 'vcl', ['Barrier Bag', 'Kantong Pelindung', '阻隔袋'], ['Crating', 'Pengepakan peti', '装箱'], ['A component sealed in a foil barrier bag inside its crate.', 'Komponen disegel dalam kantong foil pelindung di dalam petinya.', '部件密封在铝箔阻隔袋中并放入木箱。']],
+  ['vcl-19', 'vcl', ['Crate Fit', 'Penempatan Peti', '木箱装配'], ['Crating', 'Pengepakan peti', '装箱'], ['A component wrapped in protective film and fitted into a wooden crate.', 'Komponen dibungkus film pelindung dan dimasukkan ke peti kayu.', '部件包裹防护膜后放入木箱。']],
+  ['vcl-20', 'vcl', ['Trailer Cover', 'Tutup Trailer', '拖车覆盖'], ['Shipping', 'Pengiriman', '运输'], ['A long machine covered in foil on a flatbed trailer.', 'Mesin panjang ditutup foil di atas trailer flatbed.', '平板拖车上的长型机械用铝箔覆盖。']],
+  ['vcl-21', 'vcl', ['Rolls in Crates', 'Gulungan dalam Peti', '箱装卷材'], ['Crating', 'Pengepakan peti', '装箱'], ['Wrapped rolls braced inside long wooden crates.', 'Gulungan yang sudah dibungkus ditopang di dalam peti kayu panjang.', '包装好的卷材固定在长木箱内。']],
 ];
-const ITEMS = RAW.map(([img, cat, title, idl, tag, sentence], i) => ({
-  i, img, cat, title, idl, tag, sentence, C: CATS[cat], no: String(i + 1).padStart(2, '0'),
+const ITEMS = RAW.map(([img, cat, titles, tags, sents], i) => ({
+  i, img, cat, C: CATS[cat], no: String(i + 1).padStart(2, '0'),
+  title: titles[Math.min(LI, titles.length - 1)],
+  alt: LANG === 'en' ? titles[Math.min(1, titles.length - 1)] : titles[0],   // second-language title for the caption
+  tag: pick(tags), sentence: pick(sents), titleEn: titles[0],
   thumb: `../assets/img/archive/${img}.jpg`,
   full: cat === 'catalogue' ? `../assets/img/catalog/${img}-full.jpg` : `../assets/img/projects/${img}.jpg`,
 }));
 const N = ITEMS.length;
-const START = 2;
+const startParam = parseInt(QS.get('i'), 10);
+const START = startParam >= 0 && startParam < N ? startParam : 2;
 const CARDS = ['#E9E1CF', '#E2D8C3', '#EEE6D6', '#DED3BC'];
+// text width in "Latin character units": CJK glyphs are about twice as wide as a condensed Latin letter
+const tlen = s => [...s].reduce((n, ch) => n + (/[　-鿿＀-￯]/.test(ch) ? 2.1 : 1), 0);
+
 
 /* ------------------------------------------------------------------ helpers */
 const $ = s => document.querySelector(s);
@@ -396,7 +458,28 @@ const smooth = x => x * x * (3 - 2 * x);
 const mod = (a, n) => ((a % n) + n) % n;
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
-$('#wa-top').href = $('#wa-foot').href = wa(WA_GENERAL);
+$('#wa-top').href = $('#wa-foot').href = wa(UI.waGeneral);
+/* static text in the chosen language */
+document.title = UI.title;
+$('#b-sub').textContent = UI.sub; $('#d-bsub').textContent = UI.sub;
+$('#n-home').textContent = UI.home; $('#n-home').href = { en: '../', id: '../id/', zh: '../zh/' }[LANG];
+$('.brand').href = $('#n-home').href;
+$('#n-show').textContent = UI.show; $('#n-show').href = '../showcase/' + (LANG === 'en' ? '' : '?lang=' + LANG);
+$('#h1').textContent = UI.h1; $('#help').textContent = UI.help;
+$('#shelf').setAttribute('aria-label', UI.shelf);
+$('#prev').setAttribute('aria-label', UI.prev); $('#next').setAttribute('aria-label', UI.next);
+$('#rights').textContent = UI.rights; $('#mail').textContent = UI.email;
+$('#close').textContent = UI.close; $('#cur-t').textContent = UI.open;
+$('.k1').textContent = UI.k1; $('.k2').textContent = UI.k2;
+$('#langs').setAttribute('aria-label', UI.lang);
+document.querySelectorAll('#langs a').forEach(a => {
+  if (a.dataset.l === LANG) a.setAttribute('aria-current', 'true');
+  a.addEventListener('click', e => {   // keep the shelf position when switching language
+    e.preventDefault();
+    const q = new URLSearchParams(); if (a.dataset.l !== 'en') q.set('lang', a.dataset.l); q.set('i', active < 0 ? START : active);
+    location.search = q.toString();
+  });
+});
 
 /* ------------------------------------------------------------------ build tapes */
 const stage = $('#stage');
@@ -412,14 +495,14 @@ const tapes = ITEMS.map(it => {
     `<div class="face cv"><div class="ct"><span>PT. Wisa Multi Solusi</span><span>No. ${it.no}</span></div>` +
     `<div class="ci" style="background-image:url('${it.thumb}')"></div>` +
     `<div class="cn">${esc(it.title)}</div>` +
-    `<div class="cf"><span class="box">${esc(it.C.short)}</span><span>Jakarta</span></div></div>`;
+    `<div class="cf"><span class="box">${esc(it.C.sh)}</span><span>${esc(UI.city)}</span></div></div>`;
   stage.appendChild(el);
   const t = { el, it, sp: el.children[0], cv: el.children[1], lift: 0, hover: false, shown: true };
   el.addEventListener('pointerenter', () => { t.hover = true; });
   el.addEventListener('pointerleave', () => { t.hover = false; });
   return t;
 });
-$('#sr-list').innerHTML = ITEMS.map(it => `<li>${esc(it.title)} (${esc(it.C.en)}): ${esc(it.sentence)}</li>`).join('');
+$('#sr-list').innerHTML = ITEMS.map(it => `<li>${esc(it.title)} (${esc(it.C.label)}): ${esc(it.sentence)}</li>`).join('');
 
 /* timeline ticks: one per item, majors where a category starts */
 const ticks = $('#ticks');
@@ -434,7 +517,7 @@ ITEMS.forEach((it, i) => {
     const l = document.createElement('div');
     l.className = 'tl' + (i === 0 ? ' first' : '') + (it.cat === 'cold' || it.cat === 'textile' ? ' mh' : '');
     l.style.left = (frac(i) * 100) + '%';
-    l.innerHTML = `<span class="lf">${esc(it.C.lab || it.C.en)}</span><span class="ls">${esc(it.C.short)}</span><span class="lm">${esc(it.C.tl || it.C.short)}</span>`;
+    l.innerHTML = `<span class="lf">${esc(it.C.labL)}</span><span class="ls">${esc(it.C.sh)}</span><span class="lm">${esc(it.C.tlL)}</span>`;
     ticks.appendChild(l);
   }
 });
@@ -463,7 +546,7 @@ function measure() {
   fl.top = (cyPx + H * 0.47) + 'px'; fl.width = Math.min(W * 0.96, H * 3.6) + 'px'; fl.height = (H * 0.26) + 'px';
   // per-tape text fit
   for (const t of tapes) {
-    const len = t.it.title.length;
+    const len = tlen(t.it.title);
     t.el.style.setProperty('--fs', Math.min(H * 0.095, ws * 0.78, (H * 0.6) / (len * 0.47)) + 'px');
     t.el.style.setProperty('--cfs', Math.min(H * 0.1, (d * 0.88) / (Math.max(len, 5) * 0.46)) + 'px');
   }
@@ -487,21 +570,33 @@ const rel = (v, s) => { let r = mod(v - s, N); if (r >= N / 2) r -= N; return r;
 
 /* ------------------------------------------------------------------ caption */
 const masks = [...document.querySelectorAll('#cap .mask')];
+const subLine = it => it.alt !== it.title ? `${esc(it.C.label)} / ${esc(it.alt)}` : esc(it.C.label);
 function captionHTML(it) {
-  return [esc(it.title), `${esc(it.C.en)} / ${esc(it.idl)}`, `No. ${it.no} — ${esc(it.tag)}`];
+  return [esc(it.title), subLine(it), `No. ${it.no} — ${esc(it.tag)}`];
 }
+let lastSwap = 0;
 function setCaption(it, dir) {
+  const now = performance.now();
+  // swaps closer together than this replace the text without sliding, so lines never pile up
+  const quick = now - lastSwap < 140;
+  lastSwap = now;
   captionHTML(it).forEach((html, k) => {
     const mask = masks[k];
-    const olds = [...mask.children];
+    const kids = [...mask.children];
+    const cls = kids.length ? kids[kids.length - 1].className : 'ln';
+    // anything still sliding out goes immediately; only the line on show may leave
+    kids.forEach(o => { if (o.dataset.out) o.remove(); });
+    const olds = kids.filter(o => !o.dataset.out);
     const nw = document.createElement('span');
-    nw.className = olds[0] ? olds[0].className.replace(/\s+$/, '') : 'ln';
+    nw.className = cls;
     nw.innerHTML = html;
     mask.appendChild(nw);
-    if (!dir || RM) { olds.forEach(o => o.remove()); return; }
+    if (!dir || RM || quick) { olds.forEach(o => o.remove()); return; }
     nw.animate([{ transform: `translateY(${dir * 105}%)` }, { transform: 'translateY(0)' }], { duration: 650, easing: EASE, fill: 'both' });
     olds.forEach(o => {
+      o.dataset.out = '1';
       const cur = getComputedStyle(o).transform;
+      o.getAnimations().forEach(x => x.cancel());
       const a = o.animate([{ transform: cur === 'none' ? 'translateY(0)' : cur }, { transform: `translateY(${-dir * 105}%)` }], { duration: 650, easing: EASE, fill: 'both' });
       a.onfinish = () => o.remove();
     });
@@ -509,7 +604,7 @@ function setCaption(it, dir) {
 }
 
 /* ------------------------------------------------------------------ state */
-let s = START + N, T = START + N, active = -1, dragging = false;
+let s = START + N, T = START + N, active = -1, capShown = -1, dragging = false;
 let tiltX = 0, tiltY = 0, mx = -999, my = -999, cx = -999, cy = -999;
 let dotP = frac(START), detailOpen = false, inkT0 = 0;
 const curEl = $('#cur'), ring = $('#ring'), dot = $('#dot');
@@ -598,15 +693,13 @@ function openDetail() {
   if (detailOpen || active < 0) return;
   T = Math.round(T);
   const it = ITEMS[active];
-  $('#d-sub').textContent = `${it.C.en} / ${it.idl}`;
+  $('#d-sub').innerHTML = subLine(it);
   $('#d-title').textContent = it.title;
-  $('#d-meta').textContent = `No. ${it.no} / ${it.C.en} / ${it.cat === 'catalogue' ? 'Product' : 'Project photo'}`;
-  $('#d-syn').textContent = `${it.sentence} ${it.C.intro}`;
-  $('#d-credit').textContent = it.C.credit;
-  $('#d-wa').href = wa(it.cat === 'catalogue'
-    ? `Hello PT. Wisa Multi Solusi, I would like to ask about ${it.title} from your seafood catalogue.\n\nQuantity:\nDelivery location:`
-    : `Hello PT. Wisa Multi Solusi, I would like to ask about your ${it.C.en.toLowerCase()} services.\n\nName:\nCompany:\nInquiry:`);
-  $('#d-wa').textContent = it.cat === 'catalogue' ? 'Ask for price / Tanya harga' : 'Ask on WhatsApp / Tanya via WhatsApp';
+  $('#d-meta').textContent = `No. ${it.no} / ${it.tag} / ${it.cat === 'catalogue' ? UI.product : UI.project}`;
+  $('#d-syn').textContent = `${it.sentence} ${it.C.introL}`;
+  $('#d-credit').textContent = it.C.creditL;
+  $('#d-wa').href = wa(it.cat === 'catalogue' ? UI.waProduct(it.title) : UI.waService(it.C.label));
+  $('#d-wa').textContent = it.cat === 'catalogue' ? UI.askPrice : UI.askWa;
   $('#pimg').setAttribute('href', it.full);
   circleEls.forEach(c => c.setAttribute('r', 0));
   const from = coverInset();
@@ -656,9 +749,12 @@ function frame(now) {
 
   // active film + caption
   const a = mod(Math.round(s), N);
-  if (a !== active) {
-    const dir = active < 0 ? 0 : (Math.sign(T - s) || 1);
-    active = a; setCaption(ITEMS[a], dir);
+  if (a !== active) active = a;
+  // show where the shelf is heading (arrows, keys, clicks, wheel); while dragging, follow the item under the centre
+  const capIdx = dragging ? a : mod(Math.round(T), N);
+  if (capIdx !== capShown) {
+    const dir = capShown < 0 ? 0 : (Math.sign(T - s) || 1);
+    capShown = capIdx; setCaption(ITEMS[capIdx], dir);
   }
 
   // cover tilt
