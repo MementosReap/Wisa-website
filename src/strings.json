@@ -3,7 +3,7 @@
     "html_lang": "id",
     "og_locale": "id_ID",
     "meta_title": "PT. Wisa Multi Solusi | Kemitraan Strategis & Solusi Bisnis Terintegrasi",
-    "meta_desc": "PT. Wisa Multi Solusi adalah perusahaan di Jakarta yang berfokus pada aliansi strategis, layanan impor, solusi pemasaran, serta kemitraan distribusi ritel.",
+    "meta_desc": "PT. Wisa Multi Solusi adalah perusahaan di Jakarta yang berfokus pada aliansi strategis, layanan impor, solusi pemasaran, pembuatan website dan pemasaran digital, serta kemitraan distribusi ritel.",
     "og_title": "PT. Wisa Multi Solusi | Kemitraan Strategis & Solusi Bisnis Terintegrasi",
     "og_desc": "Kemitraan strategis dan solusi bisnis terintegrasi dari Jakarta, menghubungkan bisnis lokal dengan peluang global.",
     "skip": "Langsung ke konten",
@@ -53,6 +53,28 @@
     "s3_d": "Strategi berbasis wawasan untuk memperkuat ekuitas merek, memperkokoh posisi pasar, dan menghasilkan dampak bisnis yang terukur.",
     "s4_t": "Ekspansi Ritel & Kemitraan Distribusi",
     "s4_d": "Pengembangan strategis kanal ritel dan jaringan distribusi untuk memaksimalkan penetrasi pasar dan pertumbuhan pendapatan.",
+    "s5_t": "Pembuatan Website & Pemasaran Digital",
+    "s5_d": "Website perusahaan, katalog produk, dan toko online, ditambah otomasi media sosial dan Google Ads untuk mendatangkan pelanggan.",
+    "web_h": "Hasil kerja",
+    "web_more": "Lihat portofolio lengkap",
+    "web": [
+      {
+        "name": "Kaya Padel",
+        "desc": "Website dwibahasa untuk klub padel di Bandung & Bali, mengutamakan tampilan ponsel."
+      },
+      {
+        "name": "Pasifik Niaga Globalindo",
+        "desc": "Website perusahaan ekspor-impor yang dibangun ulang dari nol, lengkap dengan katalog produk."
+      },
+      {
+        "name": "TDM Electric Indonesia",
+        "desc": "Etalase online dwibahasa dengan halaman produk yang terhubung ke marketplace dan WhatsApp."
+      },
+      {
+        "name": "SmartDeal Money Changer",
+        "desc": "Fitur backend, otomasi media sosial, dan Google Ads untuk money changer resmi di Jakarta."
+      }
+    ],
     "projects_kicker": "Proyek kami",
     "projects_h2": "Bekerja langsung di lapangan, lintas industri.",
     "tabs_label": "Kategori proyek",
@@ -152,7 +174,7 @@
     "html_lang": "en",
     "og_locale": "en_US",
     "meta_title": "PT. Wisa Multi Solusi | Strategic Partnerships & Integrated Business Solutions",
-    "meta_desc": "PT. Wisa Multi Solusi is a Jakarta-based company focused on strategic alliances, import services, growth marketing and retail distribution partnerships.",
+    "meta_desc": "PT. Wisa Multi Solusi is a Jakarta-based company focused on strategic alliances, import services, growth marketing, website building and digital marketing, and retail distribution partnerships.",
     "og_title": "PT. Wisa Multi Solusi | Strategic Partnerships & Integrated Business Solutions",
     "og_desc": "Strategic partnerships and integrated business solutions from Jakarta, connecting local businesses with global opportunities.",
     "skip": "Skip to content",
@@ -202,6 +224,28 @@
     "s3_d": "Insight-driven strategies to enhance brand equity, strengthen market positioning and deliver measurable business outcomes.",
     "s4_t": "Retail Expansion & Distribution Partnerships",
     "s4_d": "Strategic development of retail channels and distribution networks to maximise market penetration and revenue growth.",
+    "s5_t": "Website Building & Digital Marketing",
+    "s5_d": "Company websites, product catalogues and online storefronts, plus social media automation and Google Ads that bring customers in.",
+    "web_h": "Selected work",
+    "web_more": "See the full portfolio",
+    "web": [
+      {
+        "name": "Kaya Padel",
+        "desc": "Bilingual, mobile-first website for a padel club in Bandung & Bali."
+      },
+      {
+        "name": "Pasifik Niaga Globalindo",
+        "desc": "Company website for an import/export firm, rebuilt from scratch with a full product catalogue."
+      },
+      {
+        "name": "TDM Electric Indonesia",
+        "desc": "Bilingual storefront with product pages that lead buyers to marketplaces and WhatsApp."
+      },
+      {
+        "name": "SmartDeal Money Changer",
+        "desc": "Backend features, social media automation and Google Ads for an authorised money changer in Jakarta."
+      }
+    ],
     "projects_kicker": "Our projects",
     "projects_h2": "Work on the ground, across industries.",
     "tabs_label": "Project categories",
@@ -301,7 +345,7 @@
     "html_lang": "zh-Hans",
     "og_locale": "zh_CN",
     "meta_title": "PT. Wisa Multi Solusi | 战略合作与综合商业解决方案",
-    "meta_desc": "PT. Wisa Multi Solusi 是一家总部位于雅加达的公司，专注于战略联盟、进口服务、增长营销及零售分销合作。",
+    "meta_desc": "PT. Wisa Multi Solusi 是一家总部位于雅加达的公司，专注于战略联盟、进口服务、增长营销、网站建设与数字营销及零售分销合作。",
     "og_title": "PT. Wisa Multi Solusi | 战略合作与综合商业解决方案",
     "og_desc": "来自雅加达的战略合作与综合商业解决方案，连接本地企业与全球机遇。",
     "skip": "跳至正文",
@@ -351,6 +395,28 @@
     "s3_d": "以洞察为驱动的策略，提升品牌价值，巩固市场定位，并带来可衡量的业务成果。",
     "s4_t": "零售拓展与分销合作",
     "s4_d": "战略性地发展零售渠道和分销网络，最大化市场渗透率和收入增长。",
+    "s5_t": "网站建设与数字营销",
+    "s5_d": "企业网站、产品目录与网上商店，以及社交媒体自动化和 Google 广告，帮助企业获取客户。",
+    "web_h": "精选案例",
+    "web_more": "查看完整作品集",
+    "web": [
+      {
+        "name": "Kaya Padel",
+        "desc": "为万隆和巴厘岛的板式网球俱乐部打造的双语、移动优先网站。"
+      },
+      {
+        "name": "Pasifik Niaga Globalindo",
+        "desc": "为进出口公司从零重建的企业网站，附完整产品目录。"
+      },
+      {
+        "name": "TDM Electric Indonesia",
+        "desc": "双语网上商店，产品页面引导买家前往电商平台和 WhatsApp。"
+      },
+      {
+        "name": "SmartDeal Money Changer",
+        "desc": "为雅加达一家持牌货币兑换商提供后台功能、社交媒体自动化和 Google 广告。"
+      }
+    ],
     "projects_kicker": "我们的项目",
     "projects_h2": "深入一线，跨越多个行业。",
     "tabs_label": "项目类别",

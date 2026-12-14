@@ -28,6 +28,11 @@ PROJECTS = ["textile", "seafood", "shipping", "vci", "vcl", "cold"]
 # Seafood catalogue: one photo per product, in the same order as "catalog" in
 # src/strings.json. Each slug needs assets/img/catalog/<slug>.jpg (4:3 card crop)
 # and <slug>-full.jpg (the full photo shown when the card is clicked).
+# Website & digital marketing service: example projects (same order as "web" in strings.json)
+# and the full portfolio. Screenshots live in assets/img/web/<slug>.jpg.
+WORK_URL = "https://mementosreap.github.io/work/"
+WEB = [("kaya", "https://mementosreap.github.io/Kaya-padel-website/"), ("png", "https://pnglobalindo.com"),
+       ("tdm", "https://tdme.pnglobalindo.com"), ("smartdeal", "https://smartdeal.co.id")]
 CATALOG = ["cucut-air", "baby-tuna", "tuna-steak", "tongkol-batik", "tongkol-lisong",
            "kue", "cumi-ring", "cumi-tube", "ikan-ayam-ayam"]
 
@@ -81,6 +86,17 @@ def gallery(key, t, root):
         alt = html.escape(f"{t['alt_' + key]}, {t['photo']} {n}")
         out.append(f'\n            <a href="{full}"><img src="{src}" alt="{alt}" loading="lazy" decoding="async" width="{w}" height="{h}"></a>')
     return "".join(out) + "\n          "
+
+
+def web(t, root):
+    assert len(t["web"]) == len(WEB), "strings.json web must match WEB in build.py"
+    out = []
+    for (slug, url), item in zip(WEB, t["web"]):
+        img = f"assets/img/web/{slug}.jpg"
+        w, h = jpeg_size(os.path.join(HERE, img))
+        out.append(f"""
+              <li><a href="{url}" target="_blank" rel="noopener"><img src="{root}{img}" alt="" loading="lazy" width="{w}" height="{h}"><span><strong>{html.escape(item["name"])}</strong><small>{html.escape(item["desc"])}</small></span></a></li>""")
+    return "".join(out) + "\n            "
 
 
 def catalog(t, root):
@@ -195,6 +211,8 @@ def build(lang):
         "@wa_catalog": f"https://wa.me/{WA_NUMBER}?text={quote(t['wa_catalog_text'])}",
         "@wa_icon": WA_ICON,
         "@catalog": catalog(t, root),
+        "@web": web(t, root),
+        "@work_url": WORK_URL + ("" if lang == "id" else "?lang=en"),
         "@jsonld": jsonld(lang, t),
         **{f"@gallery_{k}": gallery(k, t, root) for k in PROJECTS},
     }

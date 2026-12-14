@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Catalogue & Projects Archive | PT. Wisa Multi Solusi</title>
-<meta name="description" content="Browse PT. Wisa Multi Solusi's seafood catalogue and project photos: seafood production and shipping, cold storage, textile, VCL protective wrapping for machinery, aircraft and heavy equipment.">
+<meta name="description" content="Browse PT. Wisa Multi Solusi's seafood catalogue and project photos: seafood production and shipping, cold storage, textile, VCL protective wrapping for machinery, aircraft and heavy equipment, and website and digital marketing work.">
 <link rel="canonical" href="https://mementosreap.github.io/Wisa-website/archive/">
 <meta name="theme-color" content="#ECE8E0">
 <link rel="icon" type="image/svg+xml" href="../assets/img/brand/mark.svg">
@@ -318,7 +318,7 @@ const UI = {
         h1: 'PT. Wisa Multi Solusi catalogue and project archive',
         help: 'Use the left and right arrow keys to move along the shelf, Enter to open an item and Escape to close it.',
         shelf: 'Shelf of catalogue items and project photos', prev: 'Previous item', next: 'Next item', rights: '. All rights reserved.',
-        email: 'Email', close: 'Close', open: 'Open', product: 'Product', project: 'Project photo', askPrice: 'Ask for price', askWa: 'Ask on WhatsApp',
+        email: 'Email', close: 'Close', open: 'Open', product: 'Product', project: 'Project photo', askPrice: 'Ask for price', askWa: 'Ask on WhatsApp', visit: 'Visit website ↗', webWork: 'Web & digital work',
         city: 'Jakarta', k1: 'Katalog', k2: 'Proyek', lang: 'Choose language',
         waGeneral: 'Hello PT. Wisa Multi Solusi, I would like to ask about your services.\n\nName:\nCompany:\nInquiry:',
         waProduct: t => `Hello PT. Wisa Multi Solusi, I would like to ask about ${t} from your seafood catalogue.\n\nQuantity:\nDelivery location:`,
@@ -327,7 +327,7 @@ const UI = {
         h1: 'Arsip katalog dan proyek PT. Wisa Multi Solusi',
         help: 'Gunakan tombol panah kiri dan kanan untuk menggeser rak, Enter untuk membuka item, dan Escape untuk menutupnya.',
         shelf: 'Rak item katalog dan foto proyek', prev: 'Item sebelumnya', next: 'Item berikutnya', rights: '. Hak cipta dilindungi.',
-        email: 'Email', close: 'Tutup', open: 'Buka', product: 'Produk', project: 'Foto proyek', askPrice: 'Tanya harga', askWa: 'Tanya via WhatsApp',
+        email: 'Email', close: 'Tutup', open: 'Buka', product: 'Produk', project: 'Foto proyek', askPrice: 'Tanya harga', askWa: 'Tanya via WhatsApp', visit: 'Kunjungi website ↗', webWork: 'Karya web & digital',
         city: 'Jakarta', k1: 'Katalog', k2: 'Proyek', lang: 'Pilih bahasa',
         waGeneral: 'Halo PT. Wisa Multi Solusi, saya ingin bertanya mengenai layanan Anda.\n\nNama:\nPerusahaan:\nKebutuhan:',
         waProduct: t => `Halo PT. Wisa Multi Solusi, saya ingin bertanya tentang ${t} dari katalog hasil laut Anda.\n\nJumlah:\nLokasi pengiriman:`,
@@ -336,7 +336,7 @@ const UI = {
         h1: 'PT. Wisa Multi Solusi 产品与项目档案',
         help: '使用左右方向键移动货架，按 Enter 打开项目，按 Escape 关闭。',
         shelf: '产品与项目照片货架', prev: '上一项', next: '下一项', rights: '。版权所有。',
-        email: '邮箱', close: '关闭', open: '打开', product: '产品', project: '项目照片', askPrice: '咨询价格', askWa: 'WhatsApp 咨询',
+        email: '邮箱', close: '关闭', open: '打开', product: '产品', project: '项目照片', askPrice: '咨询价格', askWa: 'WhatsApp 咨询', visit: '访问网站 ↗', webWork: '网站与数字作品',
         city: '雅加达', k1: '目录', k2: '项目', lang: '选择语言',
         waGeneral: '您好 PT. Wisa Multi Solusi，我想咨询贵公司的服务。\n\n姓名：\n公司：\n咨询内容：',
         waProduct: t => `您好 PT. Wisa Multi Solusi，我想咨询海产品目录中的 ${t}。\n\n数量：\n交货地点：`,
@@ -369,6 +369,11 @@ const CATS = {
   vcl: { code: 'VCL 2', band: '#7A5CB8', name: ['VCL wrap #2', 'Bungkus VCL #2', 'VCL 包装 #2'], short: ['VCL wrap #2', 'VCL #2', 'VCL 包装 #2'], tl: ['VCL 2', 'VCL 2', 'VCL 2'],
     intro: ['Protective wrapping for aircraft, helicopters and heavy equipment, sealed for storage and shipment.', 'Pembungkusan pelindung untuk pesawat, helikopter, dan peralatan berat, tersegel untuk penyimpanan dan pengiriman.', '为飞机、直升机及重型设备提供防护包装，密封后便于存储和运输。'],
     credit: PROJECT_CREDIT },
+  web: { code: 'WEB', band: '#0F9D7A', name: ['Websites & digital', 'Website & digital', '网站与数字营销'], short: ['Web & digital', 'Web & digital', '网站'], tl: ['Web', 'Web', '网站'],
+    intro: ['Website building and digital marketing: company websites, product catalogues, online storefronts, social media automation and Google Ads.',
+            'Pembuatan website dan pemasaran digital: website perusahaan, katalog produk, toko online, otomasi media sosial, dan Google Ads.',
+            '网站建设与数字营销：企业网站、产品目录、网上商店、社交媒体自动化和 Google 广告。'],
+    credit: ['More work at mementosreap.github.io/work', 'Karya lainnya di mementosreap.github.io/work', '更多作品：mementosreap.github.io/work'] },
 };
 for (const k in CATS) { const c = CATS[k]; c.en = c.name[0]; c.label = pick(c.name); c.sh = pick(c.short); c.tlL = pick(c.tl || c.short); c.labL = pick(c.lab || c.name); c.introL = pick(c.intro); c.creditL = pick(c.credit); }
 
@@ -431,14 +436,20 @@ const RAW = [
   ['vcl-19', 'vcl', ['Crate Fit', 'Penempatan Peti', '木箱装配'], ['Crating', 'Pengepakan peti', '装箱'], ['A component wrapped in protective film and fitted into a wooden crate.', 'Komponen dibungkus film pelindung dan dimasukkan ke peti kayu.', '部件包裹防护膜后放入木箱。']],
   ['vcl-20', 'vcl', ['Trailer Cover', 'Tutup Trailer', '拖车覆盖'], ['Shipping', 'Pengiriman', '运输'], ['A long machine covered in foil on a flatbed trailer.', 'Mesin panjang ditutup foil di atas trailer flatbed.', '平板拖车上的长型机械用铝箔覆盖。']],
   ['vcl-21', 'vcl', ['Rolls in Crates', 'Gulungan dalam Peti', '箱装卷材'], ['Crating', 'Pengepakan peti', '装箱'], ['Wrapped rolls braced inside long wooden crates.', 'Gulungan yang sudah dibungkus ditopang di dalam peti kayu panjang.', '包装好的卷材固定在长木箱内。']],
+  ['web-kaya', 'web', ['Kaya Padel'], ['Website', 'Website', '网站'], ['Bilingual, mobile-first website for a padel club in Bandung & Bali.', 'Website dwibahasa untuk klub padel di Bandung & Bali, mengutamakan tampilan ponsel.', '为万隆和巴厘岛的板式网球俱乐部打造的双语、移动优先网站。'], 'https://mementosreap.github.io/Kaya-padel-website/'],
+  ['web-png', 'web', ['Pasifik Niaga Globalindo'], ['Company website', 'Website perusahaan', '企业网站'], ['Company website for an import/export firm, rebuilt from scratch with a full product catalogue.', 'Website perusahaan ekspor-impor yang dibangun ulang dari nol, lengkap dengan katalog produk.', '为进出口公司从零重建的企业网站，附完整产品目录。'], 'https://pnglobalindo.com'],
+  ['web-tdm', 'web', ['TDM Electric'], ['Online storefront', 'Toko online', '网上商店'], ['Bilingual storefront with product pages that lead buyers to marketplaces and WhatsApp.', 'Etalase online dwibahasa dengan halaman produk yang terhubung ke marketplace dan WhatsApp.', '双语网上商店，产品页面引导买家前往电商平台和 WhatsApp。'], 'https://tdme.pnglobalindo.com'],
+  ['web-smartdeal', 'web', ['SmartDeal'], ['Digital marketing', 'Pemasaran digital', '数字营销'], ['Backend features, social media automation and Google Ads for an authorised money changer in Jakarta.', 'Fitur backend, otomasi media sosial, dan Google Ads untuk money changer resmi di Jakarta.', '为雅加达一家持牌货币兑换商提供后台功能、社交媒体自动化和 Google 广告。'], 'https://smartdeal.co.id'],
+  ['web-automation', 'web', ['Auto Rate Posts', 'Kurs Otomatis', '汇率自动发布'], ['Automation', 'Otomasi', '自动化'], ['Live exchange rates published to Threads, X and WhatsApp on their own, with AI-written market recaps.', 'Kurs terkini terbit otomatis di Threads, X, dan WhatsApp, plus rangkuman pasar yang ditulis AI.', '实时汇率自动发布到 Threads、X 和 WhatsApp，并附 AI 撰写的市场回顾。'], 'https://www.threads.com/@smartdeal_id'],
 ];
-const ITEMS = RAW.map(([img, cat, titles, tags, sents], i) => ({
+const ITEMS = RAW.map(([img, cat, titles, tags, sents, link], i) => ({
   i, img, cat, C: CATS[cat], no: String(i + 1).padStart(2, '0'),
   title: titles[Math.min(LI, titles.length - 1)],
   alt: LANG === 'en' ? titles[Math.min(1, titles.length - 1)] : titles[0],   // second-language title for the caption
   tag: pick(tags), sentence: pick(sents), titleEn: titles[0],
   thumb: `../assets/img/archive/${img}.jpg`,
-  full: cat === 'catalogue' ? `../assets/img/catalog/${img}-full.jpg` : `../assets/img/projects/${img}.jpg`,
+  link,
+  full: cat === 'catalogue' ? `../assets/img/catalog/${img}-full.jpg` : cat === 'web' ? `../assets/img/web/${img.slice(4)}.jpg` : `../assets/img/projects/${img}.jpg`,
 }));
 const N = ITEMS.length;
 const startParam = parseInt(QS.get('i'), 10);
@@ -695,11 +706,11 @@ function openDetail() {
   const it = ITEMS[active];
   $('#d-sub').innerHTML = subLine(it);
   $('#d-title').textContent = it.title;
-  $('#d-meta').textContent = `No. ${it.no} / ${it.tag} / ${it.cat === 'catalogue' ? UI.product : UI.project}`;
+  $('#d-meta').textContent = `No. ${it.no} / ${it.tag} / ${it.cat === 'catalogue' ? UI.product : it.cat === 'web' ? UI.webWork : UI.project}`;
   $('#d-syn').textContent = `${it.sentence} ${it.C.introL}`;
   $('#d-credit').textContent = it.C.creditL;
-  $('#d-wa').href = wa(it.cat === 'catalogue' ? UI.waProduct(it.title) : UI.waService(it.C.label));
-  $('#d-wa').textContent = it.cat === 'catalogue' ? UI.askPrice : UI.askWa;
+  $('#d-wa').href = it.link || wa(it.cat === 'catalogue' ? UI.waProduct(it.title) : UI.waService(it.C.label));
+  $('#d-wa').textContent = it.link ? UI.visit : it.cat === 'catalogue' ? UI.askPrice : UI.askWa;
   $('#pimg').setAttribute('href', it.full);
   circleEls.forEach(c => c.setAttribute('r', 0));
   const from = coverInset();

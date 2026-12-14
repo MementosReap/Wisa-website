@@ -170,8 +170,8 @@ const TXT = {
     s2: { outline: ['FRESH,', 'FROZEN,', 'READY.'], copy: ['Tuna, tongkol, squid and reef fish, frozen and packed', 'to order. Message us for sizes, stock and prices.'] },
     s3: { outline: ['ONE PARTNER', 'FROM SOURCE', 'TO SHELF.'], solid: ["Let's", 'Talk'],
           blurbs: [['TRADE & IMPORT', 'Sourcing and import', 'from China to Indonesia.'], ['STRATEGIC ALLIANCES', 'Structured partnerships', 'built for shared growth.'],
-                   ['GROWTH & MARKETING', 'Brand positioning that', 'delivers measurable growth.'], ['RETAIL & DISTRIBUTION', 'New retail channels and', 'distribution networks.']] },
-    chips: { office: 'Jakarta office', city: 'Jakarta', team: 'On site', vcl: 'VCL wrap #2', textile: 'Textile', cold: 'Cold storage' },
+                   ['GROWTH & MARKETING', 'Brand positioning that', 'delivers measurable growth.'], ['RETAIL & DISTRIBUTION', 'New retail channels and', 'distribution networks.'], ['WEBSITES & DIGITAL', 'Websites, catalogues and', 'digital marketing.']] },
+    chips: { office: 'Jakarta office', city: 'Jakarta', team: 'On site', vcl: 'VCL wrap #2', textile: 'Textile', cold: 'Cold storage', web: 'Websites' },
     sr: { hero: 'PT. Wisa Multi Solusi', about: 'About PT. Wisa Multi Solusi', cat: 'Seafood catalogue', svc: 'What we do. Let’s talk.', clients: 'Clients: Indogrosir and Lotte Grosir.', vision: 'Our vision:' },
     rotate: ['Turn your phone upright', 'This page is designed to be viewed in portrait. Or open one of these instead:', 'Main website', 'Photo archive'],
     waGeneral: 'Hello PT. Wisa Multi Solusi, I would like to ask about your services.\n\nName:\nCompany:\nInquiry:',
@@ -194,8 +194,8 @@ const TXT = {
     s2: { outline: ['SEGAR,', 'BEKU,', 'SIAP.'], copy: ['Tuna, tongkol, cumi, dan ikan karang, dibekukan dan dikemas', 'sesuai pesanan. Hubungi kami untuk ukuran, stok, dan harga.'] },
     s3: { outline: ['SATU MITRA', 'DARI SUMBER', 'KE RAK.'], solid: ['Mari', 'Bicara'],
           blurbs: [['IMPOR & DAGANG', 'Sourcing dan impor', 'dari Tiongkok ke Indonesia.'], ['ALIANSI STRATEGIS', 'Kemitraan terstruktur', 'untuk tumbuh bersama.'],
-                   ['PEMASARAN', 'Positioning merek yang', 'memberi hasil terukur.'], ['RITEL & DISTRIBUSI', 'Saluran ritel dan', 'jaringan distribusi baru.']] },
-    chips: { office: 'Kantor Jakarta', city: 'Jakarta', team: 'Di lapangan', vcl: 'Bungkus VCL #2', textile: 'Tekstil', cold: 'Gudang beku' },
+                   ['PEMASARAN', 'Positioning merek yang', 'memberi hasil terukur.'], ['RITEL & DISTRIBUSI', 'Saluran ritel dan', 'jaringan distribusi baru.'], ['WEBSITE & DIGITAL', 'Website, katalog, dan', 'pemasaran digital.']] },
+    chips: { office: 'Kantor Jakarta', city: 'Jakarta', team: 'Di lapangan', vcl: 'Bungkus VCL #2', textile: 'Tekstil', cold: 'Gudang beku', web: 'Website' },
     sr: { hero: 'PT. Wisa Multi Solusi', about: 'Tentang PT. Wisa Multi Solusi', cat: 'Katalog hasil laut', svc: 'Layanan kami. Mari bicara.', clients: 'Klien: Indogrosir dan Lotte Grosir.', vision: 'Visi kami:' },
     rotate: ['Putar ponsel Anda tegak', 'Halaman ini dirancang untuk tampilan potret. Atau buka salah satu halaman ini:', 'Situs utama', 'Arsip foto'],
     waGeneral: 'Halo PT. Wisa Multi Solusi, saya ingin bertanya mengenai layanan Anda.\n\nNama:\nPerusahaan:\nKebutuhan:',
@@ -218,8 +218,8 @@ const TXT = {
     s2: { outline: ['新鲜', '冷冻', '现货'], copy: ['金枪鱼、鲣鱼、鱿鱼和礁鱼，按订单冷冻包装。', '欢迎咨询规格、库存和价格。'] },
     s3: { outline: ['一站式', '从采购', '到上架'], solid: ['联系', '我们'],
           blurbs: [['贸易与进口', '从中国到印度尼西亚的', '采购与进口。'], ['战略联盟', '结构化的合作，', '实现共同成长。'],
-                   ['增长与营销', '品牌定位，', '带来可衡量的成果。'], ['零售与分销', '新的零售渠道', '与分销网络。']] },
-    chips: { office: '雅加达办公室', city: '雅加达', team: '项目现场', vcl: 'VCL 包装 #2', textile: '纺织', cold: '冷库' },
+                   ['增长与营销', '品牌定位，', '带来可衡量的成果。'], ['零售与分销', '新的零售渠道', '与分销网络。'], ['网站与数字营销', '企业网站、产品目录', '与数字营销。']] },
+    chips: { office: '雅加达办公室', city: '雅加达', team: '项目现场', vcl: 'VCL 包装 #2', textile: '纺织', cold: '冷库', web: '网站建设' },
     sr: { hero: 'PT. Wisa Multi Solusi', about: '关于 PT. Wisa Multi Solusi', cat: '海产品目录', svc: '我们的服务。联系我们。', clients: '客户：Indogrosir 和 Lotte Grosir。', vision: '我们的愿景：' },
     rotate: ['请竖屏浏览', '本页面为竖屏设计，或打开以下页面：', '主网站', '照片档案'],
     waGeneral: '您好 PT. Wisa Multi Solusi，我想咨询贵公司的服务。\n\n姓名：\n公司：\n咨询内容：',
@@ -233,7 +233,7 @@ const WA_NUMBER = '6287886287572';
 const WA = { general: TXT.waGeneral, catalog: TXT.waCatalog };
 // photos for the floating chips: who we are, the catalogue, what we do
 const CHIP_SRC = { office: '../assets/img/archive/office.jpg', city: '../assets/img/archive/city.jpg', team: '../assets/img/archive/vcl-2.jpg',
-                   vcl: '../assets/img/archive/vcl-1.jpg', textile: '../assets/img/archive/textile-1.jpg', cold: '../assets/img/archive/cold-1.jpg' };
+                   vcl: '../assets/img/archive/vcl-1.jpg', web: '../assets/img/archive/web-kaya.jpg', textile: '../assets/img/archive/textile-1.jpg', cold: '../assets/img/archive/cold-1.jpg' };
 const CATALOG = [
   ['cucut-air', 'Cucut Air', 'Shark'], ['baby-tuna', 'Baby Tuna', 'Small tuna'], ['tuna-steak', 'Tuna Steak', 'Vacuum-packed'],
   ['tongkol-batik', 'Tongkol Batik', 'Kawakawa'], ['tongkol-lisong', 'Tongkol Lisong', 'Bullet tuna'], ['kue', 'Kue', 'Trevally'],
@@ -252,7 +252,7 @@ const FL = [
 ];
 const S1_COPY = [TXT.s1.copy];
 const S1_COPY_M = [TXT.s1.copyM];
-const S1_STATS = [['2024', ...TXT.s1.stats[0]], ['4', ...TXT.s1.stats[1]], ['5', ...TXT.s1.stats[2]], ['2', ...TXT.s1.stats[3]]];
+const S1_STATS = [['2024', ...TXT.s1.stats[0]], ['5', ...TXT.s1.stats[1]], ['5', ...TXT.s1.stats[2]], ['2', ...TXT.s1.stats[3]]];
 const S1_CLIENTS = [TXT.s1.clients, 'Indogrosir  ·  Lotte Grosir'];
 const S1_VISION = [TXT.s1.vision, TXT.s1.visionT];
 const S1_OFFICE = [TXT.s1.office, TXT.s1.officeV];
@@ -281,7 +281,7 @@ const DESK = {
         pill: { x: 55, cy: 800, w: 176, h: 52, cap: 15 }, pill2: { x: 245, cy: 800, w: 176, h: 52, cap: 15 } },
   s3: { outline: { cap: 124, x: 55, cys: [177, 321, 456], lines: TXT.s3.outline },
         solid: [{ id: 's3a', xr: 1384, cy: 244, cap: 132 }, LANG === 'en' ? { id: 's3b', xl: 1036, cy: 401, cap: 139 } : { id: 's3b', xr: 1384, cy: 401, cap: 139 }],
-        blurbs: { xs: [55, 305, 912, 1162], title: 587, body: [618, 647], size: 16, tsize: 13, div: [280, 888, 1140], dy: [572, 664] },
+        blurbs: { xs: [55, 305, 912, 1162], title: 587, body: [618, 647], size: 16, tsize: 13, div: [280, 888, 1140], dy: [572, 664], fifth: { x: 912, title: 742, body: [773, 802] } },
         pill: { x: 1226, cy: 760, w: 158, h: 50, cap: 14 }, foot: { x: 55, y: 860 } },
   tile: { side: 330, cx: 720, cy: 450 },
   objs: [
@@ -291,7 +291,7 @@ const DESK = {
     [1, 'chip', 'city', 1295, 792, 140, 0.1, 1.5],
     [2, 'chip', 'kue', 568, 800, 150, 0.1, 1.5], [2, 'chip', 'cumi-tube', 1290, 92, 130, -0.15, 1.5],
     [2, 'bead', 0, 1208, 772, 44, 0.3, 1.5],
-    [3, 'chip', 'vcl', 905, 128, 170, -0.22, 1.5], [3, 'chip', 'textile', 404, 770, 200, 0.18, 1.5], [3, 'chip', 'cold', 700, 772, 150, -0.1, 1.5],
+    [3, 'chip', 'vcl', 905, 128, 170, -0.22, 1.5], [3, 'chip', 'textile', 404, 770, 200, 0.18, 1.5], [3, 'chip', 'cold', 700, 772, 150, -0.1, 1.5], [3, 'chip', 'web', 1120, 82, 140, 0.14, 1.5],
     [3, 'bead', 0, 187, 786, 32, 0, 1.5],
   ],
 };
@@ -313,7 +313,7 @@ const MOB = {
         pill: { x: 20, cy: 740, w: 150, h: 40, cap: 13 }, pill2: { x: 185, cy: 740, w: 150, h: 40, cap: 13 } },
   s3: { outline: { cap: 46, x: 20, cys: [110, 170, 230], lines: TXT.s3.outline },
         solid: [{ id: 's3a', xr: 370, cy: 322, cap: 54 }, { id: 's3b', xr: 370, cy: 386, cap: 54 }],
-        blurbs: { xs: [20, 205], titles: [592, 676], size: 13, tsize: 10.5, lead: 17 },
+        blurbs: { xs: [20, 205], titles: [592, 676, 762], size: 13, tsize: 10.5, lead: 17 },
         pill: { x: 20, cy: 806, w: 150, h: 38, cap: 13 } },
   tile: { side: 180, cx: 195, cy: 470 },
   objs: [
@@ -321,7 +321,7 @@ const MOB = {
     [1, 'chip', 'team', 318, 78, 100, 0.12, 1.5], [1, 'bead', 0, 40, 395, 22, 0, 1.5], [1, 'bead', 0, 355, 420, 24, 1.2, 1.5],
     [1, 'bead', 0, 60, 552, 24, 2, 1.5], [1, 'chip', 'city', 322, 470, 100, 0.1, 1.5],
     [2, 'bead', 0, 360, 770, 22, 0, 1.5],
-    [3, 'chip', 'vcl', 72, 322, 92, -0.2, 1.5], [3, 'chip', 'textile', 332, 520, 80, 0.12, 1.5], [3, 'bead', 0, 40, 560, 22, 0, 1.5],
+    [3, 'chip', 'vcl', 72, 322, 92, -0.2, 1.5], [3, 'chip', 'textile', 332, 520, 80, 0.12, 1.5], [3, 'chip', 'web', 205, 300, 80, 0.14, 1.5], [3, 'bead', 0, 40, 560, 22, 0, 1.5],
   ],
 };
 
@@ -587,6 +587,12 @@ function section3() {
   };
   if (!mobile) {
     BLURBS.forEach((bl, i) => {
+      if (i === 4) {   // fifth service sits under the third column
+        const f = b.fifth; title(bl[0], X(f.x), Y(f.title));
+        ctx.font = jakarta(500, b.size); ctx.fillStyle = COL.ink;
+        ctx.fillText(bl[1], X(f.x), Y(f.body[0])); ctx.fillText(bl[2], X(f.x), Y(f.body[1]));
+        return;
+      }
       title(bl[0], X(b.xs[i]), Y(b.title));
       ctx.font = jakarta(500, b.size); ctx.fillStyle = COL.ink;
       ctx.fillText(bl[1], X(b.xs[i]), Y(b.body[0])); ctx.fillText(bl[2], X(b.xs[i]), Y(b.body[1]));
@@ -595,7 +601,7 @@ function section3() {
     b.div.forEach(dx => ctx.fillRect(Math.round(X(dx)), Y(b.dy[0]), 1, (b.dy[1] - b.dy[0]) * S));
   } else {
     BLURBS.forEach((bl, i) => {   // 2 × 2 grid
-      const x = X(b.xs[i % 2]), ty = b.titles[Math.floor(i / 2)];
+      const x = X(b.xs[i === 4 ? 1 : i % 2]), ty = b.titles[Math.floor(i / 2)];
       title(bl[0], x, Y(ty));
       ctx.font = jakarta(500, b.size); ctx.fillStyle = COL.ink;
       ctx.fillText(bl[1], x, Y(ty + 19)); ctx.fillText(bl[2], x, Y(ty + 19 + b.lead));
