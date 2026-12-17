@@ -228,7 +228,6 @@ button { font: inherit; color: inherit; background: none; border: 0; }
   <a class="brand lbl" href="../" aria-label="PT. Wisa Multi Solusi, main website"><img src="../assets/img/brand/mark.svg" alt="">WISA<i></i><span class="opt-b" id="b-sub">Catalogue &amp; Projects</span></a>
   <nav class="nav lbl" aria-label="Main">
     <a class="opt" id="n-home" href="../">Home</a>
-    <a class="opt" id="n-show" href="../showcase/">Showcase</a>
     <a id="wa-top" href="#" target="_blank" rel="noopener">WhatsApp</a>
     <span class="langs" id="langs" role="group" aria-label="Choose language"><a href="./" data-l="en" lang="en">EN</a><a href="?lang=id" data-l="id" lang="id">ID</a><a href="?lang=zh" data-l="zh" lang="zh-Hans">中文</a></span>
   </nav>
@@ -475,7 +474,6 @@ document.title = UI.title;
 $('#b-sub').textContent = UI.sub; $('#d-bsub').textContent = UI.sub;
 $('#n-home').textContent = UI.home; $('#n-home').href = { en: '../', id: '../id/', zh: '../zh/' }[LANG];
 $('.brand').href = $('#n-home').href;
-$('#n-show').textContent = UI.show; $('#n-show').href = '../showcase/' + (LANG === 'en' ? '' : '?lang=' + LANG);
 $('#h1').textContent = UI.h1; $('#help').textContent = UI.help;
 $('#shelf').setAttribute('aria-label', UI.shelf);
 $('#prev').setAttribute('aria-label', UI.prev); $('#next').setAttribute('aria-label', UI.next);

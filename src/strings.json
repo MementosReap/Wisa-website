@@ -167,8 +167,8 @@
     "wa_float_label": "Chat dengan kami via WhatsApp",
     "wa_float_tip": "Chat dengan kami",
     "wa_text": "Halo PT. Wisa Multi Solusi, saya ingin bertanya mengenai layanan Anda.\n\nNama:\nPerusahaan:\nKebutuhan:",
-    "archive_link": "Lihat semua foto produk dan proyek di arsip",
-    "archive_btn": "Lihat semua foto"
+    "archive_link": "Lihat selengkapnya",
+    "archive_btn": "Lihat selengkapnya"
   },
   "en": {
     "html_lang": "en",
@@ -338,8 +338,8 @@
     "wa_float_label": "Chat with us on WhatsApp",
     "wa_float_tip": "Chat with us",
     "wa_text": "Hello PT. Wisa Multi Solusi, I would like to ask about your services.\n\nName:\nCompany:\nInquiry:",
-    "archive_link": "Browse every product and project photo in the archive",
-    "archive_btn": "Browse all photos"
+    "archive_link": "See more",
+    "archive_btn": "See more"
   },
   "zh": {
     "html_lang": "zh-Hans",
@@ -509,7 +509,7 @@
     "wa_float_label": "通过 WhatsApp 与我们聊天",
     "wa_float_tip": "与我们聊天",
     "wa_text": "您好 PT. Wisa Multi Solusi，我想咨询贵公司的服务。\n\n姓名：\n公司：\n咨询内容：",
-    "archive_link": "在档案页浏览全部产品和项目照片",
-    "archive_btn": "浏览全部照片"
+    "archive_link": "查看更多",
+    "archive_btn": "查看更多"
   }
 }

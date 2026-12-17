@@ -21,7 +21,7 @@ LANGS = {"en": "", "id": "id/", "zh": "zh/"}   # language -> folder ("" = site r
 HREFLANG = {"en": "en", "id": "id", "zh": "zh-Hans"}   # codes used in hreflang / lang attributes
 SWITCH_LABEL = {"en": "EN", "id": "ID", "zh": "中文"}
 # extra <head> tags per language (Chinese needs a CJK web font; Latin text keeps Plus Jakarta Sans)
-EXTRA_HEAD = {"zh": '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet">'}
+EXTRA_HEAD = {"zh": '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800;900&display=swap" rel="stylesheet">'}
 DEFAULT_LANG = "en"
 WA_NUMBER = "6287886287572"
 PROJECTS = ["textile", "seafood", "shipping", "vci", "vcl", "cold"]
@@ -206,6 +206,7 @@ def build(lang):
         "@og_locale_alt": "\n  ".join(f'<meta property="og:locale:alternate" content="{T[l]["og_locale"]}">' for l in other),
         "@extra_head": EXTRA_HEAD.get(lang, ""),
         "@lang_q": "" if lang == DEFAULT_LANG else f"?lang={lang}",
+        "@lang": lang,
         "@lang_switch": switch,
         "@wa": f"https://wa.me/{WA_NUMBER}?text={quote(t['wa_text'])}",
         "@wa_catalog": f"https://wa.me/{WA_NUMBER}?text={quote(t['wa_catalog_text'])}",

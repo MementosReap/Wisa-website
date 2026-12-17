@@ -3,6 +3,16 @@
 <head>
   <meta charset="utf-8">
   <script>document.documentElement.classList.remove("no-js")</script>
+  <script>
+    /* The 3D intro opens the page, except on phones held sideways. If it can't start
+       (no WebGL, scripts blocked or slow), the page falls back to the plain site. */
+    (function () {
+      var d = document.documentElement;
+      if (matchMedia("(orientation: landscape) and (max-height: 500px)").matches) return;
+      d.classList.add("has-intro");
+      setTimeout(function () { if (!window.__introReady) d.classList.remove("has-intro"); }, 9000);
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{meta_title}}</title>
   <meta name="description" content="{{meta_desc}}">
@@ -30,14 +40,69 @@
   <link rel="apple-touch-icon" href="{{@root}}assets/img/brand/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   {{@extra_head}}
   <link rel="preload" as="image" href="{{@root}}assets/img/hero-building.jpg" fetchpriority="high">
   <link rel="stylesheet" href="{{@root}}assets/css/style.css">
+  <link rel="stylesheet" href="{{@root}}assets/css/intro.css">
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script type="importmap">
+  { "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  } }
+  </script>
   <script type="application/ld+json">{{@jsonld}}</script>
 </head>
 <body>
   <a class="skip" href="#main">{{skip}}</a>
+
+  <!-- ============ INTRO (3D showcase; the site below slides up over it) ============ -->
+  <div class="intro" id="intro" data-lang="{{@lang}}" data-root="{{@root}}">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div id="front">
+      <section class="sec" id="s0" aria-labelledby="h-hero">
+        <a class="abs anton logo" id="logo" href="#top" aria-label="PT. Wisa Multi Solusi"><img src="{{@root}}assets/img/brand/mark-white.svg" alt=""><span>WISA</span></a>
+        <nav aria-label="{{nav_label}}" class="desk-only">
+          <a class="abs anton navlink tint" data-go="1" href="#s1">About</a>
+          <a class="abs anton navlink tint" data-go="2" href="#s2">Catalogue</a>
+          <a class="abs anton navlink tint" data-go="3" href="#s3">Services</a>
+          <a class="abs anton navlink tint" id="nav-arch" href="{{@root}}archive/{{@lang_q}}">See more</a>
+        </nav>
+        <div class="abs anton langs tint" id="langs" role="group" aria-label="{{lang_label}}"><a data-l="en" lang="en" href="#">EN</a><a data-l="id" lang="id" href="#">ID</a><a data-l="zh" lang="zh-Hans" href="#">中文</a></div>
+        <a class="abs anton pill tint" id="pill-wa" data-wa="general" href="{{@wa}}" target="_blank" rel="noopener"><span>WhatsApp</span></a>
+        <a class="abs anton pill tint" id="pill-cat" data-go="2" href="#s2"><span>View catalogue</span></a>
+        <button class="wordbtn" id="wordbtn" type="button" aria-label="Switch"></button>
+        <h1 class="sr" id="h-hero"><span id="sr-name">PT. Wisa Multi Solusi</span>: <span id="sr-word"></span></h1>
+        <p class="sr" id="sr-copy"></p>
+      </section>
+      <section class="sec" id="s1" aria-labelledby="h-about">
+        <h2 class="sr" id="h-about">PT. Wisa Multi Solusi</h2>
+        <p class="sr" id="sr-s1"></p>
+        <p class="abs anton solid" id="s1a" aria-hidden="true">Multi</p>
+        <p class="abs anton solid" id="s1b" aria-hidden="true">Solusi</p>
+        <a class="abs anton pill" id="pill-s1" data-go="3" href="#s3"><span>Our services</span></a>
+      </section>
+      <section class="sec" id="s2" aria-labelledby="h-cat">
+        <h2 class="sr" id="h-cat">{{catalog_kicker}}</h2>
+        <p class="sr" id="sr-s2"></p>
+        <ul class="sr" id="sr-cat"></ul>
+        <a class="abs anton pill" id="pill-s2" data-wa="catalog" href="{{@wa_catalog}}" target="_blank" rel="noopener"><span>Ask for prices</span></a>
+        <a class="abs anton pill pill-ghost" id="pill-s2b" href="{{@root}}archive/{{@lang_q}}"><span>See more</span></a>
+      </section>
+      <section class="sec" id="s3" aria-labelledby="h-svc">
+        <h2 class="sr" id="h-svc">{{services_kicker}}</h2>
+        <ul class="sr" id="sr-svc"></ul>
+        <p class="abs anton solid" id="s3a" aria-hidden="true">Let's</p>
+        <p class="abs anton solid" id="s3b" aria-hidden="true">Talk</p>
+        <a class="abs anton pill" id="pill-s3" data-wa="general" href="{{@wa}}" target="_blank" rel="noopener"><span>Contact us</span></a>
+        <a class="abs cue desk-only" id="cue" href="#about"><span id="cue-t">Keep scrolling to see everything we do</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      </section>
+    </div>
+    <div id="veil"></div>
+  </div>
+
+  <div class="site" id="site">
 
   <!-- ============ HEADER ============ -->
   <header class="site-header" id="top">
@@ -45,7 +110,7 @@
       <a href="#top" class="brand" aria-label="{{home_label}}">
         <img src="{{@root}}assets/img/brand/logo.svg" alt="WISA Multi Solusi" width="168" height="61">
       </a>
-      <nav class="nav" id="nav" aria-label="{{nav_label}}">
+      <nav class="nav" id="nav" aria-label="{{nav_label}}" data-lenis-prevent>
         <a href="#about">{{nav_about}}</a>
         <a href="#services">{{nav_services}}</a>
         <a href="#projects">{{nav_projects}}</a>
@@ -310,6 +375,7 @@
       <p class="credit">{{credit_a}} &ldquo;Citicon&rdquo; by musnahterinjak, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Citicon_-_panoramio.jpg" target="_blank" rel="noopener">Wikimedia Commons</a> {{credit_b}}.</p>
     </div>
   </footer>
+  </div>
 
   <!-- floating WhatsApp button -->
   <a class="wa-float" href="{{@wa}}" target="_blank" rel="noopener" aria-label="{{wa_float_label}}">
@@ -318,7 +384,7 @@
   </a>
 
   <!-- lightbox -->
-  <div class="lightbox" id="lightbox" hidden>
+  <div class="lightbox" id="lightbox" hidden data-lenis-prevent>
     <button class="lb-close" aria-label="{{lb_close}}">&times;</button>
     <button class="lb-prev" aria-label="{{lb_prev}}">&#8249;</button>
     <img alt="">
@@ -326,5 +392,12 @@
   </div>
 
   <script src="{{@root}}assets/js/main.js" defer></script>
+  <script>
+    /* load the 3D intro only when it will be shown */
+    if (document.documentElement.classList.contains("has-intro")) {
+      var introJs = document.createElement("script"); introJs.type = "module"; introJs.src = "{{@root}}assets/js/intro.js";
+      document.body.appendChild(introJs);
+    }
+  </script>
 </body>
 </html>

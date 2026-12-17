@@ -11,17 +11,24 @@ All three pages are **generated**. Don't edit `index.html`, `id/index.html` or `
 
 | File | What it holds |
 |---|---|
-| `src/template.html` | Page layout, shared by both languages |
+| `src/template.html` | Page layout, shared by all three languages |
 | `src/strings.json` | All text, in `en`, `id` and `zh`, including the WhatsApp message template |
-| `build.py` | Generates both pages, `sitemap.xml` and `robots.txt` |
+| `build.py` | Generates the three pages, `sitemap.xml` and `robots.txt` |
 | `assets/css/style.css` | Styles (brand colours are CSS variables at the top) |
 | `assets/js/main.js` | Mobile menu, project tabs, photo lightbox, scroll animations |
+| `assets/js/intro.js`, `assets/css/intro.css` | The 3D intro that opens each page (its text in all three languages is in the `TXT` block at the top of `intro.js`) |
+| `archive/index.html` | The catalogue & projects archive, opened by the "See more" buttons |
 
 After any change, run (Python 3, no extra packages needed):
 
 ```bash
 python3 build.py
 ```
+
+## The 3D intro
+Each language page opens with a 3D showcase (three.js). Scrolling past it slides the full site up over it.
+It is skipped, and the page starts with the plain site, on phones held sideways, when WebGL isn't available,
+or if the 3D scripts haven't started within 9 seconds. The old `/showcase/` address forwards to the home page.
 
 ## Common edits
 - **Change text:** edit the `en`, `id` and `zh` entries in `src/strings.json`, then rebuild.

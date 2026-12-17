@@ -3,6 +3,16 @@
 <head>
   <meta charset="utf-8">
   <script>document.documentElement.classList.remove("no-js")</script>
+  <script>
+    /* The 3D intro opens the page, except on phones held sideways. If it can't start
+       (no WebGL, scripts blocked or slow), the page falls back to the plain site. */
+    (function () {
+      var d = document.documentElement;
+      if (matchMedia("(orientation: landscape) and (max-height: 500px)").matches) return;
+      d.classList.add("has-intro");
+      setTimeout(function () { if (!window.__introReady) d.classList.remove("has-intro"); }, 9000);
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PT. Wisa Multi Solusi | Kemitraan Strategis &amp; Solusi Bisnis Terintegrasi</title>
   <meta name="description" content="PT. Wisa Multi Solusi adalah perusahaan di Jakarta yang berfokus pada aliansi strategis, layanan impor, solusi pemasaran, pembuatan website dan pemasaran digital, serta kemitraan distribusi ritel.">
@@ -34,14 +44,69 @@
   <link rel="apple-touch-icon" href="../assets/img/brand/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
   <link rel="preload" as="image" href="../assets/img/hero-building.jpg" fetchpriority="high">
   <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/intro.css">
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script type="importmap">
+  { "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  } }
+  </script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mementosreap.github.io/Wisa-website/#organization","name":"PT. Wisa Multi Solusi","alternateName":"WISA Multi Solusi","url":"https://mementosreap.github.io/Wisa-website/","logo":"https://mementosreap.github.io/Wisa-website/assets/img/brand/logo-512.png","image":"https://mementosreap.github.io/Wisa-website/assets/img/og-en.jpg","description":"PT. Wisa Multi Solusi adalah perusahaan di Jakarta yang berfokus pada aliansi strategis, layanan impor, solusi pemasaran, pembuatan website dan pemasaran digital, serta kemitraan distribusi ritel.","foundingDate":"2024-05-15","email":"wisamultisolusi@gmail.com","telephone":"+62-878-8628-7572","address":{"@type":"PostalAddress","streetAddress":"Citicon Tower Lt. 10, Jl. Letjen S. Parman Kav. 72, RT.4/RW.3, Slipi, Kec. Palmerah","addressLocality":"Jakarta Barat","addressRegion":"DKI Jakarta","postalCode":"11410","addressCountry":"ID"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Katalog hasil laut","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Product","name":"Cucut Air","description":"Ikan cucut · beku utuh & loin","image":"https://mementosreap.github.io/Wisa-website/assets/img/catalog/cucut-air.jpg"}},{"@type":"Offer","itemOffered":{"@type":"Product","name":"Baby Tuna","description":"Tuna kecil · beku utuh","image":"https://mementosreap.github.io/Wisa-website/assets/img/catalog/baby-tuna.jpg"}},{"@type":"Offer","itemOffered":{"@type":"Product","name":"Tuna Steak","description":"Tuna · steak kemasan vakum","image":"https://mementosreap.github.io/Wisa-website/assets/img/catalog/tuna-steak.jpg"}},{"@type":"Offer","itemOffered":{"@type":"Product","name":"Tongkol Batik","description":"Tongkol · beku utuh","image":"https://mementosreap.github.io/Wisa-website/assets/img/catalog/tongkol-batik.jpg"}},{"@type":"Offer","itemOffered":{"@type":"Product","name":"Tongkol Lisong","description":"Tongkol · beku utuh","image":"https://mementosreap.github.io/Wisa-website/assets/img/catalog/tongkol-lisong.jpg"}},{"@type":"Offer","itemOffered":{"@type":"Product","name":"Kue","description":"Ikan kuwe · beku utuh","image":"https://mementosreap.github.io/Wisa-website/assets/img/catalog/kue.jpg"}},{"@type":"Offer","itemOffered":{"@type":"Product","name":"Cumi Ring","description":"Cumi · potongan cincin","image":"https://mementosreap.github.io/Wisa-website/assets/img/catalog/cumi-ring.jpg"}},{"@type":"Offer","itemOffered":{"@type":"Product","name":"Cumi Tube","description":"Cumi · tube bersih","image":"https://mementosreap.github.io/Wisa-website/assets/img/catalog/cumi-tube.jpg"}},{"@type":"Offer","itemOffered":{"@type":"Product","name":"Ikan Ayam Ayam","description":"Fillet ikan · beku","image":"https://mementosreap.github.io/Wisa-website/assets/img/catalog/ikan-ayam-ayam.jpg"}}]},"contactPoint":{"@type":"ContactPoint","telephone":"+62-878-8628-7572","email":"wisamultisolusi@gmail.com","contactType":"customer service","availableLanguage":["Indonesian","English"]}},{"@type":"WebSite","@id":"https://mementosreap.github.io/Wisa-website/#website","url":"https://mementosreap.github.io/Wisa-website/","name":"PT. Wisa Multi Solusi","publisher":{"@id":"https://mementosreap.github.io/Wisa-website/#organization"},"inLanguage":["en","id","zh-Hans"]},{"@type":"WebPage","url":"https://mementosreap.github.io/Wisa-website/id/","name":"PT. Wisa Multi Solusi | Kemitraan Strategis & Solusi Bisnis Terintegrasi","description":"PT. Wisa Multi Solusi adalah perusahaan di Jakarta yang berfokus pada aliansi strategis, layanan impor, solusi pemasaran, pembuatan website dan pemasaran digital, serta kemitraan distribusi ritel.","inLanguage":"id","isPartOf":{"@id":"https://mementosreap.github.io/Wisa-website/#website"},"about":{"@id":"https://mementosreap.github.io/Wisa-website/#organization"}}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Langsung ke konten</a>
+
+  <!-- ============ INTRO (3D showcase; the site below slides up over it) ============ -->
+  <div class="intro" id="intro" data-lang="id" data-root="../">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div id="front">
+      <section class="sec" id="s0" aria-labelledby="h-hero">
+        <a class="abs anton logo" id="logo" href="#top" aria-label="PT. Wisa Multi Solusi"><img src="../assets/img/brand/mark-white.svg" alt=""><span>WISA</span></a>
+        <nav aria-label="Menu utama" class="desk-only">
+          <a class="abs anton navlink tint" data-go="1" href="#s1">About</a>
+          <a class="abs anton navlink tint" data-go="2" href="#s2">Catalogue</a>
+          <a class="abs anton navlink tint" data-go="3" href="#s3">Services</a>
+          <a class="abs anton navlink tint" id="nav-arch" href="../archive/?lang=id">See more</a>
+        </nav>
+        <div class="abs anton langs tint" id="langs" role="group" aria-label="Pilih bahasa"><a data-l="en" lang="en" href="#">EN</a><a data-l="id" lang="id" href="#">ID</a><a data-l="zh" lang="zh-Hans" href="#">中文</a></div>
+        <a class="abs anton pill tint" id="pill-wa" data-wa="general" href="https://wa.me/6287886287572?text=Halo%20PT.%20Wisa%20Multi%20Solusi%2C%20saya%20ingin%20bertanya%20mengenai%20layanan%20Anda.%0A%0ANama%3A%0APerusahaan%3A%0AKebutuhan%3A" target="_blank" rel="noopener"><span>WhatsApp</span></a>
+        <a class="abs anton pill tint" id="pill-cat" data-go="2" href="#s2"><span>View catalogue</span></a>
+        <button class="wordbtn" id="wordbtn" type="button" aria-label="Switch"></button>
+        <h1 class="sr" id="h-hero"><span id="sr-name">PT. Wisa Multi Solusi</span>: <span id="sr-word"></span></h1>
+        <p class="sr" id="sr-copy"></p>
+      </section>
+      <section class="sec" id="s1" aria-labelledby="h-about">
+        <h2 class="sr" id="h-about">PT. Wisa Multi Solusi</h2>
+        <p class="sr" id="sr-s1"></p>
+        <p class="abs anton solid" id="s1a" aria-hidden="true">Multi</p>
+        <p class="abs anton solid" id="s1b" aria-hidden="true">Solusi</p>
+        <a class="abs anton pill" id="pill-s1" data-go="3" href="#s3"><span>Our services</span></a>
+      </section>
+      <section class="sec" id="s2" aria-labelledby="h-cat">
+        <h2 class="sr" id="h-cat">Katalog hasil laut</h2>
+        <p class="sr" id="sr-s2"></p>
+        <ul class="sr" id="sr-cat"></ul>
+        <a class="abs anton pill" id="pill-s2" data-wa="catalog" href="https://wa.me/6287886287572?text=Halo%20PT.%20Wisa%20Multi%20Solusi%2C%20saya%20ingin%20bertanya%20mengenai%20katalog%20hasil%20laut%20Anda.%0A%0AProduk%3A%0AJumlah%3A%0ALokasi%20pengiriman%3A" target="_blank" rel="noopener"><span>Ask for prices</span></a>
+        <a class="abs anton pill pill-ghost" id="pill-s2b" href="../archive/?lang=id"><span>See more</span></a>
+      </section>
+      <section class="sec" id="s3" aria-labelledby="h-svc">
+        <h2 class="sr" id="h-svc">Layanan kami</h2>
+        <ul class="sr" id="sr-svc"></ul>
+        <p class="abs anton solid" id="s3a" aria-hidden="true">Let's</p>
+        <p class="abs anton solid" id="s3b" aria-hidden="true">Talk</p>
+        <a class="abs anton pill" id="pill-s3" data-wa="general" href="https://wa.me/6287886287572?text=Halo%20PT.%20Wisa%20Multi%20Solusi%2C%20saya%20ingin%20bertanya%20mengenai%20layanan%20Anda.%0A%0ANama%3A%0APerusahaan%3A%0AKebutuhan%3A" target="_blank" rel="noopener"><span>Contact us</span></a>
+        <a class="abs cue desk-only" id="cue" href="#about"><span id="cue-t">Keep scrolling to see everything we do</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      </section>
+    </div>
+    <div id="veil"></div>
+  </div>
+
+  <div class="site" id="site">
 
   <!-- ============ HEADER ============ -->
   <header class="site-header" id="top">
@@ -49,7 +114,7 @@
       <a href="#top" class="brand" aria-label="PT. Wisa Multi Solusi, kembali ke atas">
         <img src="../assets/img/brand/logo.svg" alt="WISA Multi Solusi" width="168" height="61">
       </a>
-      <nav class="nav" id="nav" aria-label="Menu utama">
+      <nav class="nav" id="nav" aria-label="Menu utama" data-lenis-prevent>
         <a href="#about">Tentang</a>
         <a href="#services">Layanan</a>
         <a href="#projects">Proyek</a>
@@ -267,7 +332,7 @@
             <a href="../assets/img/projects/cold-3.jpg"><img src="../assets/img/projects/thumb/cold-3.jpg" alt="Cold storage, foto 3" loading="lazy" decoding="async" width="566" height="640"></a>
           </div>
         </div>
-        <p class="archive-link reveal"><a href="../archive/?lang=id">Lihat semua foto produk dan proyek di arsip <span aria-hidden="true">→</span></a></p>
+        <p class="archive-link reveal"><a href="../archive/?lang=id">Lihat selengkapnya <span aria-hidden="true">→</span></a></p>
       </div>
     </section>
 
@@ -374,7 +439,7 @@
         <div class="catalog-foot reveal">
           <p>Butuh produk lain atau jumlah besar? Kirim kebutuhan Anda, kami bantu carikan.</p>
           <div class="catalog-actions">
-            <a class="btn btn-ghost" href="../archive/?lang=id">Lihat semua foto</a>
+            <a class="btn btn-ghost" href="../archive/?lang=id">Lihat selengkapnya</a>
             <a class="btn btn-wa" href="https://wa.me/6287886287572?text=Halo%20PT.%20Wisa%20Multi%20Solusi%2C%20saya%20ingin%20bertanya%20mengenai%20katalog%20hasil%20laut%20Anda.%0A%0AProduk%3A%0AJumlah%3A%0ALokasi%20pengiriman%3A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Tanya ketersediaan &amp; harga</a>
           </div>
         </div>
@@ -464,6 +529,7 @@
       <p class="credit">Foto Citicon Tower: &ldquo;Citicon&rdquo; by musnahterinjak, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Citicon_-_panoramio.jpg" target="_blank" rel="noopener">Wikimedia Commons</a> (dipotong).</p>
     </div>
   </footer>
+  </div>
 
   <!-- floating WhatsApp button -->
   <a class="wa-float" href="https://wa.me/6287886287572?text=Halo%20PT.%20Wisa%20Multi%20Solusi%2C%20saya%20ingin%20bertanya%20mengenai%20layanan%20Anda.%0A%0ANama%3A%0APerusahaan%3A%0AKebutuhan%3A" target="_blank" rel="noopener" aria-label="Chat dengan kami via WhatsApp">
@@ -472,7 +538,7 @@
   </a>
 
   <!-- lightbox -->
-  <div class="lightbox" id="lightbox" hidden>
+  <div class="lightbox" id="lightbox" hidden data-lenis-prevent>
     <button class="lb-close" aria-label="Tutup">&times;</button>
     <button class="lb-prev" aria-label="Foto sebelumnya">&#8249;</button>
     <img alt="">
@@ -480,5 +546,12 @@
   </div>
 
   <script src="../assets/js/main.js" defer></script>
+  <script>
+    /* load the 3D intro only when it will be shown */
+    if (document.documentElement.classList.contains("has-intro")) {
+      var introJs = document.createElement("script"); introJs.type = "module"; introJs.src = "../assets/js/intro.js";
+      document.body.appendChild(introJs);
+    }
+  </script>
 </body>
 </html>
