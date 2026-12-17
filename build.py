@@ -16,7 +16,7 @@ import html, json, re, glob, os, struct
 from datetime import date
 from urllib.parse import quote
 
-SITE_URL = "https://mementosreap.github.io/Wisa-website/"   # must end with "/"
+SITE_URL = "https://wisagroup.id/"   # must end with "/" (live site on Hostinger)
 LANGS = {"en": "", "id": "id/", "zh": "zh/"}   # language -> folder ("" = site root)
 HREFLANG = {"en": "en", "id": "id", "zh": "zh-Hans"}   # codes used in hreflang / lang attributes
 SWITCH_LABEL = {"en": "EN", "id": "ID", "zh": "中文"}

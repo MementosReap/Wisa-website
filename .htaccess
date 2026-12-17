@@ -1,0 +1,43 @@
+# Hostinger (Apache / LiteSpeed) settings for wisagroup.id
+# HTTPS and www -> non-www are switched on in hPanel (Security -> SSL -> Force HTTPS),
+# so the site never redirects to HTTPS before its certificate is ready.
+
+Options -Indexes
+DirectoryIndex index.html
+
+# Hostinger's Git deployment keeps the repository's .git folder on the server: never serve it,
+# nor the build script and source files.
+RedirectMatch 404 /\.git
+RedirectMatch 404 ^/(build\.py|README\.md)$
+RedirectMatch 404 ^/src/
+
+# Pretty error page: unknown addresses go to the home page
+ErrorDocument 404 /index.html
+
+# Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml text/xml application/xml text/plain
+</IfModule>
+
+# Caching: photos and fonts for a month; CSS and JS for a day (file names don't change
+# between versions, so updates appear within a day); pages always fresh.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 hour"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/x-icon "access plus 30 days"
+  ExpiresByType text/css "access plus 1 day"
+  ExpiresByType application/javascript "access plus 1 day"
+  ExpiresByType text/javascript "access plus 1 day"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/xml "access plus 1 hour"
+</IfModule>
+
+# Basic security headers
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>

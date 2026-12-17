@@ -1,6 +1,8 @@
 # PT. Wisa Multi Solusi: company landing page
 
-A multilingual (English, Indonesian, Mandarin) static one-page site (HTML, CSS and a little JavaScript), published with GitHub Pages.
+A multilingual (English, Indonesian, Mandarin) static one-page site (HTML, CSS and a little JavaScript).
+
+**Live at https://wisagroup.id**, hosted on Hostinger, which deploys this repository's `main` branch through hPanel's Git deployment. A copy is also served by GitHub Pages; its pages point search engines to wisagroup.id.
 
 - **English (main):** `index.html` at the site root
 - **Bahasa Indonesia:** `id/index.html`
@@ -35,7 +37,9 @@ or if the 3D scripts haven't started within 9 seconds. The old `/showcase/` addr
 - **Add project photos:** drop `assets/img/projects/<project>-<number>.jpg` (for example `cold-4.jpg`), then rebuild. Galleries pick up new files automatically. The build also makes a small grid copy in `assets/img/projects/thumb/` (needs Pillow: `pip install pillow`); the full photo opens in the lightbox.
 - **Seafood catalogue:** product names and descriptions live in the `catalog` list in `src/strings.json` (one list per language). Photos live in `assets/img/catalog/`: `<slug>.jpg` is the 4:3 card image and `<slug>-full.jpg` is the full photo opened on click. The slugs, in order, are in `CATALOG` in `build.py`. To add a product, add an entry to all three `catalog` lists, add its slug to `CATALOG`, add both photos, then rebuild.
 - **Add a partner or client logo:** put the image in `assets/img/partners/` or `assets/img/clients/` and add an `<li>` in `src/template.html`.
-- **Move to a custom domain:** change `SITE_URL` in `build.py`, add a `CNAME` file, then rebuild.
+- **Publish a change:** rebuild, commit and push to `main`. Hostinger pulls it automatically (Auto Deployment webhook) or when you press Deploy in hPanel → Advanced → Git.
+- **Change the domain:** change `SITE_URL` in `build.py` and the canonical link in `archive/index.html`, then rebuild.
+- **Server settings:** `.htaccess` (Hostinger) hides `.git`, the build script and sources, and sets compression and caching. HTTPS is forced in hPanel, not here.
 
 ## SEO included
 Per-language title and description, canonical URLs, `hreflang` links between EN and ID, Open Graph and Twitter share cards (`assets/img/og-en.jpg`, `og-id.jpg`), schema.org Organization data (address, phone, email, founding date), `sitemap.xml` and `robots.txt`.
