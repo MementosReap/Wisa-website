@@ -155,33 +155,36 @@ const DESK = {
     [3, 'bead', 0, 187, 786, 32, 0, 1.5],
   ],
 };
+// Phones: designed for the visible part of a phone browser (390 x 700). On taller screens the
+// vertical positions spread out (SY) while sizes follow the width (S), so nothing shrinks.
 const MOB = {
-  W: 390, H: 844, mobile: true,
-  logo: { x: 20, cy: 34, cap: 20 },
-  nav: null, langs: { xr: 266, cy: 34, cap: 11 },
-  wa: { x: 280, cy: 34, w: 90, h: 34, cap: 12 },
-  cat: { x: 20, cy: 786, w: 150, h: 42, cap: 13 },
-  word: { w: 350, cx: 195, cy: 470, maxH: 110 },
-  badge: { x: 322, y: 282, r: 38 },
-  copy0: { x: 20, size: 16, base: [640], lead: 25, wrap: 350 },
-  s1: { outline: { cap: 44, x: 20, cys: [96, 150, 204], lines: TXT.s1.outline },
-        solid: [{ id: 's1a', xr: 370, cy: 592, cap: 50 }, { id: 's1b', xr: 370, cy: 650, cap: 50 }],
-        stats: { xs: [20, 112, 204, 296], cy: 262, cap: 28, lab: [292, 306], size: 10.5 },
-        copy: { x: 20, size: 14, base: [706], lead: 20, wrap: 350, mob: true }, pill: { x: 20, cy: 818, w: 150, h: 38, cap: 13 } },
-  s2: { outline: { cap: 50, x: 20, cys: [110, 175, 240], lines: TXT.s2.outline },
-        copy: { x: 20, size: 15, base: [300], lead: 22, wrap: 350 }, card: { x: 20, cy: 540, w: 350, h: 300, r: 26, label: 11 },
-        pill: { x: 20, cy: 740, w: 150, h: 40, cap: 13 }, pill2: { x: 185, cy: 740, w: 150, h: 40, cap: 13 } },
-  s3: { outline: { cap: 46, x: 20, cys: [110, 170, 230], lines: TXT.s3.outline },
-        solid: [{ id: 's3a', xr: 370, cy: 322, cap: 54 }, { id: 's3b', xr: 370, cy: 386, cap: 54 }],
-        blurbs: { xs: [20, 205], titles: [592, 676, 762], size: 13, tsize: 10.5, lead: 17 },
-        pill: { x: 20, cy: 806, w: 150, h: 38, cap: 13 } },
-  tile: { side: 180, cx: 195, cy: 470 },
+  W: 390, H: 700, mobile: true,
+  logo: { x: 20, cy: 30, cap: 20 },
+  nav: null, langs: { xr: 266, cy: 30, cap: 11 },
+  wa: { x: 280, cy: 30, w: 90, h: 34, cap: 12 },
+  cat: { x: 20, cy: 662, w: 160, h: 42, cap: 13 },
+  word: { w: 350, cx: 195, cy: 380, maxH: 100 },
+  badge: { x: 322, y: 196, r: 34 },
+  copy0: { x: 20, size: 15.5, base: [540], lead: 23, wrap: 350 },
+  s1: { outline: { cap: 40, x: 20, cys: [70, 118, 166], lines: TXT.s1.outline },
+        solid: [{ id: 's1a', xr: 370, cy: 490, cap: 44 }, { id: 's1b', xr: 370, cy: 540, cap: 44 }],
+        stats: { xs: [20, 112, 204, 296], cy: 222, cap: 26, lab: [250, 263], size: 10.5 },
+        copy: { x: 20, size: 13.5, base: [586], lead: 18.5, wrap: 350, mob: true }, pill: { x: 20, cy: 680, w: 150, h: 32, cap: 12 } },
+  s2: { outline: { cap: 42, x: 20, cys: [62, 112, 162], lines: TXT.s2.outline },
+        copy: { x: 20, size: 14, base: [218], lead: 20, wrap: 350 }, card: { x: 20, cy: 445, w: 350, h: 280, r: 24, label: 11 },
+        pill: { x: 20, cy: 632, w: 150, h: 38, cap: 13 }, pill2: { x: 185, cy: 632, w: 150, h: 38, cap: 13 } },
+  s3: { outline: { cap: 38, x: 20, cys: [56, 100, 144], lines: TXT.s3.outline },
+        solid: [{ id: 's3a', xr: 370, cy: 222, cap: 46 }, { id: 's3b', xr: 370, cy: 272, cap: 46 }],
+        blurbs: { xs: [20, 205], titles: [488, 554, 620], size: 12.5, tsize: 10, lead: 16 },
+        pill: { x: 20, cy: 642, w: 150, h: 36, cap: 12 } },
+  tile: { side: 165, cx: 195, cy: 380 },
   objs: [
-    [0, 'chip', 'office', 90, 330, 110, -0.2, 1],
-    [1, 'chip', 'team', 318, 78, 100, 0.12, 1.5], [1, 'bead', 0, 40, 395, 22, 0, 1.5], [1, 'bead', 0, 355, 420, 24, 1.2, 1.5],
-    [1, 'bead', 0, 60, 552, 24, 2, 1.5], [1, 'chip', 'city', 322, 470, 100, 0.1, 1.5],
-    [2, 'bead', 0, 360, 770, 22, 0, 1.5],
-    [3, 'chip', 'vcl', 72, 322, 92, -0.2, 1.5], [3, 'chip', 'textile', 332, 520, 80, 0.12, 1.5], [3, 'chip', 'web', 205, 300, 80, 0.14, 1.5], [3, 'bead', 0, 40, 560, 22, 0, 1.5],
+    [0, 'chip', 'office', 88, 222, 104, -0.2, 1],
+    [1, 'chip', 'team', 318, 62, 92, 0.12, 1.5], [1, 'bead', 0, 40, 300, 20, 0, 1.5], [1, 'bead', 0, 352, 290, 22, 1.2, 1.5],
+    [1, 'bead', 0, 48, 455, 22, 2, 1.5], [1, 'chip', 'city', 330, 400, 84, 0.1, 1.5],
+    [2, 'bead', 0, 360, 672, 20, 0, 1.5],
+    [3, 'chip', 'vcl', 66, 236, 84, -0.2, 1.5], [3, 'chip', 'web', 160, 222, 70, 0.14, 1.5], [3, 'chip', 'textile', 334, 400, 74, 0.12, 1.5],
+    [3, 'bead', 0, 44, 440, 20, 0, 1.5],
   ],
 };
 
@@ -193,7 +196,7 @@ const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t *
 const easeIn = t => t * t * t;
 const easeOut = t => 1 - Math.pow(1 - t, 3);
 const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-const DPR = Math.min(2, window.devicePixelRatio || 1);
+const DPR = Math.min(matchMedia('(pointer: coarse)').matches ? 1.75 : 2, window.devicePixelRatio || 1);   // phones: a little lighter
 const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = rej; i.src = src; });
 const waHref = k => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA[k])}`;
 INTRO.querySelectorAll('[data-wa]').forEach(a => a.href = waHref(a.dataset.wa));
@@ -224,12 +227,12 @@ $('#sr-cat').innerHTML = CATALOG.map(c => `<li>${c[1]} (${c[2]})</li>`).join('')
 $('#sr-svc').innerHTML = BLURBS.map(b => `<li>${b[0]}: ${J([b[1], b[2]])}</li>`).join('');
 
 /* ------------------------------------------------------------------ state */
-let L, S, OX, OY, vw, vh, CAMZ, KZ, mobile;
+let L, S, SY, OX, OY, vw, vh, HC, CAMZ, KZ, mobile;
 let CAPR = 0.735, CAPC = 0.5;          // Anton cap-height ratio; cap-centre from top of a 1em line box
 let CJKR = 0.9, CJKA = 0.8, CJKD = 0.1, CJKC = 0.5;   // the same for Chinese (Noto Sans SC 900)
 let cur = 0;                            // current hero state
 let sw = null, lastSwitch = performance.now();
-const X = x => OX + x * S, Y = y => OY + y * S;
+const X = x => OX + x * S, Y = y => OY + y * SY;
 
 /* ------------------------------------------------------------------ fonts + images */
 await Promise.all([
@@ -287,7 +290,7 @@ function makeCanvas() {
 const anton = cap => `${cap / CAPR * S}px Anton`;
 // display type: Anton for Latin, Noto Sans SC Black for Chinese, sized so both have the same visible height
 const big = (cap, text) => isC(text) ? `900 ${cap / CJKR * S}px "Noto Sans SC"` : anton(cap);
-const bigBase = (cap, text, cy) => isC(text) ? Y(cy) + (CJKA - CJKD) / 2 * cap / CJKR * S : Y(cy + cap / 2);
+const bigBase = (cap, text, cy) => isC(text) ? Y(cy) + (CJKA - CJKD) / 2 * cap / CJKR * S : Y(cy) + cap / 2 * S;
 const jakarta = (w, size) => `${w} ${size * S}px "Plus Jakarta Sans", "Noto Sans SC"`;
 function wrapLines(ctx, text, maxW) {
   if (isC(text)) {   // Chinese wraps between characters; punctuation never starts a line
@@ -375,7 +378,7 @@ function section1() {
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   S1_STATS.forEach(([n, a, b], i) => {
     ctx.font = anton(k.stats.cap); ctx.fillStyle = COL.cyan;
-    ctx.fillText(n, X(k.stats.xs[i]), Y(k.stats.cy + k.stats.cap / 2));
+    ctx.fillText(n, X(k.stats.xs[i]), Y(k.stats.cy) + k.stats.cap / 2 * S);
     ctx.font = jakarta(600, k.stats.size); ctx.fillStyle = COL.label;
     ctx.fillText(a, X(k.stats.xs[i]), Y(k.stats.lab[0])); ctx.fillText(b, X(k.stats.xs[i]), Y(k.stats.lab[1]));
   });
@@ -620,6 +623,9 @@ function applyGlass(f) {
 
 /* ------------------------------------------------------------------ DOM layout */
 const sections = [...INTRO.querySelectorAll('.sec')];
+const lvhProbe = document.createElement('div');
+lvhProbe.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:100vh;height:100lvh;visibility:hidden;pointer-events:none';
+INTRO.appendChild(lvhProbe);
 function placeAnton(el, cap, cy, { x, xr } = {}) {
   const c = el.classList.contains('cjk');
   const fs = cap / (c ? CJKR : CAPR) * S;
@@ -631,7 +637,7 @@ function placeAnton(el, cap, cy, { x, xr } = {}) {
 function placePill(el, p) {
   const c = el.firstElementChild.classList.contains('cjk');
   const fs = p.cap / (c ? CJKR : CAPR) * S * (c ? 0.92 : 1);
-  Object.assign(el.style, { left: X(p.x) + 'px', top: Y(p.cy - p.h / 2) + 'px', width: p.w * S + 'px', height: p.h * S + 'px', fontSize: fs + 'px' });
+  Object.assign(el.style, { left: X(p.x) + 'px', top: (Y(p.cy) - p.h * S / 2) + 'px', width: p.w * S + 'px', height: p.h * S + 'px', fontSize: fs + 'px' });
   el.firstElementChild.style.transform = `translateY(${(0.5 - (c ? CJKC : CAPC)) * fs}px)`;
 }
 function layoutDOM() {
@@ -659,10 +665,14 @@ function build() {
   mobile = vw < 820 || vw / vh < 0.9;
   L = mobile ? MOB : DESK;
   S = Math.min(vw / L.W, vh / L.H);
-  OX = (vw - L.W * S) / 2; OY = (vh - L.H * S) / 2;
-  renderer.setSize(vw, vh, false);
-  camera.aspect = vw / vh;
-  CAMZ = (vh / 2) / Math.tan(THREE.MathUtils.degToRad(9));
+  SY = mobile ? vh / L.H : S;
+  OX = (vw - L.W * S) / 2; OY = mobile ? 0 : (vh - L.H * S) / 2;
+  // The page is laid out for the visible height (vh). On phones the canvas also covers the strip under the
+  // browser toolbars (the largest viewport), so nothing stretches or uncovers while the toolbars slide away.
+  HC = Math.max(vh, Math.round(lvhProbe.getBoundingClientRect().height) || 0);
+  renderer.setSize(vw, HC, true);
+  camera.aspect = vw / HC;
+  CAMZ = (HC / 2) / Math.tan(THREE.MathUtils.degToRad(9));
   camera.position.set(0, 0, CAMZ); camera.near = 10; camera.far = CAMZ + 3000; camera.updateProjectionMatrix();
   KZ = (CAMZ - DEEP) / CAMZ;
 
@@ -758,7 +768,7 @@ function frame(now) {
   }
 
   // page planes
-  planes.forEach((p, i) => { p.position.y = -(i * vh - scrollY) * KZ; });
+  planes.forEach((p, i) => { p.position.y = (HC / 2 - vh / 2 - (i * vh - scrollY)) * KZ; });
 
   // floating objects
   for (const o of objects) {
@@ -769,7 +779,7 @@ function frame(now) {
     const sx = X(o.x);
     const hh = o.h * S;
     o.mesh.visible = sy > -300 - hh && sy < vh + 300 + hh;
-    o.mesh.position.set((sx - vw / 2) * KZ, (vh / 2 - sy) * KZ, DEEP + 1);
+    o.mesh.position.set((sx - vw / 2) * KZ, (HC / 2 - sy) * KZ, DEEP + 1);
     o.mesh.rotation.z = rot;
   }
 
@@ -782,12 +792,12 @@ function frame(now) {
   rollG.rotation.y = roll;
   const z = sidePx * 0.75 + 30, mag = CAMZ / (CAMZ - z);
   const cx = X(L.tile.cx) + slide, cy = Y(L.tile.cy);
-  tile.position.set((cx - vw / 2) / mag, (vh / 2 - cy) / mag, z);
+  tile.position.set((cx - vw / 2) / mag, (HC / 2 - cy) / mag, z);
   tile.scale.setScalar(sidePx / mag);
   tile.visible = tileVisible;
 
   shadow.visible = tileVisible;
-  shadow.position.set((cx + 10 * S - vw / 2) * KZ, (vh / 2 - (cy + sidePx * 0.62)) * KZ, DEEP + 3);
+  shadow.position.set((cx + 10 * S - vw / 2) * KZ, (HC / 2 - (cy + sidePx * 0.62)) * KZ, DEEP + 3);
   shadow.scale.set(sidePx * (1.05 - 0.3 * yawP) * KZ, sidePx * 0.32 * KZ, 1);
 
   // once the site has slid over the intro, stop drawing it

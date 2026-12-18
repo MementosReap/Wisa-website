@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://wisagroup.id/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://wisagroup.id/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://wisagroup.id/id/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://wisagroup.id/zh/"/>
@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://wisagroup.id/id/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://wisagroup.id/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://wisagroup.id/id/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://wisagroup.id/zh/"/>
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://wisagroup.id/zh/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://wisagroup.id/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://wisagroup.id/id/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://wisagroup.id/zh/"/>
@@ -26,6 +26,6 @@
   </url>
   <url>
     <loc>https://wisagroup.id/archive/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
 </urlset>

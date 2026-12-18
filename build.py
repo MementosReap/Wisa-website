@@ -12,7 +12,7 @@ Outputs:
 Change SITE_URL when the site moves to a custom domain, then rebuild.
 Project photos are picked up automatically from assets/img/projects/<key>-<n>.jpg
 """
-import html, json, re, glob, os, struct
+import html, json, re, glob, os, struct, hashlib
 from datetime import date
 from urllib.parse import quote
 
@@ -207,6 +207,10 @@ def build(lang):
         "@extra_head": EXTRA_HEAD.get(lang, ""),
         "@lang_q": "" if lang == DEFAULT_LANG else f"?lang={lang}",
         "@lang": lang,
+        # version stamp for CSS/JS links: changes whenever any of those files change, so browsers
+        # (and Hostinger's one-day cache for scripts and styles) pick up new versions straight away
+        "@v": hashlib.md5(b"".join(open(os.path.join(HERE, f), "rb").read() for f in sorted(
+            glob.glob(os.path.join(HERE, "assets/css/*.css")) + glob.glob(os.path.join(HERE, "assets/js/*.js"))))).hexdigest()[:8],
         "@lang_switch": switch,
         "@wa": f"https://wa.me/{WA_NUMBER}?text={quote(t['wa_text'])}",
         "@wa_catalog": f"https://wa.me/{WA_NUMBER}?text={quote(t['wa_catalog_text'])}",

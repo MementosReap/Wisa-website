@@ -47,8 +47,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
   <link rel="preload" as="image" href="assets/img/hero-building.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/intro.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=30b61727">
+  <link rel="stylesheet" href="assets/css/intro.css?v=30b61727">
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script type="importmap">
   { "imports": {
@@ -545,11 +545,11 @@
     <button class="lb-next" aria-label="Next photo">&#8250;</button>
   </div>
 
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/main.js?v=30b61727" defer></script>
   <script>
     /* load the 3D intro only when it will be shown */
     if (document.documentElement.classList.contains("has-intro")) {
-      var introJs = document.createElement("script"); introJs.type = "module"; introJs.src = "assets/js/intro.js";
+      var introJs = document.createElement("script"); introJs.type = "module"; introJs.src = "assets/js/intro.js?v=30b61727";
       document.body.appendChild(introJs);
     }
   </script>
